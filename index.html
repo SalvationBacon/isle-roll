@@ -125,7 +125,7 @@ button.small{padding:0 6px}
 .tabs button{min-height:44px;border-radius:6px;font:700 10px var(--pixel)}.tabs button:disabled{color:#7A8199}
 .tabs .on{background:#5DAE5B;color:#0F1A10}
 #boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 6px}
-#board{display:block;border-radius:4px;touch-action:manipulation;cursor:pointer}
+#board{display:block;border-radius:4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
 .legend{display:flex;justify-content:space-between;padding:6px 14px 0;font-size:11px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:4px}.legend i{width:10px;height:10px}
 .panel{background:var(--panel);border-radius:14px 14px 0 0;margin-top:6px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
@@ -135,11 +135,15 @@ button.small{padding:0 6px}
 #cats button,#tools button{min-height:44px;border-radius:8px;background:var(--raised);font:700 10px var(--pixel)}
 #cats .on{background:var(--coin);color:var(--bg)}
 #tools .on{outline:2px solid var(--coin);outline-offset:-2px}
-#items{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#items::-webkit-scrollbar{display:none}
-.item{flex:0 0 74px;border:2px solid var(--line);border-radius:8px;background:var(--raised);padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
+#items{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
+.item{min-width:0;border:2px solid var(--line);border-radius:8px;background:var(--raised);padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
 .item canvas{width:24px;height:24px}.item b{font:700 10px var(--pixel);color:var(--coin)}.item b.poor{color:var(--down)}
 .item.on{border-color:var(--coin)}
 #buildEmpty{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px}
+.b-title{flex:1;min-width:0;text-align:center}.b-title small{font-size:11px;color:var(--muted)}
+.grows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grows>div{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:6px;padding:7px}
+.grows canvas{width:36px;height:36px;border-radius:4px;flex:none}.grows b{display:block;font-size:13px;font-weight:600}.grows small{display:block;font-size:11px;color:var(--muted)}
+.m-src{color:var(--muted)}
 @media (max-height:740px){.b-name,.legend{display:none}}
 
 .market{padding:0 18px 14px;display:flex;flex-direction:column;gap:12px}
@@ -205,7 +209,7 @@ button.small{padding:0 6px}
     <div id="buildEmpty"><section class="card"><h2>Nothing to build on yet</h2><p>Place a tile on your island first, then come back to build on it.</p><button class="btn main" id="goIsland">GO TO ISLAND</button></section></div>
     <div id="builder" hidden>
       <div class="b-top">
-        <div class="b-name"><button class="icon-btn" id="prevTile" aria-label="Previous tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="buildName"></h1><span class="badge" id="buildRarity"></span><button class="icon-btn" id="nextTile" aria-label="Next tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="b-name"><button class="icon-btn" id="prevTile" aria-label="Previous tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="b-title"><h1 id="buildName"></h1><small id="buildGrows"></small></div><span class="badge" id="buildRarity"></span><button class="icon-btn" id="nextTile" aria-label="Next tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="tabs"><button disabled>SKY LOCKED</button><button id="tabSurface">SURFACE</button><button id="tabUnder"></button><b class="c-coin" style="font:700 12px var(--pixel)" data-show="coins" aria-label="Coins"></b></div>
       </div>
       <div id="boardWrap"><canvas id="board" role="img" aria-label="12 by 12 build grid"></canvas></div>
@@ -292,7 +296,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 4;
+const VERSION = 5;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -380,29 +384,27 @@ const MARKET = {
 };
 
 /* ---------- Builds: every cost and speed lives here ---------- */
-// stay: keeps the item selected after placing. line: tap a start and an end to lay a row.
+// Everything stays selected after placing. line: can be laid in a row. area: can fill a rectangle.
 const BUILDS = {
-  breaker: { name: 'Breaker', cat: 'machines', cost: 400, turns: true, info: 'On a pulse, harvests up to 6 cells ahead. Drops go behind it.' },
-  placer:  { name: 'Placer',  cat: 'machines', cost: 500, turns: true, info: 'Replants empty cells up to 6 ahead.' },
-  timer:   { name: 'Timer',   cat: 'machines', cost: 100, info: 'Pulses the machines touching it.' },
-  seller:  { name: 'Seller',  cat: 'machines', cost: 150, info: 'Sells whatever reaches it at the live price.' },
-  drill:   { name: 'Drill',   cat: 'machines', cost: 600, turns: true, info: 'Face it at ore. Drops go behind it.' },
-  trap:    { name: 'Trap',    cat: 'machines', cost: 500, turns: true, info: 'Face it at a mob spawner. Drops go behind it.' },
-  chest:   { name: 'Chest',   cat: 'machines', cost: 100, info: 'Stores 500 of one item. Tap it to sell.' },
-  crop:    { name: 'Crop plot', cat: 'farms', cost: 15, stay: true, line: true, info: 'Regrows after each harvest. Tap ripe crops to sell.' },
-  sapling: { name: 'Sapling', cat: 'farms', cost: 10, stay: true, line: true, info: 'Grows into a tree worth 3 logs. Tap it to harvest.' },
-  belt:    { name: 'Belt',    cat: 'belts', cost: 5, stay: true, line: true, turns: true, info: 'Tap a start, then an end, then the end again.' },
+  breaker: { name: 'Breaker', cat: 'machines', cost: 400, line: true, turns: true, info: 'Harvests ripe crops and trees up to 6 cells ahead. Drops go behind it.' },
+  placer:  { name: 'Placer',  cat: 'machines', cost: 500, line: true, turns: true, info: 'Replants empty cells up to 6 ahead.' },
+  seller:  { name: 'Seller',  cat: 'machines', cost: 150, line: true, info: 'Sells whatever reaches it at the live price.' },
+  drill:   { name: 'Drill',   cat: 'machines', cost: 600, line: true, turns: true, info: 'Face it at ore. Drops go behind it.' },
+  trap:    { name: 'Trap',    cat: 'machines', cost: 500, line: true, turns: true, info: 'Face it at a mob spawner. Drops go behind it.' },
+  chest:   { name: 'Chest',   cat: 'machines', cost: 100, line: true, info: 'Stores 500 of one item. Tap it to sell.' },
+  crop:    { name: 'Crop plot', cat: 'farms', cost: 15, area: true, info: 'Regrows after each harvest. Drag to fill an area.' },
+  sapling: { name: 'Sapling', cat: 'farms', cost: 10, area: true, info: 'Grows into 3 logs. Drag to fill an area.' },
+  belt:    { name: 'Belt',    cat: 'belts', cost: 5, line: true, turns: true, info: 'Drag to lay a line, or tap a start and an end.' },
   ladder:  { name: 'Ladder',  cat: 'belts', cost: 300, turns: true, info: 'Moves items to the other layer, out of its front.' },
-  path:    { name: 'Path',    cat: 'decor', cost: 2, stay: true, line: true, info: 'Decoration.' },
-  fence:   { name: 'Fence',   cat: 'decor', cost: 2, stay: true, line: true, info: 'Decoration.' },
-  lamp:    { name: 'Lamp',    cat: 'decor', cost: 10, stay: true, line: true, info: 'Decoration.' },
+  path:    { name: 'Path',    cat: 'decor', cost: 2, area: true, info: 'Decoration.' },
+  fence:   { name: 'Fence',   cat: 'decor', cost: 2, area: true, info: 'Decoration.' },
+  lamp:    { name: 'Lamp',    cat: 'decor', cost: 10, area: true, info: 'Decoration.' },
 };
 const SIM = {
   cropTicks: 120, treeTicks: 240,   // 4 ticks a second: 30 s and 60 s
-  drillTicks: 40, spawnTicks: 24, placerTicks: 4,
+  breakerTicks: 4, drillTicks: 40, spawnTicks: 24, placerTicks: 4,
   reach: 6, chestMax: 500, breakerHolds: 40,
   logsPerTree: 3, cobblePerRock: 4,
-  timerSeconds: [5, 10, 20, 30, 60],
   refund: 0.5, undergroundCost: 3000, slotCost: 500, slotGrowth: 1.5,
   awayCapMs: 8 * 3600 * 1000, awayDialogMs: 5 * 60 * 1000,
   awayWarmTicks: 960, awayExactTicks: 2880,  // simulate 12 minutes exactly, then extend that rate
@@ -422,7 +424,7 @@ const back = dir => (dir + 2) % 4;
 function newCell(type, dir = 0, setup = {}) {
   const start = {
     crop: { g: 0 }, sapling: { g: 0 }, belt: { item: null }, ladder: { item: null }, breaker: { out: [] },
-    placer: { t: 0, plant: 'sapling' }, drill: { t: 0 }, trap: { t: 0 }, timer: { t: 0, n: 10 }, chest: { item: null, n: 0 },
+    placer: { t: 0, plant: 'sapling' }, drill: { t: 0 }, trap: { t: 0 }, chest: { item: null, n: 0 },
   }[type] || {};
   return { type, dir, state: { ...start, ...setup } };
 }
@@ -434,7 +436,7 @@ function isCell(c) {
   if (!isObj(c) || !Object.hasOwn(BUILDS, c.type) || ![0, 1, 2, 3].includes(c.dir) || !isObj(c.state)) return false;
   const want = newCell(c.type).state, s = c.state, item = v => typeof v === 'string' && Object.hasOwn(ITEMS, v);
   return Object.keys(want).every(k => k === 'item' ? s.item === null || item(s.item) : k === 'out' ? Array.isArray(s.out) && s.out.every(item)
-    : k === 'plant' ? ['crop', 'sapling'].includes(s.plant) : isCount(s[k])) && (c.type !== 'timer' || s.n > 0);
+    : k === 'plant' ? ['crop', 'sapling'].includes(s.plant) : isCount(s[k]));
 }
 
 /* ---------- State ---------- */
@@ -485,12 +487,29 @@ const isBlueprint = b => isObj(b) && Array.isArray(b.cells) && [b.w, b.h].every(
   && b.cells.every(c => isObj(c) && [c.x, c.y].every(n => Number.isInteger(n) && n >= 0) && c.x < b.w && c.y < b.h && isObj(c.setup) && isCell(newCell(c.type, c.dir, c.setup)));
 const TERRAIN = { tree: 'tree', rock: 'rock', water: 'water' };
 
+// Timers were dropped in v5. Old saves get theirs refunded in full.
+let timersRefunded = 0;
+function dropTimers(data) {
+  const isTimer = c => isObj(c) && c.type === 'timer';
+  timersRefunded = 0;
+  if (isObj(data.tiles)) for (const t of Object.values(data.tiles)) {
+    if (!isObj(t) || !isObj(t.layers)) continue;
+    for (const cells of Object.values(t.layers)) if (Array.isArray(cells)) cells.forEach((c, i) => { if (isTimer(c)) { cells[i] = null; timersRefunded++; } });
+  }
+  data.coins += timersRefunded * 100;
+  if (Array.isArray(data.blueprints)) {
+    for (const b of data.blueprints) if (isObj(b) && Array.isArray(b.cells)) b.cells = b.cells.filter(c => !isTimer(c));
+    data.blueprints = data.blueprints.filter(b => !isObj(b) || !Array.isArray(b.cells) || b.cells.length);
+  }
+}
+
 // Text -> state, or null if it isn't an Isle Roll save. Missing newer fields get defaults.
 function parseSave(text) {
   let data;
   try { data = JSON.parse(text); } catch { return null; }
   if (!isObj(data)) return null;
   if (isCount(data.unlockedSlots)) data.unlockedSlots = [...CONFIG.startSlots];  // saves before v4 held a count
+  dropTimers(data);
   const s = { ...newState(), ...data };
   const ok = ['version', 'coins', 'tokens', 'rollCount', 'lastSeen'].every(k => isCount(data[k]))
     && Array.isArray(data.island) && data.island.length === CONFIG.islandSlots
@@ -513,7 +532,11 @@ function load() {
   let main = null, backup = null;
   try { main = localStorage.getItem(SAVE_KEY); backup = localStorage.getItem(BACKUP_KEY); } catch { /* storage blocked */ }
   state = main && parseSave(main);
-  if (state) { lastSavedAt = state.lastSeen; return; }
+  if (state) {
+    lastSavedAt = state.lastSeen;
+    if (timersRefunded) toast(`Machines no longer need Timers. ${timersRefunded * 100} coins refunded.`);
+    return;
+  }
   state = backup && parseSave(backup);
   if (state) { toast('Your save was damaged, so the backup was loaded.'); return; }
   state = newState();
@@ -724,7 +747,7 @@ function marketTag(id) {
 let simTicks = 0;
 const stats = new Map();     // tileId: { since, list of 10 second buckets }
 const motion = new WeakMap();  // belt cell: how its item arrived, for smooth drawing
-const pulses = new WeakMap();  // timer or breaker cell: tick it last fired
+const pulses = new WeakMap();  // breaker or seller cell: tick it last did something
 
 function bucket(tileId) {
   let s = stats.get(tileId);
@@ -826,15 +849,17 @@ function reach(tile, layer, i, dir) {
   return out;
 }
 
+const buildName = (type, tile) => type === 'crop' ? `${ITEMS[produceOf(tile, type)].name} crop` : type === 'sapling' ? `${cap(ROLL.biomes[tile.biome].tree)} tree` : BUILDS[type].name;
 function produceOf(tile, type) { const b = ROLL.biomes[tile.biome]; return type === 'crop' ? b.cropItem : b.treeItem; }
 
-function fireBreaker(at, c) {
+// Harvests everything ripe in its line, as soon as it's ripe.
+function runBreaker(at, c) {
   if (c.state.out.length >= SIM.breakerHolds) return;
   const tile = tileAt(at.slot), id = state.island[at.slot], cells = tile.layers[at.layer];
-  pulses.set(c, simTicks);
   for (const j of reach(tile, at.layer, at.i, c.dir)) {
     const p = cells[j];
     if (!p || !isRipe(p)) continue;
+    pulses.set(c, simTicks);
     const item = produceOf(tile, p.type), n = p.type === 'crop' ? 1 : SIM.logsPerTree;
     for (let k = 0; k < n; k++) { c.state.out.push(item); made(id, item); }
     if (p.type === 'crop') p.state.g = 0; else cells[j] = null;
@@ -863,18 +888,8 @@ function runMachine(at, c) {
     case 'crop': case 'sapling':
       if (!isRipe(c)) s.g += 100 + vein(tile, 'greenVein');
       break;
-    case 'timer':
-      if (++s.t < s.n * 4) break;
-      s.t = 0;
-      pulses.set(c, simTicks);
-      for (let d = 0; d < 4; d++) {
-        const n = step(at, d);
-        if (!n || n.slot !== at.slot) continue;
-        const m = cellAt(n);
-        if (m && m.type === 'breaker') fireBreaker(n, m);
-      }
-      break;
     case 'breaker':
+      if (simTicks % SIM.breakerTicks === 0) runBreaker(at, c);
       if (s.out.length && behind(s.out[0])) s.out.shift();
       break;
     case 'placer': {
@@ -1103,7 +1118,7 @@ function openLibrary(slot = null) {
   $('libList').replaceChildren(...[...state.library].reverse().map(id => {
     const t = state.tiles[id], li = el('li'), row = el(pick ? 'button' : 'div'), info = el('div'), badge = el('span', 'badge', t.rarity.toUpperCase());
     li.dataset.rarity = t.rarity;
-    info.append(el('span', '', t.name), el('small', '', [ROLL.biomes[t.biome].name, ...describe(t).slice(0, -2).map(d => d[1])].join(' · ')));
+    info.append(el('span', '', t.name), el('small', '', [ROLL.biomes[t.biome].name, growsText(t).toLowerCase(), ...describe(t).slice(0, -2).map(d => d[1])].join(' · ')));
     row.append(drawTile(t), info, badge);
     if (pick) row.addEventListener('click', () => { $('library').close(); placeTile(id, slot); });
     li.append(row);
@@ -1220,11 +1235,10 @@ function paintBuild(g, X, Y, s, c, biome) {
       break;
     }
     case 'belt': p(0, 0, 16, 16, '#3A3F52'); t(0, 0, 2, 16, '#2A2E3B'); t(14, 0, 2, 16, '#2A2E3B'); t(7, 4, 2, 3, '#F2C14E'); t(5, 6, 2, 3, '#F2C14E'); t(9, 6, 2, 3, '#F2C14E'); break;
-    case 'breaker': body('#9CA3B8'); t(3, 0, 10, 6, '#2A2E3B'); t(4, 0, 2, 3, '#FF8A7A'); t(7, 0, 2, 3, '#FF8A7A'); t(10, 0, 2, 3, '#FF8A7A'); chute(); break;
+    case 'breaker': body('#9CA3B8'); t(3, 0, 10, 6, '#2A2E3B'); for (const x of [4, 7, 10]) t(x, simTicks - (pulses.get(c) ?? -9) < 3 ? 2 : 0, 2, 3, '#FF8A7A'); chute(); break;
     case 'placer': body('#B9A27A'); t(3, 0, 10, 6, '#2A2E3B'); t(6, 1, 4, 4, '#6BCB77'); break;
     case 'drill': body('#5F78B0'); t(3, 4, 10, 3, '#C9CEDD'); t(5, 2, 6, 2, '#C9CEDD'); t(7, 0, 2, 2, '#C9CEDD'); chute(); break;
     case 'trap': body('#8A62B8'); t(2, 0, 12, 6, '#2A2E3B'); t(3, 0, 1, 6, '#EDEFF5'); t(6, 0, 1, 6, '#EDEFF5'); t(9, 0, 1, 6, '#EDEFF5'); t(12, 0, 1, 6, '#EDEFF5'); chute(); break;
-    case 'timer': body(simTicks - (pulses.get(c) ?? -9) < 2 ? '#8FD3FF' : '#4B5372'); p(3, 2, 10, 10, '#EDEFF5'); p(7, 3, 2, 5, '#12141F'); p(7, 7, 4, 2, '#12141F'); break;
     case 'seller': body(simTicks - (pulses.get(c) ?? -9) < 2 ? '#FFE08A' : '#F2C14E'); for (const r of [[7, 1, 2, 12], [4, 3, 8, 2], [4, 3, 2, 4], [4, 6, 8, 2], [10, 6, 2, 4], [4, 9, 8, 2]]) p(...r, '#12141F'); break;
     case 'chest': p(0, 0, 16, 16, '#6B4421'); p(2, 2, 12, 12, '#C9873C'); p(2, 7, 12, 1, '#6B4421'); p(6, 6, 4, 4, c.state.n ? ITEMS[c.state.item].colour : '#2A2E3B'); break;
     case 'ladder': p(0, 0, 16, 16, '#2A2E3B'); p(3, 0, 2, 16, '#D9A35C'); p(11, 0, 2, 16, '#D9A35C'); for (const y of [2, 6, 10, 14]) p(5, y, 6, 1, '#D9A35C'); t(6, 0, 4, 2, '#F2C14E'); break;
@@ -1259,6 +1273,26 @@ const slotPrice = () => Math.round(SIM.slotCost * SIM.slotGrowth ** (state.unloc
 const touching = (a, b) => Math.abs(a % SIDE - b % SIDE) + Math.abs(Math.floor(a / SIDE) - Math.floor(b / SIDE)) === 1;
 const canUnlock = slot => state.unlockedSlots.some(s => touching(s, slot));
 const placed = () => state.island.map((id, slot) => id ? slot : -1).filter(s => s >= 0);
+
+const growsText = tile => { const b = ROLL.biomes[tile.biome]; return `Grows ${b.crop.toLowerCase()} and ${b.tree}`; };
+
+// Two pictures of what a tile grows, with today's prices.
+function growsRow(tile) {
+  const row = el('div', 'grows'), b = ROLL.biomes[tile.biome];
+  for (const type of ['crop', 'sapling']) {
+    const item = produceOf(tile, type), box = el('div'), pic = el('canvas'), text = el('div'), cell = newCell(type);
+    pic.width = pic.height = 96;
+    cell.state.g = 1e9;
+    const g = pic.getContext('2d');
+    g.fillStyle = b.ground;
+    g.fillRect(0, 0, 96, 96);
+    paintBuild(g, 0, 0, 96, cell, b);
+    text.append(el('small', '', type === 'crop' ? 'Crop' : 'Tree'), el('b', '', ITEMS[item].name), el('small', '', `Sells for ${fmtPrice(price(item))}`));
+    box.append(pic, text);
+    row.append(box);
+  }
+  return row;
+}
 
 function renderIsland() {
   $('islandGrid').replaceChildren(...state.island.map((id, slot) => {
@@ -1330,7 +1364,7 @@ function renderIslandCard() {
     left.append(el('small', '', 'Producing'), el('b', 'making'));
     right.append(el('small', '', 'Sales here'), el('b', 'c-coin earning'));
     live.append(left, right);
-    card.replaceChildren(head, chips, live, island.moving
+    card.replaceChildren(head, chips, growsRow(tile), live, island.moving
       ? buttons(['TAP A SLOT · CANCEL', () => { island.moving = false; renderIsland(); }])
       : buttons(['BUILD', () => openBuilder(slot), 'main'], ['MOVE', () => { island.moving = true; renderIsland(); }], ['LIBRARY', () => {
         state.library.push(id);
@@ -1366,15 +1400,18 @@ const ui = {
   mode: 'select',       // select, place, move, remove, area (saving a blueprint), stamp
   item: null, dir: 1,
   start: null, end: null,  // the previewed cell, line or area
-  sel: null, from: null, stamp: null, armUnder: false, note: '',
+  sel: null, stamp: null, armUnder: false, note: '',
+  picked: new Set(), anchor: null,  // the multi-selection, and the cell it is moved by
+  box: null,                        // [from, to] while dragging a selection
 };
 const buildTile = () => ui.slot === null ? null : tileAt(ui.slot) || null;
 const layerCells = () => buildTile().layers[ui.layer];
 let boardDirty = true;
 
-function resetTool(mode = 'select', item = null) {
-  Object.assign(ui, { mode, item, start: null, end: null, sel: null, from: null, note: '', armUnder: false });
+function resetTool(mode = 'select', item = null, keepPicked = false) {
+  Object.assign(ui, { mode, item, start: null, end: null, sel: null, note: '', armUnder: false, box: null });
   if (mode !== 'stamp') ui.stamp = null;
+  if (!keepPicked) { ui.picked = new Set(); ui.anchor = null; }
 }
 function openBuilder(slot) {
   ui.slot = slot;
@@ -1414,12 +1451,14 @@ function lineCells() {
   const sx = Math.sign(bx - ax), sy = Math.sign(by - ay);
   for (let x = ax, y = ay; ; x += sx, y += sy) { out.push(y * N + x); if (x === bx && y === by) return out; }
 }
-function areaCells() {
-  if (ui.start === null) return [];
-  const [x0, x1] = [ui.start % N, ui.end % N].sort((a, b) => a - b), [y0, y1] = [Math.floor(ui.start / N), Math.floor(ui.end / N)].sort((a, b) => a - b), out = [];
+function areaCells([from, to] = [ui.start, ui.end]) {
+  if (from === null) return [];
+  const [x0, x1] = [from % N, to % N].sort((a, b) => a - b), [y0, y1] = [Math.floor(from / N), Math.floor(to / N)].sort((a, b) => a - b), out = [];
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push(y * N + x);
   return out;
 }
+const previewCells = () => BUILDS[ui.item].area ? areaCells() : lineCells();
+
 // Where each piece of the blueprint would land, and whether it fits.
 function stampCells() {
   if (ui.start === null) return [];
@@ -1435,21 +1474,74 @@ function pay(cost) {
 }
 
 function confirmPlace() {
-  const tile = buildTile(), def = BUILDS[ui.item], cells = lineCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item));
-  if (!ok.length) { toast(blockedBy(tile, ui.layer, cells[0], ui.item)); return; }
+  const tile = buildTile(), def = BUILDS[ui.item], cells = previewCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item));
+  if (!ok.length) { ui.note = blockedBy(tile, ui.layer, cells[0], ui.item); return; }
   if (!pay(ok.reduce((sum, i) => sum + costAt(tile, ui.layer, i, ui.item), 0))) return;
-  for (const i of ok) putBuild(tile, ui.layer, i, ui.item, ui.dir);
+  for (const i of ok) putBuild(tile, ui.layer, i, ui.item, dirFor(i));
   if (def.cat === 'machines') achieve('firstMachine');
-  if (!def.stay) { const last = ok[0]; resetTool(); ui.sel = last; }
-  else if (ui.item === 'belt') ui.start = ui.end;  // carry on from the end, so corners are easy
+  if (ui.item === 'belt') ui.start = ui.end;  // carry on from the end, so corners are easy
   else ui.start = ui.end = null;
 }
-// A drill or trap turns itself towards what it needs.
-function aim(i) {
+// A drill or trap turns itself towards what it needs. Everything else uses the chosen direction.
+function dirFor(i) {
   const want = { drill: 'ore', trap: 'spawner' }[ui.item];
-  if (!want) return;
   const ok = d => { const f = facing(buildTile(), ui.layer, i, d); return f && f.type === want; };
-  if (!ok(ui.dir)) { const d = [0, 1, 2, 3].find(ok); if (d !== undefined) ui.dir = d; }
+  if (!want || ok(ui.dir)) return ui.dir;
+  return [0, 1, 2, 3].find(ok) ?? ui.dir;
+}
+// Stretches the preview to a cell. Lines snap to the longer side; belts point the way they were drawn.
+function stretchTo(i) {
+  const [ax, ay, x, y] = [ui.start % N, Math.floor(ui.start / N), i % N, Math.floor(i / N)], dx = x - ax, dy = y - ay, def = BUILDS[ui.item];
+  if (def.area) { ui.end = i; return; }
+  if (!def.line) { ui.start = ui.end = i; return; }
+  const across = Math.abs(dx) >= Math.abs(dy);
+  ui.end = across ? ay * N + x : y * N + ax;
+  if (ui.item === 'belt' && ui.end !== ui.start) ui.dir = across ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0);
+}
+
+/* The multi-selection */
+const refundOf = i => { const c = layerCells()[i]; return !c || c.state.free ? 0 : BUILDS[c.type].cost * SIM.refund; };
+const pickedRefund = () => [...ui.picked].reduce((sum, i) => sum + refundOf(i), 0);
+function togglePick(i) {
+  if (ui.picked.delete(i)) return;
+  ui.picked.add(i);
+  ui.anchor = i;
+}
+function removePicked() {
+  const tile = buildTile(), other = ui.layer === 'surface' ? 'underground' : 'surface', refund = pickedRefund();
+  let n = 0, contents = 0;
+  for (const i of ui.picked) {
+    const c = layerCells()[i];
+    if (!c) continue;
+    if (c.type === 'chest' && c.state.n) contents += sell(c.state.item, c.state.n);
+    if (c.type === 'ladder') tile.layers[other][i] = null;
+    layerCells()[i] = null;
+    n++;
+  }
+  state.coins += refund;
+  ui.picked = new Set();
+  ui.note = `Removed ${n}. ${fmtPrice(refund)} coins back.` + (contents ? ` Chest contents sold for ${fmt(contents)}.` : '');
+}
+// Where each picked build would land if the anchor moved to ui.start.
+function moveCells() {
+  if (ui.start === null) return [];
+  const tile = buildTile(), dx = ui.start % N - ui.anchor % N, dy = Math.floor(ui.start / N) - Math.floor(ui.anchor / N);
+  return [...ui.picked].filter(i => layerCells()[i]).map(from => {
+    const x = from % N + dx, y = Math.floor(from / N) + dy, i = y * N + x, c = layerCells()[from];
+    if (x < 0 || x >= N || y < 0 || y >= N) return { from, i: -1, c, ok: false };
+    return { from, i, c, ok: c.type !== 'ladder' && !terrain(tile, ui.layer)[i] && (!layerCells()[i] || ui.picked.has(i)) && (!isPlant(c) || canGrow(tile, ui.layer)) };
+  });
+}
+function confirmMove() {
+  const list = moveCells(), bad = list.filter(m => !m.ok);
+  if (bad.length) {
+    ui.note = bad.some(m => m.c.type === 'ladder') ? "Ladders can't move. Tap it to leave it out." : `${bad.length} of ${list.length} won't fit there.`;
+    return;
+  }
+  for (const m of list) layerCells()[m.from] = null;
+  for (const m of list) layerCells()[m.i] = m.c;
+  resetTool('move');
+  ui.note = `Moved ${list.length}. Pick something else, or tap Move to finish.`;
 }
 
 function harvest(i) {
@@ -1479,75 +1571,100 @@ function clearAt(i) {
   save();
 }
 
-function removeAt(i) {
-  const tile = buildTile(), c = layerCells()[i];
-  let back = c.state.free ? 0 : BUILDS[c.type].cost * SIM.refund, extra = '';
-  if (c.type === 'chest' && c.state.n) extra = ` Contents sold for ${fmt(sell(c.state.item, c.state.n))}.`;
-  state.coins += back;
-  layerCells()[i] = null;
-  if (c.type === 'ladder') tile.layers[ui.layer === 'surface' ? 'underground' : 'surface'][i] = null;
-  ui.sel = null;
-  ui.note = `${BUILDS[c.type].name} removed. ${back ? fmtPrice(back) + ' coins back.' : 'No refund: a Placer planted it.'}${extra}`;
-}
-
 function tapCell(i) {
-  const tile = buildTile(), c = layerCells()[i], f = terrain(tile, ui.layer)[i], same = ui.start !== null && i === ui.end;
+  const tile = buildTile(), c = layerCells()[i], f = terrain(tile, ui.layer)[i];
   ui.note = '';
   if (ui.mode === 'place') {
-    const inLine = ui.start !== null && i !== ui.start && (i % N === ui.start % N || Math.floor(i / N) === Math.floor(ui.start / N));
-    if (same) confirmPlace();
-    else if (BUILDS[ui.item].line && inLine) {
-      ui.end = i;
-      const dx = Math.sign(i % N - ui.start % N), dy = Math.sign(Math.floor(i / N) - Math.floor(ui.start / N));
-      ui.dir = [0, 1, 2, 3].find(d => DX[d] === dx && DY[d] === dy);
-    } else { ui.start = ui.end = i; aim(i); }
+    const inLine = ui.start !== null && (i % N === ui.start % N || Math.floor(i / N) === Math.floor(ui.start / N));
+    if (previewCells().includes(i)) confirmPlace();
+    else if (inLine) stretchTo(i);
+    else ui.start = ui.end = i;
   } else if (ui.mode === 'move') {
-    if (ui.from === null) {
-      if (!c) ui.note = 'Tap something you built.';
-      else if (c.type === 'ladder') ui.note = 'Ladders sit on both layers. Remove it and place a new one.';
-      else ui.from = i;
-    } else if (i === ui.from) ui.from = ui.start = ui.end = null;
-    else if (same) {
-      const moving = layerCells()[ui.from];
-      const why = c ? 'Something is already there.' : blockedBy(tile, ui.layer, i, moving.type);
-      if (why) ui.note = why;
-      else { layerCells()[i] = moving; layerCells()[ui.from] = null; ui.from = ui.start = ui.end = null; ui.note = 'Moved. Tap another, or tap Move to finish.'; }
-    } else ui.start = ui.end = i;
+    if (moveCells().some(m => m.i === i)) confirmMove();
+    else if (c) { ui.start = null; togglePick(i); if (!ui.picked.has(ui.anchor)) ui.anchor = [...ui.picked][0] ?? null; }
+    else if (ui.picked.size) ui.start = i;
+    else ui.note = 'Tap something you built.';
   } else if (ui.mode === 'remove') {
-    if (!c) { ui.sel = null; ui.note = f ? 'Rolled terrain stays. Tap Remove to finish, then tap it to see your options.' : ''; }
-    else if (ui.sel === i) removeAt(i);
-    else ui.sel = i;
+    if (ui.picked.has(i)) removePicked();
+    else if (c) togglePick(i);
+    else { ui.picked = new Set(); if (f) ui.note = 'Rolled terrain stays. Tap Remove to finish, then tap it to see your options.'; }
   } else if (ui.mode === 'area') {
-    if (ui.start === null) ui.start = ui.end = i;
-    else if (same && i !== ui.start) saveArea();
-    else ui.end = i;
+    if (ui.start === null) ui.start = i;
+    ui.end = i;
   } else if (ui.mode === 'stamp') {
-    const x = Math.min(i % N, N - ui.stamp.w), y = Math.min(Math.floor(i / N), N - ui.stamp.h), at = y * N + x;
-    if (ui.start === at) confirmStamp(); else ui.start = ui.end = at;
+    const x = Math.min(i % N, N - ui.stamp.w), y = Math.min(Math.floor(i / N), N - ui.stamp.h);
+    if (stampCells().some(s => s.i === i) || ui.start === y * N + x) confirmStamp(); else ui.start = ui.end = y * N + x;
+  } else if (ui.picked.size) {
+    if (c) togglePick(i); else ui.picked = new Set();
   } else if (c && isPlant(c) && isRipe(c)) { ui.sel = null; harvest(i); }
-  else if (c && c.type === 'timer' && ui.sel === i) nextTimer(c);
   else ui.sel = c || f ? i : null;
-  boardDirty = true;
-  renderBuildPanel();
 }
-function nextTimer(c) {
-  const list = SIM.timerSeconds;
-  c.state.n = list[(list.indexOf(c.state.n) + 1) % list.length];
-  c.state.t = 0;
+
+/* Fingers on the grid: a tap, a drag, or a hold that starts a multi-selection */
+const HOLD_MS = 380;
+let touch = null;  // { id, from, at, moved, held, timer, before }
+
+function cellFrom(e) {
+  const r = $('board').getBoundingClientRect(), clamp = v => Math.max(0, Math.min(N - 1, Math.floor(v * N)));
+  return clamp((e.clientY - r.top) / r.height) * N + clamp((e.clientX - r.left) / r.width);
+}
+function refreshBoard() { boardDirty = true; renderBuildPanel(); }
+
+function boardDown(e) {
+  if (touch || !e.isPrimary || e.button) return;
+  const i = cellFrom(e);
+  touch = { id: e.pointerId, from: i, at: i, moved: false, held: false, before: new Set(ui.picked) };
+  $('board').setPointerCapture(e.pointerId);
+  if (['select', 'remove', 'move'].includes(ui.mode) && layerCells()[i]) touch.timer = setTimeout(() => {
+    if (!touch) return;
+    touch.held = true;
+    ui.sel = ui.start = null;
+    ui.note = '';
+    ui.picked.add(i);
+    ui.anchor = i;
+    if (navigator.vibrate) navigator.vibrate(15);
+    refreshBoard();
+  }, HOLD_MS);
+}
+function boardMove(e) {
+  if (!touch || e.pointerId !== touch.id) return;
+  const i = cellFrom(e);
+  if (i === touch.at) return;
+  clearTimeout(touch.timer);
+  touch.at = i;
+  touch.moved = true;
+  ui.note = '';
+  if (ui.mode === 'place') { ui.start = touch.from; stretchTo(i); }
+  else if (ui.mode === 'area') { ui.start = touch.from; ui.end = i; }
+  else if (ui.mode === 'stamp') ui.start = ui.end = Math.min(Math.floor(i / N), N - ui.stamp.h) * N + Math.min(i % N, N - ui.stamp.w);
+  else if (ui.mode === 'move' && touch.before.has(touch.from)) { ui.anchor = touch.from; ui.start = i; }  // dragging the selection itself
+  else {
+    ui.sel = ui.start = null;
+    ui.box = [touch.from, i];
+    ui.picked = new Set([...touch.before, ...areaCells(ui.box).filter(j => layerCells()[j])]);
+    ui.anchor = ui.picked.has(touch.from) ? touch.from : [...ui.picked][0] ?? null;
+  }
+  refreshBoard();
+}
+function boardUp(e) {
+  if (!touch || e.pointerId !== touch.id) return;
+  const t = touch;
+  clearTimeout(t.timer);
+  touch = null;
+  ui.box = null;
+  if (e.type === 'pointerup') {
+    if (!t.moved && !t.held) tapCell(t.from);
+    else if (ui.mode === 'move' && ui.start !== null) confirmMove();
+  }
+  refreshBoard();
 }
 
 /* Blueprints */
-function saveArea() {
-  const cells = areaCells(), x0 = Math.min(...cells.map(i => i % N)), y0 = Math.floor(cells[0] / N), found = [];
-  for (const i of cells) {
-    const c = layerCells()[i];
-    if (!c) continue;
-    const setup = c.type === 'timer' ? { n: c.state.n } : c.type === 'placer' ? { plant: c.state.plant } : {};
-    found.push({ x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup });
-  }
+function saveArea(list = areaCells()) {
+  const cells = list.filter(i => layerCells()[i]), xs = cells.map(i => i % N), ys = cells.map(i => Math.floor(i / N)), x0 = Math.min(...xs), y0 = Math.min(...ys);
+  const found = cells.map(i => { const c = layerCells()[i]; return { x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup: c.type === 'placer' ? { plant: c.state.plant } : {} }; });
   if (!found.length) { ui.note = 'Nothing built in that area.'; ui.start = ui.end = null; return; }
-  const last = cells.at(-1);
-  state.blueprints.push({ w: last % N - x0 + 1, h: Math.floor(last / N) - y0 + 1, cells: found });
+  state.blueprints.push({ w: Math.max(...xs) - x0 + 1, h: Math.max(...ys) - y0 + 1, cells: found });
   save();
   resetTool();
   ui.note = `Saved as Blueprint ${state.blueprints.length}.`;
@@ -1557,8 +1674,8 @@ function confirmStamp() {
   if (!ok.length) { toast('Nothing fits there.'); return; }
   if (!pay(stampCost(list))) return;
   for (const c of ok) if (!layerCells()[c.i]) putBuild(tile, ui.layer, c.i, c.type, c.dir, { ...c.setup });
-  resetTool();
-  ui.note = `Stamped ${plural(ok.length, 'piece')}` + (ok.length < list.length ? `, skipped ${list.length - ok.length} blocked.` : '.');
+  ui.start = ui.end = null;
+  ui.note = `Stamped ${plural(ok.length, 'piece')}` + (ok.length < list.length ? `, skipped ${list.length - ok.length} blocked.` : '.') + ' Tap to stamp another.';
 }
 function openBlueprints() {
   $('bpList').replaceChildren(...state.blueprints.map((bp, n) => {
@@ -1585,14 +1702,12 @@ function openBlueprints() {
 /* What the info line says, and its button */
 function statusOf(i) {
   const tile = buildTile(), c = layerCells()[i], s = c.state, at = { slot: ui.slot, layer: ui.layer, i };
-  const nextTo = type => [0, 1, 2, 3].some(d => { const n = step(at, d), m = n && n.slot === ui.slot && cellAt(n); return m && m.type === type; });
   const exit = step(at, back(c.dir)), taker = exit && cellAt(exit);
   const out = taker && ['belt', 'seller', 'chest', 'ladder'].includes(taker.type) ? '' : 'Needs a belt, seller or chest behind it (gold edge).';
   switch (c.type) {
     case 'crop': case 'sapling': return `${ITEMS[produceOf(tile, c.type)].name}: ${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown.`;
-    case 'breaker': return !nextTo('timer') ? 'Needs a Timer touching it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : 'Running on its Timer.');
+    case 'breaker': { const n = reach(tile, ui.layer, i, c.dir).length; return !n ? 'Nothing it can reach ahead. Rotate or move it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : `Harvesting ${plural(n, 'cell')} ahead.`); }
     case 'placer': return `Replanting ${s.plant === 'crop' ? 'crop plots' : 'saplings'} ahead.`;
-    case 'timer': return `Pulses every ${s.n} seconds.`;
     case 'drill': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'ore' ? 'Not facing ore. Rotate or move it.' : out || 'Mining iron ore.'; }
     case 'trap': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'spawner' ? 'Not facing a mob spawner.' : out || `Collecting ${ITEMS[MOB_DROPS[f.kind]].name.toLowerCase()}.`; }
     case 'seller': return 'Sells whatever reaches it.';
@@ -1608,24 +1723,26 @@ function infoLine() {
   const act = fn => () => { fn(); boardDirty = true; renderBuildPanel(); };
   if (ui.mode === 'place') {
     const def = BUILDS[ui.item];
-    if (ui.start === null) return [`${def.name}: ${def.info}`];
-    const cells = lineCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item)), cost = ok.reduce((s, i) => s + costAt(tile, ui.layer, i, ui.item), 0);
+    if (ui.note) return [ui.note];
+    if (ui.start === null) return [`${buildName(ui.item, tile)}: ${def.info}`, 'DONE', act(() => resetTool())];
+    const cells = previewCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item)), cost = ok.reduce((s, i) => s + costAt(tile, ui.layer, i, ui.item), 0);
     if (!ok.length) return [blockedBy(tile, ui.layer, cells[0], ui.item)];
-    if (ui.item === 'belt' && ui.start === ui.end && layerCells()[ui.start]) return ['Tap where this belt should run to next.', 'NEW LINE', act(() => { ui.start = ui.end = null; })];
-    return [`${cells.length > 1 ? `${ok.length} of ${cells.length} cells. ` : ''}Tap again to place${def.line && cells.length === 1 ? ', or tap a cell in line' : ''}.`, `PLACE · ${fmt(cost)}`, act(confirmPlace)];
+    if (ui.item === 'belt' && ui.start === ui.end && layerCells()[ui.start]) return ['Drag or tap where the belt runs next.', 'DONE', act(() => resetTool())];
+    return [cells.length > 1 ? `${ok.length} of ${cells.length} cells. Tap them to place.` : 'Tap again to place, or drag for more.', `PLACE · ${fmt(cost)}`, act(confirmPlace)];
   }
   if (ui.mode === 'stamp') {
-    if (ui.start === null) return ['Tap where the top left corner should go.'];
+    if (ui.start === null) return [ui.note || 'Tap or drag to where it should go.', 'DONE', act(() => resetTool())];
     const list = stampCells();
     return [`${list.filter(x => x.ok).length} of ${list.length} pieces fit.`, `STAMP · ${fmt(stampCost(list))}`, act(confirmStamp)];
   }
   if (ui.note) return [ui.note];
-  if (ui.mode === 'move') return [ui.from === null ? 'Tap what you want to move.' : ui.start === null ? 'Now tap where it goes.' : 'Tap again to move it here.'];
-  if (ui.mode === 'area') return ui.start === null ? ['Tap one corner of the area to save.'] : ['Tap the opposite corner.', 'SAVE AREA', act(saveArea)];
-  if (ui.mode === 'remove') return c ? [`${BUILDS[c.type].name}: tap again to remove.`, `+${fmtPrice(c.state.free ? 0 : BUILDS[c.type].cost * SIM.refund)}`, act(() => removeAt(ui.sel))] : ['Tap a build to remove it for half its cost.'];
+  const n = ui.picked.size;
+  if (ui.mode === 'move') return !n ? ['Tap what to move, or drag across a group.'] : ui.start === null ? [`${n} selected. Tap where to go, or drag them.`] : ['Tap again to move here.', 'MOVE', act(confirmMove)];
+  if (ui.mode === 'area') return ui.start === null ? ['Drag across the area to save.'] : ['Drag again to change it.', 'SAVE AREA', act(() => saveArea())];
+  if (ui.mode === 'remove') return n ? [`${n} selected. Tap one again to remove.`, `REMOVE ${n} · +${fmtPrice(pickedRefund())}`, act(removePicked)] : ['Tap builds, or drag across a group. Half the cost comes back.'];
+  if (n) return [`${n} selected. Now tap Move, Remove, Rotate or Blueprint.`, 'CLEAR', act(() => resetTool())];
   if (c) {
     const i = ui.sel, name = `${BUILDS[c.type].name}: ${statusOf(i)}`;
-    if (c.type === 'timer') return [name, 'CHANGE', act(() => nextTimer(c))];
     if (c.type === 'placer') return [name, c.state.plant === 'crop' ? 'SAPLINGS' : 'CROPS', act(() => { c.state.plant = c.state.plant === 'crop' ? 'sapling' : 'crop'; })];
     if (c.type === 'chest' && c.state.n) return [name, 'SELL ALL', act(() => { ui.note = `Sold ${c.state.n} for ${fmt(sell(c.state.item, c.state.n))} coins.`; c.state.n = 0; c.state.item = null; })];
     return [name];
@@ -1641,7 +1758,7 @@ function infoLine() {
     if (f.type === 'water') return ['Water: build around it.'];
     return [f.type === 'greenVein' ? `Green vein: +${f.strength}% growth on this tile.` : `Red vein: +${f.strength}% mobs on this tile.`];
   }
-  return ['Pick an item below, or tap the grid to inspect it.'];
+  return ['Pick an item, tap to inspect, or drag to select a group.'];
 }
 
 const TOOL_BUTTONS = { move: 'toolMove', remove: 'toolRemove' };
@@ -1661,6 +1778,7 @@ function renderBuildPanel() {
   for (const mode in TOOL_BUTTONS) $(TOOL_BUTTONS[mode]).classList.toggle('on', ui.mode === mode);
   $('toolBp').classList.toggle('on', ui.mode === 'area' || ui.mode === 'stamp');
   all('#cats button').forEach(b => b.classList.toggle('on', b.dataset.cat === ui.cat));
+  $('items').style.setProperty('--n', Math.max(3, Object.values(BUILDS).filter(d => d.cat === ui.cat).length));
   $('items').replaceChildren(...Object.entries(BUILDS).filter(([, d]) => d.cat === ui.cat).map(([type, d]) => {
     const b = el('button', 'item' + (ui.mode === 'place' && ui.item === type ? ' on' : '')), pic = el('canvas');
     pic.width = pic.height = 64;
@@ -1669,7 +1787,7 @@ function renderBuildPanel() {
     paintBuild(pic.getContext('2d'), 0, 0, 64, cell, ROLL.biomes[tile.biome]);
     const cost = el('b', '', fmt(d.cost));
     cost.dataset.cost = d.cost;
-    b.append(pic, el('span', '', d.name), cost);
+    b.append(pic, el('span', '', buildName(type, tile)), cost);
     b.addEventListener('click', () => {
       if (ui.mode === 'place' && ui.item === type) resetTool(); else resetTool('place', type);
       boardDirty = true;
@@ -1693,6 +1811,7 @@ function renderBuild() {
   if (!tile) return;
   $('builder').dataset.rarity = tile.rarity;
   $('buildName').textContent = tile.name;
+  $('buildGrows').textContent = growsText(tile);
   $('buildRarity').textContent = tile.rarity.toUpperCase();
   $('prevTile').disabled = $('nextTile').disabled = placed().length < 2;
   renderBuildPanel();
@@ -1747,11 +1866,13 @@ function drawBoard(frac) {
     g.fillStyle = 'rgba(255,255,255,.22)';
     for (const j of reach(tile, ui.layer, i, dir)) g.fillRect(...xy(j), s, s);
   };
-  if (ui.mode === 'place') for (const i of lineCells()) { const ok = !blockedBy(tile, ui.layer, i, ui.item); if (ok) range(i, ui.item, ui.dir); ghost(i, ui.item, ui.dir, ok); }
+  if (ui.mode === 'place') for (const i of previewCells()) { const ok = !blockedBy(tile, ui.layer, i, ui.item), dir = dirFor(i); if (ok) range(i, ui.item, dir); ghost(i, ui.item, dir, ok); }
   if (ui.mode === 'stamp' && ui.start !== null) { for (const c of stampCells()) ghost(c.i, c.type, c.dir, c.ok, c.setup); outline(ui.start, '#8FD3FF', false, ui.stamp.w, ui.stamp.h); }
   if (ui.mode === 'area' && ui.start !== null) { const a = areaCells(), z = a.at(-1); outline(a[0], '#8FD3FF', true, z % N - a[0] % N + 1, Math.floor(z / N) - Math.floor(a[0] / N) + 1); }
-  if (ui.mode === 'move' && ui.from !== null) { outline(ui.from, '#EDEFF5', false); if (ui.start !== null) { const c = cells[ui.from]; ghost(ui.start, c.type, c.dir, !cells[ui.start] && !blockedBy(tile, ui.layer, ui.start, c.type)); } }
-  if (ui.sel !== null) { const c = cells[ui.sel]; if (c) range(ui.sel, c.type, c.dir); outline(ui.sel, ui.mode === 'remove' ? '#FF8A7A' : '#F2C14E', false); }
+  for (const i of ui.picked) if (cells[i]) outline(i, ui.mode === 'remove' ? '#FF8A7A' : '#EDEFF5', false);
+  if (ui.mode === 'move') for (const m of moveCells()) if (m.i >= 0) ghost(m.i, m.c.type, m.c.dir, m.ok);
+  if (ui.box) { const a = areaCells(ui.box), z = a.at(-1); outline(a[0], '#8FD3FF', true, z % N - a[0] % N + 1, Math.floor(z / N) - Math.floor(a[0] / N) + 1); }
+  if (ui.sel !== null) { const c = cells[ui.sel]; if (c) range(ui.sel, c.type, c.dir); outline(ui.sel, '#F2C14E', false); }
   return moving;
 }
 
@@ -1759,13 +1880,20 @@ function drawBoard(frac) {
 const COLOURS = { up: '#6BCB77', down: '#FF8A7A', flat: '#A3A9BF' };
 function fmtPrice(n) { return n < 100 ? n.toFixed(1) : fmt(n); }
 
+// Where each item comes from, worked out from the biomes.
+function sourceOf(id) {
+  const b = Object.values(ROLL.biomes).find(x => x.cropItem === id || x.treeItem === id), mob = Object.keys(MOB_DROPS).find(m => MOB_DROPS[m] === id);
+  if (b) return `Grows in ${b.name}`;
+  return mob ? `${cap(mob)} spawners` : { cobble: 'Clearing rocks', ore: 'Drills on ore', glowmoss: 'Ruins', part: 'Sealed chests' }[id];
+}
+
 function buildMarket() {
   $('marketList').replaceChildren(...Object.entries(ITEMS).map(([id, it]) => {
     const li = el('li'), left = el('div'), name = el('span', 'm-name'), dot = el('i'), right = el('div', 'm-right');
     li.dataset.item = id;
     dot.style.background = it.colour;
     name.append(dot, it.name);
-    left.append(name, el('small', 'm-tag'));
+    left.append(name, el('small', 'm-src', sourceOf(id)), el('small', 'm-tag'));
     right.append(el('b', 'm-price'), el('small', 'm-change'));
     li.append(left, right);
     left.insertAdjacentHTML('afterend', '<svg width="72" height="26" viewBox="0 0 72 26" aria-hidden="true"><polyline fill="none" stroke-width="2"/></svg>');
@@ -1988,16 +2116,19 @@ buildMarket();
 $('goIsland').addEventListener('click', () => showTab('island'));
 $('prevTile').addEventListener('click', () => shiftTile(-1));
 $('nextTile').addEventListener('click', () => shiftTile(1));
-$('board').addEventListener('click', e => {
-  const r = $('board').getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
-  if (x >= 0 && x < N && y >= 0 && y < N) tapCell(y * N + x);
-});
+$('board').addEventListener('pointerdown', boardDown);
+$('board').addEventListener('pointermove', boardMove);
+$('board').addEventListener('pointerup', boardUp);
+$('board').addEventListener('pointercancel', boardUp);
+$('board').addEventListener('contextmenu', e => e.preventDefault());  // a hold selects instead
+// Without this the browser reads a drag as a scroll, and can swallow the next tap on a button.
+$('board').addEventListener('touchstart', e => e.preventDefault(), { passive: false });
 // Every builder button: do something, then redraw the panel and the grid.
 const onBuild = (id, fn) => $(id).addEventListener('click', () => { fn(); boardDirty = true; renderBuildPanel(); });
 $('infoBtn').addEventListener('click', () => { if (infoAction) infoAction(); });
 $('cats').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]');
-  if (b) { ui.cat = b.dataset.cat; renderBuildPanel(); $('items').scrollLeft = 0; }
+  if (b) { ui.cat = b.dataset.cat; renderBuildPanel(); }
 });
 onBuild('tabSurface', () => { ui.layer = 'surface'; resetTool(); });
 onBuild('tabUnder', () => {
@@ -2013,13 +2144,20 @@ onBuild('tabUnder', () => {
 onBuild('toolRotate', () => {
   const c = ui.sel !== null && layerCells()[ui.sel];
   ui.note = '';
-  if (ui.mode === 'place') ui.dir = (ui.dir + (ui.start !== ui.end ? 2 : 1)) % 4;
+  if (ui.picked.size) { for (const i of ui.picked) { const p = layerCells()[i]; if (p && BUILDS[p.type].turns) p.dir = (p.dir + 1) % 4; } return; }
+  if (ui.mode === 'place') ui.dir = (ui.dir + (ui.item === 'belt' && ui.start !== ui.end ? 2 : 1)) % 4;
   else if (ui.mode === 'select' && c && BUILDS[c.type].turns) c.dir = (c.dir + 1) % 4;
   else ui.note = 'Pick an item to place, or tap a machine or belt, then Rotate.';
 });
-onBuild('toolMove', () => resetTool(ui.mode === 'move' ? 'select' : 'move'));
-onBuild('toolRemove', () => resetTool(ui.mode === 'remove' ? 'select' : 'remove'));
-onBuild('toolBp', () => { resetTool(); openBlueprints(); });
+// A selection made first is kept, so the tool acts on it. A single inspected build counts as one.
+function useTool(mode) {
+  if (ui.mode === mode) { resetTool(); return; }
+  if (ui.mode === 'select' && !ui.picked.size && ui.sel !== null && layerCells()[ui.sel]) togglePick(ui.sel);
+  resetTool(mode, null, true);
+}
+onBuild('toolMove', () => useTool('move'));
+onBuild('toolRemove', () => useTool('remove'));
+onBuild('toolBp', () => { if (ui.picked.size) saveArea([...ui.picked]); else { resetTool(); openBlueprints(); } });
 onBuild('bpNew', () => { $('blueprints').close(); resetTool('area'); });
 window.addEventListener('resize', () => { if (tab === 'build' && buildTile()) sizeBoard(); });
 $('openOdds').addEventListener('click', () => $('odds').showModal());
