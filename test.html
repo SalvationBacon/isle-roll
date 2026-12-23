@@ -298,7 +298,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 7;
+const VERSION = 8;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -389,13 +389,13 @@ const MARKET = {
 // Everything stays selected after placing. line: can be laid in a row. area: can fill a rectangle.
 const BUILDS = {
   breaker: { name: 'Breaker', cat: 'machines', cost: 400, line: true, turns: true, info: 'Harvests ripe crops and trees up to 6 cells ahead. Drops go behind it.' },
-  placer:  { name: 'Placer',  cat: 'machines', cost: 500, line: true, turns: true, info: 'Replants empty cells up to 6 ahead.' },
+  placer:  { name: 'Placer',  cat: 'machines', cost: 500, line: true, turns: true, info: 'Plants empty plots up to 6 cells ahead, so farms run by themselves.' },
   seller:  { name: 'Seller',  cat: 'machines', cost: 150, line: true, info: 'Sells whatever reaches it at the live price.' },
   drill:   { name: 'Drill',   cat: 'machines', cost: 600, line: true, turns: true, info: 'Face it at ore. Drops go behind it.' },
   trap:    { name: 'Trap',    cat: 'machines', cost: 500, line: true, turns: true, info: 'Face it at a mob spawner. Drops go behind it.' },
   chest:   { name: 'Chest',   cat: 'machines', cost: 100, line: true, info: 'Stores 500 of one item. Tap it to sell.' },
-  crop:    { name: 'Crop plot', cat: 'farms', cost: 15, area: true, info: 'Regrows after each harvest. Drag to fill an area.' },
-  sapling: { name: 'Sapling', cat: 'farms', cost: 10, area: true, info: 'Grows into 3 logs. Drag to fill an area.' },
+  crop:    { name: 'Crop plot', cat: 'farms', cost: 15, area: true, info: 'Drag to lay plots. Tap an empty one to plant it, or use a Placer.' },
+  sapling: { name: 'Sapling', cat: 'farms', cost: 10, area: true, info: 'Grows 3 logs. Tap an empty plot to plant it, or use a Placer.' },
   belt:    { name: 'Belt',    cat: 'belts', cost: 5, line: true, turns: true, info: 'Drag to lay a line, or tap a start and an end.' },
   ladder:  { name: 'Ladder',  cat: 'belts', cost: 300, turns: true, info: 'Moves items to the other layer, out of its front.' },
   path:    { name: 'Path',    cat: 'decor', cost: 2, area: true, info: 'Decoration.' },
@@ -426,19 +426,22 @@ const back = dir => (dir + 2) % 4;
 function newCell(type, dir = 0, setup = {}) {
   const start = {
     crop: { g: 0 }, sapling: { g: 0 }, belt: { item: null }, ladder: { item: null }, breaker: { out: [] },
-    placer: { t: 0, plant: 'sapling' }, drill: { t: 0 }, trap: { t: 0 }, chest: { item: null, n: 0 },
+    placer: { t: 0 }, drill: { t: 0 }, trap: { t: 0 }, chest: { item: null, n: 0 },
   }[type] || {};
   return { type, dir, state: { ...start, ...setup } };
 }
 const isPlant = c => c.type === 'crop' || c.type === 'sapling';
+// A plot stays after its harvest, marked empty until it's planted again.
+const isEmpty = c => isPlant(c) && !!c.state.empty;
+function clearPlot(c) { c.state.g = 0; c.state.empty = true; }
+function plant(c) { c.state.g = 0; delete c.state.empty; }
 const isRipe = c => c.state.g >= (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks) * 100;
 
 function isCell(c) {
   if (c === null) return true;
   if (!isObj(c) || !Object.hasOwn(BUILDS, c.type) || ![0, 1, 2, 3].includes(c.dir) || !isObj(c.state)) return false;
   const want = newCell(c.type).state, s = c.state, item = v => typeof v === 'string' && Object.hasOwn(ITEMS, v);
-  return Object.keys(want).every(k => k === 'item' ? s.item === null || item(s.item) : k === 'out' ? Array.isArray(s.out) && s.out.every(item)
-    : k === 'plant' ? ['crop', 'sapling'].includes(s.plant) : isCount(s[k]));
+  return Object.keys(want).every(k => k === 'item' ? s.item === null || item(s.item) : k === 'out' ? Array.isArray(s.out) && s.out.every(item) : isCount(s[k]));
 }
 
 /* ---------- State ---------- */
@@ -505,6 +508,20 @@ function dropTimers(data) {
   }
 }
 
+// Before v8 a Placer grew plants on bare ground. Give those cells plots, so old farms carry on.
+let placersUpdated = false;
+function layPlots(s) {
+  placersUpdated = false;
+  for (const tile of Object.values(s.tiles)) for (const layer in tile.layers) tile.layers[layer].forEach((c, i) => {
+    if (!c || c.type !== 'placer' || !c.state.plant) return;
+    if (canGrow(tile, layer)) for (const j of reach(tile, layer, i, c.dir)) {
+      if (!tile.layers[layer][j]) tile.layers[layer][j] = newCell(c.state.plant === 'crop' ? 'crop' : 'sapling', 0, { free: true, empty: true });  // free: no refund when removed
+    }
+    delete c.state.plant;
+    placersUpdated = true;
+  });
+}
+
 // Text -> state, or null if it isn't an Isle Roll save. Missing newer fields get defaults.
 function parseSave(text) {
   let data;
@@ -524,6 +541,7 @@ function parseSave(text) {
     && Array.isArray(s.autoPick) && s.autoPick.every(id => Object.hasOwn(ROLL.features, id))
     && (s.pendingRoll === null || isTile(s.pendingRoll));
   if (!ok) return null;
+  layPlots(s);
   ensureMarket(s);
   return s;
 }
@@ -537,6 +555,7 @@ function load() {
   if (state) {
     lastSavedAt = state.lastSeen;
     if (timersRefunded) toast(`Machines no longer need Timers. ${timersRefunded * 100} coins refunded.`);
+    else if (placersUpdated) toast('Plots now stay after a harvest. Placers replant them.');
     return;
   }
   state = backup && parseSave(backup);
@@ -839,7 +858,7 @@ function advanceBelt(at, done) {
   if (deliver(next, c.state.item, c.dir)) c.state.item = null;
 }
 
-// Cells a Breaker or Placer can reach: straight ahead, through plants and bare ground, stopping at anything else.
+// Cells a Breaker or Placer can reach: straight ahead, through plots and bare ground, stopping at anything else.
 function reach(tile, layer, i, dir) {
   const out = [], map = terrain(tile, layer);
   let x = i % N, y = Math.floor(i / N);
@@ -869,7 +888,7 @@ function runBreaker(at, c) {
     pulses.set(c, simTicks);
     const item = produceOf(tile, p.type), n = p.type === 'crop' ? 1 : SIM.logsPerTree;
     for (let k = 0; k < n; k++) { c.state.out.push(item); made(id, item); }
-    if (p.type === 'crop') p.state.g = 0; else cells[j] = null;
+    clearPlot(p);
   }
 }
 
@@ -893,7 +912,7 @@ function runMachine(at, c) {
   const behind = item => deliver(step(at, back(c.dir)), item, back(c.dir));
   switch (c.type) {
     case 'crop': case 'sapling':
-      if (!isRipe(c)) s.g += 100 + vein(tile, 'greenVein');
+      if (!s.empty && !isRipe(c)) s.g += 100 + vein(tile, 'greenVein');
       break;
     case 'breaker':
       if (simTicks % SIM.breakerTicks === 0) runBreaker(at, c);
@@ -902,9 +921,8 @@ function runMachine(at, c) {
     case 'placer': {
       if (++s.t < SIM.placerTicks) break;
       s.t = 0;
-      if (!canGrow(tile, at.layer)) break;
-      const j = reach(tile, at.layer, at.i, c.dir).find(k => !tile.layers[at.layer][k]);
-      if (j !== undefined) tile.layers[at.layer][j] = newCell(s.plant, 0, { free: true });  // free: no refund when removed
+      const cells = tile.layers[at.layer], j = reach(tile, at.layer, at.i, c.dir).find(k => cells[k] && isEmpty(cells[k]));
+      if (j !== undefined) plant(cells[j]);
       break;
     }
     case 'drill': {
@@ -1231,11 +1249,13 @@ function paintBuild(g, X, Y, s, c, biome) {
     case 'crop': {
       const f = Math.min(1, c.state.g / (SIM.cropTicks * 100)), h = 2 + Math.floor(f * 8);
       p(0, 0, 16, 16, '#8A5A35');
+      if (isEmpty(c)) { for (const x of [2, 7, 12]) p(x, 1, 2, 14, '#6B4421'); break; }
       for (const x of [1, 6, 11]) { p(x, 13 - h, 4, h, f === 1 ? '#4E8F3A' : '#7CB342'); if (f === 1) p(x, 2, 4, 5, ITEMS[biome.cropItem].colour); }
       break;
     }
     case 'sapling': {
       const f = Math.min(1, c.state.g / (SIM.treeTicks * 100));
+      if (isEmpty(c)) { p(2, 6, 12, 9, '#8A5A35'); p(5, 9, 6, 3, '#6B4421'); break; }
       p(2, 14, 12, 2, '#8A5A35');
       if (f === 1) { p(6, 10, 4, 5, biome.trunk); p(1, 0, 14, 11, biome.leaf); p(1, 9, 14, 2, 'rgba(0,0,0,.25)'); p(4, 2, 3, 3, 'rgba(255,255,255,.3)'); }
       else { const w = 4 + Math.floor(f * 4) * 2; p(7, 10, 2, 4, biome.trunk); p(8 - w / 2, 11 - w * .7, w, w * .7, biome.leaf); }
@@ -1452,7 +1472,8 @@ function blockedBy(tile, layer, i, type) {
 function putBuild(tile, layer, i, type, dir, setup) {
   const old = tile.layers[layer][i];
   if (old && type === 'belt') { old.dir = dir; return; }
-  tile.layers[layer][i] = newCell(type, dir, setup);
+  const c = tile.layers[layer][i] = newCell(type, dir, setup);
+  if (isPlant(c)) clearPlot(c);  // plots are laid empty
   if (type === 'ladder') tile.layers[layer === 'surface' ? 'underground' : 'surface'][i] = newCell(type, dir);
 }
 const costAt = (tile, layer, i, type) => tile.layers[layer][i] ? 0 : BUILDS[type].cost;
@@ -1521,8 +1542,7 @@ function undo() {
   for (const c of step.cells) {
     const now = layers[c.l][c.i];
     if (c.dir !== undefined) { if (now === c.after) now.dir = c.dir; continue; }
-    // Leave the cell alone if something else is there now, unless a Placer planted it.
-    if (now && now !== c.after && !(isPlant(now) && now.state.free && c.before)) continue;
+    if (now && now !== c.after) continue;  // something else is there now
     if (placing && now && now.type === 'chest' && now.state.n) contents += sell(now.state.item, now.state.n);
     layers[c.l][c.i] = gone.has(c.before) ? null : c.before;
   }
@@ -1612,7 +1632,7 @@ function confirmMoveNow() {
 
 function harvest(i) {
   const tile = buildTile(), c = layerCells()[i], item = produceOf(tile, c.type), n = c.type === 'crop' ? 1 : SIM.logsPerTree;
-  c.state.g = 0;  // picked by hand, a tree leaves a sapling behind
+  clearPlot(c);
   ui.note = `Sold ${n} ${ITEMS[item].name.toLowerCase()} for ${fmtPrice(sell(item, n))} coins.`;
   ui.sold = { note: ui.note, item };
 }
@@ -1663,7 +1683,8 @@ function tapCell(i) {
     if (stampCells().some(s => s.i === i) || ui.start === y * N + x) confirmStamp(); else ui.start = ui.end = y * N + x;
   } else if (ui.picked.size) {
     if (c) togglePick(i); else ui.picked = new Set();
-  } else if (c && isPlant(c) && isRipe(c)) { ui.sel = null; harvest(i); }
+  } else if (c && isPlant(c) && isRipe(c)) { ui.sel = i; harvest(i); }
+  else if (c && isEmpty(c) && ui.sel === i) plant(c);
   else ui.sel = c || f ? i : null;
 }
 
@@ -1729,7 +1750,7 @@ function boardUp(e) {
 /* Blueprints */
 function saveArea(list = areaCells()) {
   const cells = list.filter(i => layerCells()[i]), xs = cells.map(i => i % N), ys = cells.map(i => Math.floor(i / N)), x0 = Math.min(...xs), y0 = Math.min(...ys);
-  const found = cells.map(i => { const c = layerCells()[i]; return { x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup: c.type === 'placer' ? { plant: c.state.plant } : {} }; });
+  const found = cells.map(i => { const c = layerCells()[i]; return { x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup: {} }; });
   if (!found.length) { ui.note = 'Nothing built in that area.'; ui.start = ui.end = null; return; }
   state.blueprints.push({ w: Math.max(...xs) - x0 + 1, h: Math.max(...ys) - y0 + 1, cells: found });
   save();
@@ -1775,7 +1796,7 @@ function statusOf(i) {
   switch (c.type) {
     case 'crop': case 'sapling': return `${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown · sells for ${fmtPrice(quote(produceOf(tile, c.type), yieldOf(c.type)))}`;
     case 'breaker': { const n = reach(tile, ui.layer, i, c.dir).length; return !n ? 'Nothing it can reach ahead. Rotate or move it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : `Harvesting ${plural(n, 'cell')} ahead.`); }
-    case 'placer': return `Replanting ${s.plant === 'crop' ? 'crop plots' : 'saplings'} ahead.`;
+    case 'placer': { const n = reach(tile, ui.layer, i, c.dir).filter(j => layerCells()[j]).length; return n ? `Replanting ${plural(n, 'plot')} ahead.` : 'No plots ahead. Lay crops or trees in front of it.'; }
     case 'drill': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'ore' ? 'Not facing ore. Rotate or move it.' : out || 'Mining iron ore.'; }
     case 'trap': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'spawner' ? 'Not facing a mob spawner.' : out || `Collecting ${ITEMS[MOB_DROPS[f.kind]].name.toLowerCase()}.`; }
     case 'seller': return 'Sells whatever reaches it.';
@@ -1803,15 +1824,15 @@ function infoLine() {
     const list = stampCells();
     return [`${list.filter(x => x.ok).length} of ${list.length} pieces fit.`, `STAMP · ${fmt(stampCost(list))}`, act(confirmStamp)];
   }
-  if (ui.note) return [ui.note];
   const n = ui.picked.size;
+  if (ui.mode === 'select' && !n && c && isEmpty(c)) return [ui.note || `${buildName(c.type, tile)}: empty, ready to plant.`, 'PLANT', act(() => { ui.note = ''; plant(c); })];
+  if (ui.note) return [ui.note];
   if (ui.mode === 'move') return !n ? ['Tap what to move, or drag across a group.'] : ui.start === null ? [`${n} selected. Tap where to go, or drag them.`] : ['Tap again to move here.', 'MOVE', act(confirmMove)];
   if (ui.mode === 'area') return ui.start === null ? ['Drag across the area to save.'] : ['Drag again to change it.', 'SAVE AREA', act(() => saveArea())];
   if (ui.mode === 'remove') return n ? [`${n} selected. Tap one again to remove.`, `REMOVE ${n} · +${fmtPrice(pickedRefund())}`, act(removePicked)] : ['Tap builds, or drag across a group. Half the cost comes back.'];
   if (n) return [`${n} selected. Now tap Move, Remove, Rotate or Blueprint.`, 'CLEAR', act(() => resetTool())];
   if (c) {
     const i = ui.sel, name = `${buildName(c.type, tile)}: ${statusOf(i)}`;
-    if (c.type === 'placer') return [name, c.state.plant === 'crop' ? 'SAPLINGS' : 'CROPS', act(() => { c.state.plant = c.state.plant === 'crop' ? 'sapling' : 'crop'; })];
     if (c.type === 'chest' && c.state.n) return [name, 'SELL ALL', act(() => { ui.note = `Sold ${c.state.n} for ${fmt(sell(c.state.item, c.state.n))} coins.`; c.state.n = 0; c.state.item = null; })];
     return [name];
   }
