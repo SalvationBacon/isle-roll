@@ -133,6 +133,8 @@ button.small{padding:0 6px}
 .info .btn{min-height:44px;font-size:12px;flex:none}
 #cats,#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #cats button,#tools button{min-height:44px;border-radius:8px;background:var(--raised);font:700 10px var(--pixel)}
+#tools{grid-template-columns:minmax(0,6fr) minmax(0,5fr) minmax(0,6fr) minmax(0,8fr) 46px;gap:5px}#toolUndo{display:grid;place-items:center}#toolUndo:disabled{opacity:.3}
+@media (max-width:379px){#tools button{font-size:9px}}
 #cats .on{background:var(--coin);color:var(--bg)}
 #tools .on{outline:2px solid var(--coin);outline-offset:-2px}
 #items{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
@@ -218,7 +220,7 @@ button.small{padding:0 6px}
         <div class="info"><div><span id="infoText" role="status"></span><small id="infoTrend" hidden></small></div><button class="btn main" id="infoBtn" hidden></button></div>
         <div id="cats"><button data-cat="machines">MACHINES</button><button data-cat="farms">FARMS</button><button data-cat="belts">BELTS</button><button data-cat="decor">DECOR</button></div>
         <div id="items"></div>
-        <div id="tools"><button id="toolRotate">ROTATE</button><button id="toolMove">MOVE</button><button id="toolRemove" style="color:var(--down)">REMOVE</button><button id="toolBp" style="color:var(--token)">BLUEPRINT</button></div>
+        <div id="tools"><button id="toolRotate">ROTATE</button><button id="toolMove">MOVE</button><button id="toolRemove" style="color:var(--down)">REMOVE</button><button id="toolBp" style="color:var(--token)">BLUEPRINT</button><button id="toolUndo" aria-label="Undo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 4L4 9l5 5M4 9h16v10h-9"/></svg></button></div>
       </section>
     </div>
   </main>
@@ -296,7 +298,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 6;
+const VERSION = 7;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -1480,14 +1482,65 @@ const stampCost = list => list.reduce((sum, c) => sum + (c.ok ? BUILDS[c.type].c
 function pay(cost) {
   if (state.coins < cost) { toast(`You need ${fmt(Math.ceil(cost))} coins.`); return false; }
   state.coins -= cost;
+  opCoins -= cost;
   return true;
 }
 
-function confirmPlace() {
+/* Undo: each tile keeps its own list of building steps until the game is closed */
+const UNDO_MAX = 30;
+const undoSteps = new Map();  // tileId: [{ what, layer, coins, cells }]
+let opCoins = 0;              // coins paid (-) or refunded (+) by the step being recorded
+
+// Runs a building step and remembers every cell it changed.
+function undoable(what, fn) {
+  const id = state.island[ui.slot], layers = state.tiles[id].layers, was = {}, cells = [];
+  for (const l in layers) was[l] = layers[l].map(c => [c, c && c.dir]);
+  opCoins = 0;
+  fn();
+  for (const l in layers) layers[l].forEach((after, i) => {
+    const [before, dir] = was[l][i];
+    if (after !== before) cells.push({ l, i, before, after });
+    else if (after && after.dir !== dir) cells.push({ l, i, before, after, dir });
+  });
+  if (!cells.length) return;
+  const steps = undoSteps.get(id) || [];
+  steps.push({ what, layer: ui.layer, coins: opCoins, cells });
+  undoSteps.set(id, steps.slice(-UNDO_MAX));
+}
+const lastStep = () => (undoSteps.get(state.island[ui.slot]) || []).at(-1);
+
+function undo() {
+  const step = lastStep(), layers = buildTile().layers;
+  if (!step) return;
+  // The farm has kept running, so some of what was built may have been harvested since.
+  const gone = new Set(step.cells.filter(c => c.after && layers[c.l][c.i] !== c.after).map(c => c.after));
+  const placing = step.what === 'placing' || step.what === 'stamping';
+  let coins = -step.coins, contents = 0;
+  if (placing) for (const c of step.cells) if (!c.before && c.l === step.layer && gone.has(c.after)) coins -= BUILDS[c.after.type].cost;
+  if (state.coins + coins < 0) { ui.note = `Undoing that costs ${fmt(Math.ceil(-coins))} coins: the refund has to go back.`; return; }
+  for (const c of step.cells) {
+    const now = layers[c.l][c.i];
+    if (c.dir !== undefined) { if (now === c.after) now.dir = c.dir; continue; }
+    // Leave the cell alone if something else is there now, unless a Placer planted it.
+    if (now && now !== c.after && !(isPlant(now) && now.state.free && c.before)) continue;
+    if (placing && now && now.type === 'chest' && now.state.n) contents += sell(now.state.item, now.state.n);
+    layers[c.l][c.i] = gone.has(c.before) ? null : c.before;
+  }
+  state.coins += coins;
+  undoSteps.get(state.island[ui.slot]).pop();
+  ui.layer = step.layer;
+  ui.start = ui.end = ui.sel = ui.anchor = null;
+  ui.picked = new Set();
+  ui.note = `Undid ${step.what}.` + (coins ? ` ${coins > 0 ? '+' : '-'}${fmtPrice(Math.abs(coins))} coins.` : '') + (contents ? ` Chest contents sold for ${fmt(contents)}.` : '');
+}
+
+const confirmPlace = () => undoable('placing', confirmPlaceNow);
+function confirmPlaceNow() {
   const tile = buildTile(), def = BUILDS[ui.item], cells = previewCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item));
   if (!ok.length) { ui.note = blockedBy(tile, ui.layer, cells[0], ui.item); return; }
   if (!pay(ok.reduce((sum, i) => sum + costAt(tile, ui.layer, i, ui.item), 0))) return;
-  for (const i of ok) putBuild(tile, ui.layer, i, ui.item, dirFor(i));
+  const dirs = ok.map(dirFor);
+  for (const [n, i] of ok.entries()) putBuild(tile, ui.layer, i, ui.item, dirs[n]);
   if (def.cat === 'machines') achieve('firstMachine');
   if (ui.item === 'belt') ui.start = ui.end;  // carry on from the end, so corners are easy
   else ui.start = ui.end = null;
@@ -1517,18 +1570,20 @@ function togglePick(i) {
   ui.picked.add(i);
   ui.anchor = i;
 }
-function removePicked() {
+const removePicked = () => undoable('removing', removePickedNow);
+function removePickedNow() {
   const tile = buildTile(), other = ui.layer === 'surface' ? 'underground' : 'surface', refund = pickedRefund();
   let n = 0, contents = 0;
   for (const i of ui.picked) {
     const c = layerCells()[i];
     if (!c) continue;
-    if (c.type === 'chest' && c.state.n) contents += sell(c.state.item, c.state.n);
+    if (c.type === 'chest' && c.state.n) { contents += sell(c.state.item, c.state.n); c.state.item = null; c.state.n = 0; }
     if (c.type === 'ladder') tile.layers[other][i] = null;
     layerCells()[i] = null;
     n++;
   }
   state.coins += refund;
+  opCoins += refund;
   ui.picked = new Set();
   ui.note = `Removed ${n}. ${fmtPrice(refund)} coins back.` + (contents ? ` Chest contents sold for ${fmt(contents)}.` : '');
 }
@@ -1542,7 +1597,8 @@ function moveCells() {
     return { from, i, c, ok: c.type !== 'ladder' && !terrain(tile, ui.layer)[i] && (!layerCells()[i] || ui.picked.has(i)) && (!isPlant(c) || canGrow(tile, ui.layer)) };
   });
 }
-function confirmMove() {
+const confirmMove = () => undoable('moving', confirmMoveNow);
+function confirmMoveNow() {
   const list = moveCells(), bad = list.filter(m => !m.ok);
   if (bad.length) {
     ui.note = bad.some(m => m.c.type === 'ladder') ? "Ladders can't move. Tap it to leave it out." : `${bad.length} of ${list.length} won't fit there.`;
@@ -1680,7 +1736,8 @@ function saveArea(list = areaCells()) {
   resetTool();
   ui.note = `Saved as Blueprint ${state.blueprints.length}.`;
 }
-function confirmStamp() {
+const confirmStamp = () => undoable('stamping', confirmStampNow);
+function confirmStampNow() {
   const tile = buildTile(), list = stampCells(), ok = list.filter(c => c.ok);
   if (!ok.length) { toast('Nothing fits there.'); return; }
   if (!pay(stampCost(list))) return;
@@ -1800,6 +1857,7 @@ function renderBuildPanel() {
   const tile = buildTile();
   if (!tile) return;
   renderInfo();
+  $('toolUndo').disabled = !lastStep();
   for (const mode in TOOL_BUTTONS) $(TOOL_BUTTONS[mode]).classList.toggle('on', ui.mode === mode);
   $('toolBp').classList.toggle('on', ui.mode === 'area' || ui.mode === 'stamp');
   all('#cats button').forEach(b => b.classList.toggle('on', b.dataset.cat === ui.cat));
@@ -2014,6 +2072,7 @@ function replaceState(next, message) {
   state.lastSeen = Date.now();  // an old save doesn't earn for the time it sat in a file
   advanceMarket(state.lastSeen);
   stats.clear();
+  undoSteps.clear();
   island.slot = ui.slot = null;
   resetTool();
   renderRoll();
@@ -2169,11 +2228,12 @@ onBuild('tabUnder', () => {
 onBuild('toolRotate', () => {
   const c = ui.sel !== null && layerCells()[ui.sel];
   ui.note = '';
-  if (ui.picked.size) { for (const i of ui.picked) { const p = layerCells()[i]; if (p && BUILDS[p.type].turns) p.dir = (p.dir + 1) % 4; } return; }
+  if (ui.picked.size) { undoable('rotating', () => { for (const i of ui.picked) { const p = layerCells()[i]; if (p && BUILDS[p.type].turns) p.dir = (p.dir + 1) % 4; } }); return; }
   if (ui.mode === 'place') ui.dir = (ui.dir + (ui.item === 'belt' && ui.start !== ui.end ? 2 : 1)) % 4;
-  else if (ui.mode === 'select' && c && BUILDS[c.type].turns) c.dir = (c.dir + 1) % 4;
+  else if (ui.mode === 'select' && c && BUILDS[c.type].turns) undoable('rotating', () => { c.dir = (c.dir + 1) % 4; });
   else ui.note = 'Pick an item to place, or tap a machine or belt, then Rotate.';
 });
+onBuild('toolUndo', undo);
 // A selection made first is kept, so the tool acts on it. A single inspected build counts as one.
 function useTool(mode) {
   if (ui.mode === mode) { resetTool(); return; }
