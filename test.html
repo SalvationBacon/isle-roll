@@ -319,7 +319,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 10;
+const VERSION = 11;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -347,7 +347,7 @@ const ROLL = {
     redVein:   { oneIn: 50,  name: 'Red vein',      cells: [3, 4], strength: [5, 50], brings: 'spawner', effect: 'Always has a mob spawner, and speeds it up' },
     spawner:   { oneIn: 40,  name: 'Mob spawner',   cells: [1, 1], kinds: ['zombie', 'skeleton', 'spider'], effect: 'A trap beside it collects drops. Red veins bring one too' },
     chests:    { oneIn: 100, name: 'Sealed chests', cells: [1, 2], effect: 'One-off loot' },
-    ruins:     { oneIn: 600, name: 'Ruins',         cells: [4, 7], amount: [20, 40], effect: '2 sealed chests and glowmoss' },
+    ruins:     { oneIn: 600, name: 'Ruins',         cells: [4, 7], amount: [20, 40], effect: '2 sealed chests, and glowmoss that never runs out' },
   },
   ruinsChests: 2,
   // Equal odds. trees, rocks and water are how many cells of each, [min, max].
@@ -440,7 +440,7 @@ const BUILDS = {
   breaker: { name: 'Breaker', cat: 'machines', cost: 400, line: true, turns: true, info: 'Harvests ripe crops and trees up to {reach} cells ahead. Drops go behind it.' },
   placer:  { name: 'Placer',  cat: 'machines', cost: 500, line: true, turns: true, info: 'Plants empty plots up to {reach} cells ahead, so farms run by themselves.' },
   seller:  { name: 'Seller',  cat: 'machines', cost: 150, line: true, info: 'Sells whatever reaches it at the live price.' },
-  drill:   { name: 'Drill',   cat: 'machines', cost: 600, line: true, turns: true, info: 'Face it at ore. Drops go behind it.' },
+  drill:   { name: 'Drill',   cat: 'machines', cost: 600, line: true, turns: true, info: 'Face it at ore or glowmoss. Drops go behind it.' },
   trap:    { name: 'Trap',    cat: 'machines', cost: 500, line: true, turns: true, info: 'Face it at a mob spawner. Drops go behind it.' },
   chest:   { name: 'Chest',   cat: 'machines', cost: 100, line: true, info: 'Stores {chest} of one item. Tap it to sell.' },
   crop:    { name: 'Crop plot', cat: 'farms', cost: 15, area: true, info: 'Drag to lay plots. Tap an empty one to plant it, or use a Placer.' },
@@ -454,12 +454,15 @@ const BUILDS = {
 const SIM = {
   cropTicks: 120, treeTicks: 240,   // 4 ticks a second: 30 s and 60 s
   breakerTicks: 4, drillTicks: 40, spawnTicks: 24, placerTicks: 4,
+  mossTicks: 160, mossRegrowMs: 30 * 60 * 1000,  // glowmoss: a Drill's time for one, and a hand-mined cell's time to grow back
+ 
   reach: 6, chestMax: 500, breakerHolds: 40,
   logsPerTree: 3, cobblePerRock: 4,
   refund: 0.5, undergroundCost: 3000, slotCost: 500, slotGrowth: 1.5,
   awayCapMs: 8 * 3600 * 1000, awayDialogMs: 5 * 60 * 1000,
   awayWarmTicks: 960, awayExactTicks: 2880,  // simulate 12 minutes exactly, then extend that rate
 };
+const DRILLS = { ore: 'ore', ruins: 'glowmoss' };  // what a Drill gets from each kind of terrain
 const MOB_DROPS = { zombie: 'flesh', skeleton: 'bone', spider: 'string' };
 // Chest loot: one of these per chest.
 const LOOT = [
@@ -510,7 +513,7 @@ function newState() {
     skills: {},                                    // skillId: level
     island: Array(CONFIG.islandSlots).fill(null),  // null | tileId
     library: [],                                   // tileIds not on the island
-    tiles: {},        // id: { seed, biome, name, rarity, features[], cleared[], layers }
+    tiles: {},        // id: { seed, biome, name, rarity, features[], cleared[], layers, moss? }, moss is cell: when it was last mined
     market: {},       // itemId: { soldRecently, demand, history[] }
     achievements: {},
     pendingRoll: null,                             // rolled but not yet kept
@@ -538,6 +541,7 @@ function isTile(t) {
 // A tile you own also has its cleared cells and both layers of builds.
 function isOwnedTile(t) {
   return isTile(t) && isCount(t.seed) && Array.isArray(t.cleared) && t.cleared.every(Number.isInteger) && isObj(t.layers)
+    && (t.moss === undefined || (isObj(t.moss) && Object.values(t.moss).every(isCount)))
     && ['surface', 'underground'].every(l => Array.isArray(t.layers[l]) && t.layers[l].length === CELLS && t.layers[l].every(isCell));
 }
 const isBlueprint = b => isObj(b) && Array.isArray(b.cells) && [b.w, b.h].every(n => Number.isInteger(n) && n > 0 && n <= N)
@@ -574,6 +578,14 @@ function layPlots(s) {
   });
 }
 
+// Before v11 glowmoss could only be mined once. It comes back, except under something built since.
+function regrowMoss(s) {
+  for (const t of Object.values(s.tiles)) {
+    const f = t.features.find(x => x.type === 'ruins');
+    if (f) t.cleared = t.cleared.filter(i => !f.cells.includes(i) || t.layers.surface[i]);
+  }
+}
+
 // Text -> state, or null if it isn't an Isle Roll save. Missing newer fields get defaults.
 function parseSave(text) {
   let data;
@@ -595,6 +607,7 @@ function parseSave(text) {
     && (s.pendingRoll === null || isTile(s.pendingRoll));
   if (!ok) return null;
   layPlots(s);
+  regrowMoss(s);
   ensureMarket(s);
   return s;
 }
@@ -980,9 +993,10 @@ function runMachine(at, c) {
     }
     case 'drill': {
       const f = facing(tile, at.layer, at.i, c.dir);
-      if (!f || f.type !== 'ore') break;
-      if (s.t < SIM.drillTicks * 100) s.t += machineSpeed();
-      if (s.t >= SIM.drillTicks * 100 && behind('ore')) { s.t -= SIM.drillTicks * 100; made(id, 'ore'); }
+      if (!f || !DRILLS[f.type]) break;
+      const item = DRILLS[f.type], full = (item === 'ore' ? SIM.drillTicks : SIM.mossTicks) * 100;
+      if (s.t < full) s.t += machineSpeed();
+      if (s.t >= full && behind(item)) { s.t = (s.t - full) % full; made(id, item); }
       break;
     }
     case 'trap': {
@@ -1106,8 +1120,9 @@ function recycleTile(id) {
 const recycleText = tile => { const v = recycleValue(tile); return `RECYCLE +${v.shards}`; };
 const sureText = tile => { const v = recycleValue(tile); return v.coins ? `SURE? +${fmt(v.coins)} COINS` : 'SURE?'; };
 
-function keepTile() {
-  if (libraryFull()) { openLibrary(); return; }
+// With a full library, you pick a tile to swap out first.
+function keepTile(swapped = false) {
+  if (libraryFull() && !swapped) { openLibrary(null, true); return; }
   const tile = state.pendingRoll, id = 't' + state.rollCount, empty = () => Array(CONFIG.grid ** 2).fill(null);
   state.tiles[id] = { ...tile, cleared: [], layers: { surface: empty(), underground: empty() } };
   state.library.push(id);
@@ -1165,7 +1180,7 @@ function describe(tile) {
     return cells.length ? { ...f, cells, amount: f.amount && Math.round(f.amount * cells.length / f.cells.length) } : null;
   };
   const ruins = find('ruins'), chests = find('chests'), green = find('greenVein'), red = find('redVein'), spawner = find('spawner'), ore = find('ore');
-  if (ruins) out.push(['Rare block', `Glowmoss × ${ruins.amount}`, '#5FE0D6']);
+  if (ruins) out.push(['Rare block', `Glowmoss, ${plural(ruins.cells.length, 'cell')}`, '#5FE0D6']);
   if (chests) out.push(['Loot', plural(chests.cells.length, 'sealed chest'), '#F2C14E']);
   if (green) out.push(['Vein', `Green ${green.strength} · +${green.strength}% growth`, '#B8F5A6']);
   if (red) out.push(['Vein', `Red ${red.strength} · +${red.strength}% mobs`, '#FF8A7A']);
@@ -1216,7 +1231,7 @@ function renderRoll(fresh = false, kept = '') {
 
 function renderRollButtons() {
   const t = state.pendingRoll, can = state.tokens >= ROLL.cost, open = state.rollCount >= AUTO_UNLOCK;
-  setText($('rollMain'), autoTimer ? 'STOP' : t ? (libraryFull() ? 'LIBRARY FULL · MAKE ROOM' : 'KEEP TILE') : can ? `ROLL · ${ROLL.cost}` : 'NO TOKENS');
+  setText($('rollMain'), autoTimer ? 'STOP' : t ? (libraryFull() ? 'KEEP · SWAP ONE OUT' : 'KEEP TILE') : can ? `ROLL · ${ROLL.cost}` : 'NO TOKENS');
   $('rollMain').disabled = !autoTimer && !t && !can;
   $('recycle').hidden = !t || !!autoTimer;
   $('rollPair').className = $('recycle').hidden ? 'pair' : 'trio';
@@ -1230,13 +1245,13 @@ function renderRollButtons() {
   $('autoBtn').disabled = !!autoTimer;
 }
 
-// With a slot, tapping a tile places it there.
-function openLibrary(slot = null) {
+// With a slot, tapping a tile places it there. With swap, the tile you recycle makes way for the new roll.
+function openLibrary(slot = null, swap = false) {
   const pick = Number.isInteger(slot);
   $('libEmpty').hidden = state.library.length > 0;
-  $('libTitle').textContent = `YOUR TILES · ${state.library.length}/${libraryMax()}`;
+  $('libTitle').textContent = swap ? 'SWAP ONE OUT' : `YOUR TILES · ${state.library.length}/${libraryMax()}`;
   $('libHint').hidden = !pick && !libraryFull();
-  $('libHint').textContent = pick ? 'Tap the tile to place.' : `Your library is full. Recycle a tile, place one, or level up Bigger library in Skills.`;
+  $('libHint').textContent = swap ? `Your library is full. Pick a tile to recycle, and ${state.pendingRoll.name} (${cap(state.pendingRoll.rarity)}) takes its place.` : pick ? 'Tap the tile to place.' : `Your library is full. Recycle a tile, place one, or level up Bigger library in Skills.`;
   $('libList').replaceChildren(...[...state.library].reverse().map(id => {
     const t = state.tiles[id], li = el('li'), row = el(pick ? 'button' : 'div'), info = el('div'), badge = el('span', 'badge', t.rarity.toUpperCase());
     li.dataset.rarity = t.rarity;
@@ -1245,10 +1260,11 @@ function openLibrary(slot = null) {
     if (pick) row.addEventListener('click', () => { $('library').close(); placeTile(id, slot); });
     li.append(row);
     if (!pick) {
-      const b = el('button', 'btn small ghost c-shard', recycleText(t));
+      const b = el('button', 'btn small ghost c-shard', swap ? `SWAP OUT · +${plural(SHARDS[t.rarity], 'SHARD').replace('SHARDs', 'SHARDS')}` : recycleText(t));
       b.addEventListener('click', () => {
         if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = sureText(t); b.className = 'btn small armed'; return; }
         recycleTile(id);
+        if (swap) { $('library').close(); lockTaps(); keepTile(true); return; }
         renderRoll();
         renderIsland();
         openLibrary();
@@ -1346,6 +1362,7 @@ function paintTerrain(g, X, Y, s, type, biome) {
     case 'redVein': p(1, 1, 14, 14, '#8A2F2A'); p(4, 4, 8, 8, '#FF8A7A'); break;
     case 'spawner': p(0, 0, 16, 16, '#9CA3B8'); p(2, 2, 12, 12, '#2A2E3B'); p(5, 5, 6, 6, '#FF9F43'); break;
     case 'chests': p(1, 2, 14, 12, '#6B4421'); p(3, 4, 10, 8, '#C9873C'); p(6, 6, 4, 4, '#F2C14E'); break;
+    case 'bareRuins': p(0, 0, 16, 16, '#127A74'); p(2, 2, 6, 6, '#0E5F5A'); p(9, 8, 5, 5, '#0E5F5A'); break;
     case 'ruins': p(0, 0, 16, 16, '#127A74'); p(2, 2, 6, 6, '#5FE0D6'); p(9, 8, 5, 5, '#1AA39B'); break;
   }
 }
@@ -1685,8 +1702,8 @@ function confirmPlaceNow() {
 }
 // A drill or trap turns itself towards what it needs. Everything else uses the chosen direction.
 function dirFor(i) {
-  const want = { drill: 'ore', trap: 'spawner' }[ui.item];
-  const ok = d => { const f = facing(buildTile(), ui.layer, i, d); return f && f.type === want; };
+  const want = { drill: Object.keys(DRILLS), trap: ['spawner'] }[ui.item];
+  const ok = d => { const f = facing(buildTile(), ui.layer, i, d); return f && want.includes(f.type); };
   if (!want || ok(ui.dir)) return ui.dir;
   return [0, 1, 2, 3].find(ok) ?? ui.dir;
 }
@@ -1763,12 +1780,20 @@ function openChest(tile, i) {
   return `The chest held a ${ITEMS[loot.item].name.toLowerCase()}. Sold for ${fmt(sell(loot.item, 1))} coins.`;
 }
 const mossPerCell = f => f.amount / f.cells.length;
+const mossWait = (tile, i) => Math.max(0, ((tile.moss && tile.moss[i]) || 0) + SIM.mossRegrowMs - state.lastSeen);  // 0 when it's ready
+function mineMoss(tile, i) {
+  if (mossWait(tile, i)) return;
+  const n = mossPerCell(terrain(tile, 'surface')[i]);
+  tile.moss = { ...tile.moss, [i]: state.lastSeen };
+  ui.note = `Sold ${Math.round(n * 10) / 10} glowmoss for ${fmtPrice(sell('glowmoss', n))} coins. It grows back in ${SIM.mossRegrowMs / 60000} min.`;
+  save();
+}
 
 function clearAt(i) {
   const tile = buildTile(), f = terrain(tile, ui.layer)[i], b = ROLL.biomes[tile.biome];
   if (f.type === 'chests') ui.note = openChest(tile, i);
   else {
-    const [item, n] = f.type === 'tree' ? [b.treeItem, SIM.logsPerTree] : f.type === 'rock' ? ['cobble', SIM.cobblePerRock] : ['glowmoss', mossPerCell(f)];
+    const [item, n] = f.type === 'tree' ? [b.treeItem, SIM.logsPerTree] : ['cobble', SIM.cobblePerRock];
     ui.note = `Sold ${Math.round(n * 10) / 10} ${ITEMS[item].name.toLowerCase()} for ${fmtPrice(sell(item, n))} coins.`;
   }
   clearTerrain(tile, ui.layer, i);
@@ -1915,7 +1940,7 @@ function statusOf(i) {
     case 'crop': case 'sapling': return `${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown · sells for ${fmtPrice(quote(produceOf(tile, c.type), yieldOf(c.type)))}`;
     case 'breaker': { const n = reach(tile, ui.layer, i, c.dir).length; return !n ? 'Nothing it can reach ahead. Rotate or move it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : `Harvesting ${plural(n, 'cell')} ahead.`); }
     case 'placer': { const n = reach(tile, ui.layer, i, c.dir).filter(j => layerCells()[j]).length; return n ? `Replanting ${plural(n, 'plot')} ahead.` : 'No plots ahead. Lay crops or trees in front of it.'; }
-    case 'drill': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'ore' ? 'Not facing ore. Rotate or move it.' : out || 'Mining iron ore.'; }
+    case 'drill': { const f = facing(tile, ui.layer, i, c.dir); return !f || !DRILLS[f.type] ? 'Not facing ore or glowmoss. Rotate or move it.' : out || `Mining ${ITEMS[DRILLS[f.type]].name.toLowerCase()}.`; }
     case 'trap': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'spawner' ? 'Not facing a mob spawner.' : out || `Collecting ${ITEMS[MOB_DROPS[f.kind]].name.toLowerCase()}.`; }
     case 'seller': return 'Sells whatever reaches it.';
     case 'chest': return s.n ? `${s.n} / ${chestMax()} ${ITEMS[s.item].name.toLowerCase()}.` : 'Empty.';
@@ -1959,7 +1984,10 @@ function infoLine() {
     if (f.type === 'tree') return [`Rolled tree: ${SIM.logsPerTree} ${ITEMS[b.treeItem].name.toLowerCase()}s, once.`, 'CLEAR', clear];
     if (f.type === 'rock') return [`Rock: ${SIM.cobblePerRock} cobblestone, once.`, 'CLEAR', clear];
     if (f.type === 'chests') return ['Sealed chest: one-off loot.', 'OPEN', clear];
-    if (f.type === 'ruins') return [`Glowmoss sells for about ${fmt(price('glowmoss'))} each.`, 'MINE', clear];
+    if (f.type === 'ruins') {
+      const wait = mossWait(tile, ui.sel), text = `Glowmoss, about ${fmt(price('glowmoss'))} each. Put a Drill beside it to mine it forever.`;
+      return wait ? [`Growing back: ${fmtTime(wait)}. A Drill beside it still works.`] : [text, 'MINE', act(() => mineMoss(tile, ui.sel))];
+    }
     if (f.type === 'ore') return ['Ore: put a Drill beside it.'];
     if (f.type === 'spawner') return [`${cap(f.kind)} spawner: put a Trap beside it.`];
     if (f.type === 'water') return ['Water: build around it.'];
@@ -2055,7 +2083,7 @@ function drawBoard(frac) {
   g.fillStyle = 'rgba(0,0,0,.16)';
   for (let n = 1; n < N; n++) { g.fillRect(n * s, 0, line, board.height); g.fillRect(0, n * s, board.width, line); }
   for (let i = 0; i < CELLS; i++) {
-    if (map[i]) paintTerrain(g, ...xy(i), s, map[i].type, b);
+    if (map[i]) paintTerrain(g, ...xy(i), s, map[i].type === 'ruins' && mossWait(tile, i) ? 'bareRuins' : map[i].type, b);
     else if (cells[i]) paintBuild(g, ...xy(i), s, cells[i], b);
   }
   let moving = false;
