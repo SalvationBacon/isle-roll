@@ -50,7 +50,7 @@ h1,h2,p{margin:0}
 #nav button[aria-current]{color:var(--coin)}
 
 #update{margin:0 12px 8px;min-height:48px;border-radius:8px;background:var(--token);color:var(--bg);font:700 12px var(--pixel)}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 36px);background:var(--raised);border:2px solid var(--edge);border-radius:8px;padding:10px 14px;font-size:14px;margin:0;color:var(--text)}
+#toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));pointer-events:none;z-index:5;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 36px);background:var(--raised);border:2px solid var(--edge);border-radius:8px;padding:10px 14px;font-size:14px;margin:0;color:var(--text)}
 
 dialog{width:min(calc(100vw - 24px),440px);max-width:none;max-height:calc(100dvh - 24px);overflow-y:auto;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:14px}
 dialog::backdrop{background:rgba(6,7,12,.75)}
@@ -63,6 +63,60 @@ dialog h2{font:700 16px var(--pixel)}
 .btn.main{background:var(--coin);color:var(--bg)}
 .btn.bad{color:var(--down)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+[data-rarity=common]{--r:#A3A9BF;--halo:#1C2030}[data-rarity=uncommon]{--r:#6BCB77;--halo:#16281C}
+[data-rarity=rare]{--r:#5AA9FF;--halo:#142438}[data-rarity=epic]{--r:#B58CFF;--halo:#241C38}
+[data-rarity=legendary]{--r:#F2C14E;--halo:#2A2210}
+.badge{font:700 11px var(--pixel);color:var(--bg);background:var(--r);padding:4px 7px;border-radius:4px}
+.test-chip{font:700 10px var(--pixel);color:var(--bg);background:var(--down);padding:4px 6px;border-radius:4px;letter-spacing:0}
+
+.dim{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--panel);padding:4px;border-radius:8px}
+.dim button{min-height:44px;border-radius:6px;background:#5DAE5B;color:#0F1A10;font:700 11px var(--pixel)}
+.dim span{font-size:12px;color:var(--muted);text-align:center}
+.roll-body{flex:1;min-height:0;overflow-y:auto;padding:6px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.roll-body>:first-child{margin-top:auto}.roll-body>:last-child{margin-bottom:auto}
+.roll-body h2{font-size:22px;font-weight:700}
+.roll-body p{font-size:13px;color:var(--muted)}
+.roll-no{font:700 12px var(--pixel);color:var(--muted);letter-spacing:2px}
+.roll-foot{padding:10px 18px 12px;display:flex;flex-direction:column;gap:10px}
+.roll-foot .btn.main{min-height:52px;font-size:16px}
+.btn.ghost{background:var(--panel);border:2px solid var(--edge)}
+.btn.armed{background:var(--panel);border:2px solid var(--down);color:var(--down)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{min-height:44px;font-size:12px}
+
+.halo{padding:10px;border-radius:12px;background:var(--halo);outline:3px solid var(--r);margin-block:3px}
+@keyframes pop{from{transform:scale(.86)}to{transform:scale(1)}}
+.pop{animation:pop .45s ease-out}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.tile{--u:18px;position:relative;width:calc(var(--u)*12);height:calc(var(--u)*12);background:var(--ground);border-radius:4px;overflow:hidden;flex:none}
+.tile::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*.5);background:rgba(0,0,0,.28)}
+.tile i{position:absolute;width:var(--u);height:var(--u)}
+.tile i::before{content:"";position:absolute}
+.t-tree::before{left:10%;top:6%;width:80%;height:66%;background:var(--leaf);z-index:1}.t-tree::after{content:"";position:absolute;left:38%;bottom:0;width:24%;height:34%;background:var(--trunk)}
+.t-rock{background:#7A8094;box-shadow:inset calc(var(--u)*-.16) calc(var(--u)*-.16) 0 #5C6275}
+.t-water{background:#3C8DD9}
+.t-ore{background:#7A8094}.t-ore::before{left:20%;top:20%;width:28%;height:28%;background:#E8A06A;box-shadow:calc(var(--u)*.34) calc(var(--u)*.32) 0 #E8A06A}
+.t-greenVein{box-shadow:inset 0 0 0 calc(var(--u)*.14) #3F8F3A}.t-greenVein::before{inset:22%;background:#B8F5A6}
+.t-redVein{box-shadow:inset 0 0 0 calc(var(--u)*.14) #8A2F2A}.t-redVein::before{inset:22%;background:#FF8A7A}
+.t-spawner{background:#2A2E3B;box-shadow:inset 0 0 0 calc(var(--u)*.16) #9CA3B8}.t-spawner::before{inset:34%;background:#FF9F43}
+.t-chests{background:#C9873C;box-shadow:inset 0 0 0 calc(var(--u)*.16) #6B4421}.t-chests::before{inset:38%;background:#F2C14E}
+.t-ruins{background:#127A74}.t-ruins::before{left:18%;top:18%;width:32%;height:32%;background:#5FE0D6;box-shadow:calc(var(--u)*.34) calc(var(--u)*.3) 0 #1AA39B}
+.unknown{--u:18px;width:calc(var(--u)*12);height:calc(var(--u)*12);border:2px dashed var(--edge);border-radius:6px;display:grid;place-items:center;font:700 72px var(--pixel);color:var(--edge)}
+@media (max-height:900px){.halo .tile,.unknown{--u:15px}.roll-body{gap:8px}.roll-foot{gap:8px}}
+@media (max-height:740px){.halo .tile,.unknown{--u:8px}.halo{padding:6px}.roll-no{display:none}.roll-body h2{font-size:18px}}
+.cards{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left}
+.cards li{background:var(--panel);border-radius:6px;padding:9px 10px;font-size:14px;font-weight:600}
+.cards small,.lib small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.lib{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lib li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:8px;font-size:14px;font-weight:600}
+.lib .tile{--u:4px}
+.odds{width:100%;border-collapse:collapse;font-size:13px;background:var(--bg);border-radius:8px}
+.odds td{padding:8px 10px;vertical-align:top;border-top:1px solid var(--line)}.odds tr:first-child td{border-top:0}
+.odds td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.odds small{display:block;color:var(--muted);margin-top:2px}.odds b{color:var(--r,var(--text))}
+.view h3{margin:4px 0 0;font:700 12px var(--pixel);color:var(--coin)}
+.sheet-head{position:sticky;top:-14px;background:var(--panel);z-index:1}
 </style>
 </head>
 <body>
@@ -70,7 +124,7 @@ dialog h2{font:700 16px var(--pixel)}
   <main class="screen" data-screen="island">
     <header class="head">
       <div class="row">
-        <h1 class="title">ISLE ROLL</h1>
+        <h1 class="title">ISLE ROLL</h1><span class="test-chip" data-test hidden>TEST COPY</span>
         <button class="icon-btn" id="openSettings" aria-label="Settings">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><rect x="13" y="4" width="6" height="6"/><rect x="5" y="14" width="6" height="6"/></svg>
         </button>
@@ -88,11 +142,28 @@ dialog h2{font:700 16px var(--pixel)}
   </main>
 
   <main class="screen" data-screen="roll" hidden>
-    <header class="head"><div class="row"><h1 class="title">ROLL</h1><b class="c-token" style="font:700 14px var(--pixel)"><span data-show="tokens"></span> TOKENS</b></div></header>
-    <section class="soon">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M7 7h3v3H7zM14 14h3v3h-3z" fill="currentColor" stroke="none"/></svg>
-      <h2>ROLL FOR LAND</h2><p>Rolling, rarity and the odds screen arrive in Milestone 2.</p>
-    </section>
+    <header class="head">
+      <div class="row"><h1 class="title">ROLL</h1><span class="test-chip" data-test hidden>TEST COPY</span><b class="c-token" style="font:700 14px var(--pixel)"><span data-show="tokens"></span> TOKENS</b></div>
+      <div class="dim"><button aria-pressed="true">SURFACE · 1</button><span>Next token in <b data-show="nextToken"></b></span></div>
+    </header>
+    <div class="roll-body" id="rollIdle">
+      <div class="unknown" aria-hidden="true">?</div>
+      <h2 id="idleTitle"></h2><p id="idleText"></p>
+    </div>
+    <div class="roll-body" id="rollReveal" hidden>
+      <div class="roll-no" id="revealNo"></div>
+      <div class="halo" id="revealHalo"><div id="revealTile"></div></div>
+      <div aria-live="polite" style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        <span class="badge" id="revealRarity" style="font-size:13px;padding:5px 10px"></span>
+        <h2 id="revealName"></h2><p id="revealOdds"></p>
+      </div>
+      <ul class="cards" id="revealCards"></ul>
+    </div>
+    <footer class="roll-foot">
+      <button class="btn main" id="rollMain"></button>
+      <div class="pair"><button class="btn ghost" id="reroll"></button><button class="btn ghost" disabled>AUTO · LOCKED</button></div>
+      <div class="pair"><button class="btn small" id="openLibrary"></button><button class="btn small" id="openOdds">SEE ODDS</button></div>
+    </footer>
   </main>
 
   <main class="screen" data-screen="build" hidden>
@@ -141,23 +212,82 @@ dialog h2{font:700 16px var(--pixel)}
   </div>
 </dialog>
 
+<dialog id="library" aria-label="Your tiles"><div class="view">
+  <div class="row sheet-head"><h2>YOUR TILES</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p id="libEmpty">No tiles yet. Roll one and tap Keep.</p><ul class="lib" id="libList"></ul>
+</div></dialog>
+
+<dialog id="odds" aria-label="Odds"><div class="view">
+  <div class="row sheet-head"><h2>THE ODDS</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <h3>RARITY</h3><table class="odds"><tbody id="oddsRarity"></tbody></table>
+  <h3>FEATURES</h3><table class="odds"><tbody id="oddsFeatures"></tbody></table>
+  <h3>BIOMES</h3><table class="odds"><tbody id="oddsBiomes"></tbody></table>
+  <h3>FREE TOKENS</h3><table class="odds"><tbody id="oddsTokens"></tbody></table>
+</div></dialog>
+
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 2;
+const VERSION = 3;
+
+// The same file runs as index.html (the game) and test.html (a test copy with its own save).
+const TEST = /\/test(\.html)?$/.test(location.pathname);
 
 const CONFIG = {
   startCoins: 250,
-  startTokens: 10,
+  startTokens: TEST ? 500 : 10,
   startSlots: 3,
   islandSlots: 25,
   autosaveMs: 15000,
   tickMs: 250,
+  grid: 12,
+  tokenEveryMs: 10 * 60 * 1000,
+};
+
+/* ---------- Rolling: every chance lives here ---------- */
+const ROLL = {
+  cost: 1,
+  // Extra features. oneIn: 8 means 1 roll in 8. cells and strength are [min, max].
+  features: {
+    ore:       { oneIn: 8,   name: 'Ore patch',     cells: [3, 5], effect: 'A drill can mine it forever' },
+    greenVein: { oneIn: 50,  name: 'Green vein',    cells: [3, 4], strength: [5, 50], effect: 'Crops and trees grow faster' },
+    redVein:   { oneIn: 50,  name: 'Red vein',      cells: [3, 4], strength: [5, 50], brings: 'spawner', effect: 'Always has a mob spawner, and speeds it up' },
+    spawner:   { oneIn: 40,  name: 'Mob spawner',   cells: [1, 1], kinds: ['zombie', 'skeleton', 'spider'], effect: 'A trap beside it collects drops. Red veins bring one too' },
+    chests:    { oneIn: 100, name: 'Sealed chests', cells: [1, 2], effect: 'One-off loot' },
+    ruins:     { oneIn: 600, name: 'Ruins',         cells: [4, 7], amount: [20, 40], effect: '2 sealed chests and glowmoss' },
+  },
+  ruinsChests: 2,
+  // Equal odds. trees, rocks and water are how many cells of each, [min, max].
+  biomes: {
+    meadow: { name: 'Meadow',       ground: '#7CB342', leaf: '#3F7A2E', trunk: '#8A5A35', trees: [2, 5], rocks: [1, 4],  water: [0, 4],   crop: 'Melon',      tree: 'oak',      nouns: ['Meadow', 'Pasture', 'Fields'] },
+    birch:  { name: 'Birch forest', ground: '#5DAE5B', leaf: '#2F6B35', trunk: '#EDE3C8', trees: [6, 11], rocks: [1, 3], water: [0, 4],   crop: 'Wheat',      tree: 'birch',    nouns: ['Birch Grove', 'Birchwood', 'Glade'] },
+    desert: { name: 'Desert',       ground: '#DDBF78', leaf: '#7A8F3A', trunk: '#8A5A35', trees: [1, 3], rocks: [3, 7],  water: [0, 0],   crop: 'Cactus',     tree: 'acacia',   nouns: ['Dunes', 'Flats', 'Sands'] },
+    pond:   { name: 'Pond',         ground: '#4F9E6B', leaf: '#23604A', trunk: '#6B4421', trees: [2, 4], rocks: [1, 3],  water: [14, 24], crop: 'Sugar cane', tree: 'willow',   nouns: ['Pond', 'Lagoon', 'Shallows'] },
+    caves:  { name: 'Deep caves',   ground: '#3A3F52', leaf: '#B5564E', trunk: '#D9CDB4', trees: [1, 3], rocks: [8, 14], water: [0, 3],   crop: 'Mushroom',   tree: 'mushroom', nouns: ['Cavern', 'Hollow', 'Grotto'] },
+  },
+  adjectives: {
+    ruins: ['Sunken', 'Lost', 'Forgotten'], chests: ['Hidden', 'Buried', 'Secret'], greenVein: ['Verdant', 'Ancient', 'Blooming'],
+    redVein: ['Crimson', 'Burning', 'Bloodstone'], spawner: ['Haunted', 'Cursed', 'Restless'], ore: ['Rich', 'Copperlit', 'Gleaming'],
+    none: ['Quiet', 'Windy', 'Old', 'Sleepy', 'Plain'],
+  },
+};
+const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+const RARITY_FROM = {
+  common: 'Trees, rocks and water only', uncommon: 'Ore patch', rare: 'A vein or a mob spawner',
+  epic: 'Sealed chests, or a green vein with a spawner', legendary: 'Ruins',
+};
+// One-time token rewards.
+const ACHIEVEMENTS = {
+  firstUncommon:  { name: 'First Uncommon tile',  tokens: 1 },
+  firstRare:      { name: 'First Rare tile',      tokens: 3 },
+  firstEpic:      { name: 'First Epic tile',      tokens: 5 },
+  firstLegendary: { name: 'First Legendary tile', tokens: 10 },
+  coins1k:        { name: 'First 1K coins',       tokens: 3 },
 };
 
 /* ---------- State ---------- */
-const SAVE_KEY = 'isleroll_save';
-const BACKUP_KEY = 'isleroll_save_backup';
+const SAVE_KEY = TEST ? 'isleroll_test_save' : 'isleroll_save';
+const BACKUP_KEY = SAVE_KEY + '_backup';
 const SAVE_FORMAT = 1;
 
 function newState() {
@@ -169,7 +299,7 @@ function newState() {
     unlockedSlots: CONFIG.startSlots,
     island: Array(CONFIG.islandSlots).fill(null),  // null | tileId
     library: [],                                   // tileIds not on the island
-    tiles: {},        // id: { seed, biome, rarity, features[], cleared[], layers }
+    tiles: {},        // id: { seed, biome, name, rarity, features[], cleared[], layers }
     market: {},       // itemId: { soldRecently, demand, history[] }
     achievements: {},
     pendingRoll: null,                             // rolled but not yet kept
@@ -182,6 +312,14 @@ function newState() {
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isCount = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
+function isTile(t) {
+  const cells = CONFIG.grid * CONFIG.grid;
+  return isObj(t) && Object.hasOwn(ROLL.biomes, t.biome) && RARITIES.includes(t.rarity) && typeof t.name === 'string'
+    && Array.isArray(t.features) && t.features.every(f => isObj(f) && (Object.hasOwn(ROLL.features, f.type) || Object.hasOwn(TERRAIN, f.type))
+      && Array.isArray(f.cells) && f.cells.every(c => Number.isInteger(c) && c >= 0 && c < cells));
+}
+const TERRAIN = { tree: 'tree', rock: 'rock', water: 'water' };
+
 // Text -> state, or null if it isn't an Isle Roll save. Missing newer fields get defaults.
 function parseSave(text) {
   let data;
@@ -191,7 +329,9 @@ function parseSave(text) {
   const ok = ['version', 'coins', 'tokens', 'rollCount', 'unlockedSlots', 'lastSeen'].every(k => isCount(data[k]))
     && Array.isArray(data.island) && data.island.length === CONFIG.islandSlots
     && Array.isArray(data.library) && isObj(data.tiles)
-    && isObj(s.market) && isObj(s.achievements) && isObj(s.soldToday) && isCount(s.playMs);
+    && isObj(s.market) && isObj(s.achievements) && isObj(s.soldToday) && isCount(s.playMs)
+    && Object.values(data.tiles).every(isTile) && data.library.every(id => Object.hasOwn(data.tiles, id))
+    && (s.pendingRoll === null || isTile(s.pendingRoll));
   return ok ? s : null;
 }
 
@@ -222,6 +362,116 @@ function save() {
   }
 }
 
+/* ---------- Tile generation: the same seed always gives the same tile ---------- */
+function makeRng(seed) {  // mulberry32: returns a function giving numbers from 0 up to 1
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rarityOf(types) {
+  if (types.includes('ruins')) return 'legendary';
+  const green = types.includes('greenVein');
+  const mobs = types.includes('spawner') || types.includes('redVein');  // a red vein brings its spawner, so they count once
+  if (types.includes('chests') || (green && mobs)) return 'epic';
+  if (green || mobs) return 'rare';
+  return types.includes('ore') ? 'uncommon' : 'common';
+}
+
+function generateTile(seed) {
+  const rng = makeRng(seed);
+  const between = ([min, max]) => min + Math.floor(rng() * (max - min + 1));
+  const pick = list => list[Math.floor(rng() * list.length)];
+  const biomeId = pick(Object.keys(ROLL.biomes)), biome = ROLL.biomes[biomeId];
+  const types = Object.keys(ROLL.features).filter(t => rng() < 1 / ROLL.features[t].oneIn);
+  for (const t of [...types]) {
+    const extra = ROLL.features[t].brings;
+    if (extra && !types.includes(extra)) types.push(extra);
+  }
+
+  const size = CONFIG.grid, used = new Set();
+  const anyFree = () => {
+    const free = [];
+    for (let i = 0; i < size * size; i++) if (!used.has(i)) free.push(i);
+    return pick(free);
+  };
+  const scatter = count => Array.from({ length: count }, () => { const c = anyFree(); used.add(c); return c; });
+  const patch = count => {  // cells that touch each other
+    const cells = [];
+    while (cells.length < count) {
+      const next = cells.flatMap(c => [c % size ? c - 1 : -1, c % size < size - 1 ? c + 1 : -1, c - size, c + size])
+        .filter(c => c >= 0 && c < size * size && !used.has(c));
+      const c = next.length ? pick(next) : anyFree();
+      used.add(c);
+      cells.push(c);
+    }
+    return cells;
+  };
+
+  const features = [];
+  const terrain = (type, count, place) => { if (count) features.push({ type, cells: place(count) }); };
+  terrain('water', between(biome.water), patch);
+  for (const type of types) {
+    if (type === 'chests' && types.includes('ruins')) continue;  // ruins bring their own chests
+    const def = ROLL.features[type], f = { type, cells: patch(between(def.cells)) };
+    if (def.strength) f.strength = def.strength[0] + Math.floor(rng() ** 2 * (def.strength[1] - def.strength[0] + 1));  // high values are less common
+    if (def.kinds) f.kind = pick(def.kinds);
+    if (def.amount) f.amount = between(def.amount);
+    features.push(f);
+    if (type === 'ruins') features.push({ type: 'chests', cells: scatter(ROLL.ruinsChests) });
+  }
+  terrain('tree', between(biome.trees), scatter);
+  terrain('rock', between(biome.rocks), scatter);
+
+  const lead = ['ruins', 'chests', 'greenVein', 'redVein', 'spawner', 'ore'].find(t => types.includes(t)) || 'none';
+  const name = pick(ROLL.adjectives[lead]) + ' ' + (lead === 'ruins' ? 'Ruins' : pick(biome.nouns));
+  return { seed, biome: biomeId, name, rarity: rarityOf(types), features };
+}
+
+// Exact chance of each rarity, worked out from ROLL.features so the odds screen can't disagree with the game.
+const RARITY_CHANCE = (() => {
+  const types = Object.keys(ROLL.features), out = Object.fromEntries(RARITIES.map(r => [r, 0]));
+  for (let mask = 0; mask < 1 << types.length; mask++) {
+    const has = types.filter((_, i) => mask >> i & 1);
+    out[rarityOf(has)] += types.reduce((p, t) => p * (has.includes(t) ? 1 : ROLL.features[t].oneIn - 1) / ROLL.features[t].oneIn, 1);
+  }
+  return out;
+})();
+function fmtChance(p) { return p >= .2 ? `${Math.round(p * 100)}% of rolls` : `1 in ${Math.round(1 / p)} rolls`; }
+
+/* ---------- Rolling, keeping, tokens ---------- */
+function achieve(id) {
+  if (state.achievements[id]) return;
+  const a = ACHIEVEMENTS[id];
+  state.achievements[id] = Date.now();
+  state.tokens += a.tokens;
+  toast(`${a.name}: +${a.tokens} token${a.tokens > 1 ? 's' : ''}`);
+}
+
+function rollTile() {
+  if (state.tokens < ROLL.cost) return;
+  state.tokens -= ROLL.cost;
+  state.rollCount++;
+  state.pendingRoll = generateTile(Math.floor(Math.random() * 2 ** 32));
+  const r = state.pendingRoll.rarity;
+  if (r !== 'common') achieve('first' + cap(r));
+  save();  // straight away, so closing the game can't undo a roll
+  renderRoll(true);
+}
+
+function keepTile() {
+  const tile = state.pendingRoll, id = 't' + state.rollCount, empty = () => Array(CONFIG.grid ** 2).fill(null);
+  state.tiles[id] = { ...tile, cleared: [], layers: { surface: empty(), underground: empty() } };
+  state.library.push(id);
+  state.pendingRoll = null;
+  save();
+  renderRoll(false, tile.name);
+}
+
 /* ---------- Rendering ---------- */
 const $ = id => document.getElementById(id);
 const all = sel => document.querySelectorAll(sel);
@@ -237,13 +487,17 @@ function fmtTime(ms) {
   const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
   return h ? `${h}h ${m}m` : m ? `${m}m ${s % 60}s` : `${s}s`;
 }
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
 
 function render() {
+  renderRollButtons();
   const values = {
     coins: fmt(state.coins),
     tokens: fmt(state.tokens),
     tiles: `${state.island.filter(Boolean).length} / ${state.unlockedSlots}`,
+    nextToken: fmtTime(CONFIG.tokenEveryMs - state.playMs % CONFIG.tokenEveryMs),
   };
   all('[data-show]').forEach(el => setText(el, values[el.dataset.show]));
   if ($('settings').open) {
@@ -251,6 +505,118 @@ function render() {
     setText($('lastSaved'), lastSavedAt ? fmtTime(Date.now() - lastSavedAt) + ' ago' : 'Not yet');
   }
 }
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function drawTile(tile) {
+  const b = ROLL.biomes[tile.biome], box = el('div', 'tile'), size = CONFIG.grid;
+  box.style.setProperty('--ground', b.ground);
+  box.style.setProperty('--leaf', b.leaf);
+  box.style.setProperty('--trunk', b.trunk);
+  for (const f of tile.features) for (const c of f.cells) {
+    const i = el('i', 't-' + f.type);
+    i.style.left = `calc(var(--u)*${c % size})`;
+    i.style.top = `calc(var(--u)*${Math.floor(c / size)})`;
+    box.append(i);
+  }
+  return box;
+}
+
+// [label, value, colour] for each thing worth knowing about a tile.
+function describe(tile) {
+  const b = ROLL.biomes[tile.biome], find = t => tile.features.find(f => f.type === t), out = [];
+  const ruins = find('ruins'), chests = find('chests'), green = find('greenVein'), red = find('redVein'), spawner = find('spawner'), ore = find('ore');
+  if (ruins) out.push(['Rare block', `Glowmoss × ${ruins.amount}`, '#5FE0D6']);
+  if (chests) out.push(['Loot', plural(chests.cells.length, 'sealed chest'), '#F2C14E']);
+  if (green) out.push(['Vein', `Green ${green.strength} · +${green.strength}% growth`, '#B8F5A6']);
+  if (red) out.push(['Vein', `Red ${red.strength} · +${red.strength}% mobs`, '#FF8A7A']);
+  if (spawner) out.push(['Mobs', `${cap(spawner.kind)} spawner`, '#FF9F43']);
+  if (ore) out.push(['Ore patch', plural(ore.cells.length, 'cell') + ' to drill', '#E8A06A']);
+  out.push(['Grows', `${b.crop}, ${b.tree}`]);
+  const ground = ['tree', 'rock', 'water'].filter(find).map(t => t === 'water' ? `${find(t).cells.length} water` : plural(find(t).cells.length, t));
+  out.push(['Terrain', ground.join(', ')]);
+  return out;
+}
+
+let armed = false;       // Reroll was tapped once on a Rare or better tile
+let lockedUntil = 0;     // ignores the second half of a double tap
+function lockTaps() { lockedUntil = performance.now() + 450; }
+
+function renderRoll(fresh = false, kept = '') {
+  const t = state.pendingRoll;
+  $('rollIdle').hidden = !!t;
+  $('rollReveal').hidden = !t;
+  if (t) {
+    $('rollReveal').dataset.rarity = t.rarity;
+    $('revealNo').textContent = `ROLL #${state.rollCount}`;
+    $('revealTile').replaceChildren(drawTile(t));
+    $('revealRarity').textContent = t.rarity.toUpperCase();
+    $('revealName').textContent = t.name;
+    $('revealOdds').textContent = `${ROLL.biomes[t.biome].name} · ${cap(t.rarity)} is ${fmtChance(RARITY_CHANCE[t.rarity])}`;
+    $('revealCards').replaceChildren(...describe(t).map(([label, value, colour]) => {
+      const li = el('li');
+      const v = el('span', '', value);
+      if (colour) v.style.color = colour;
+      li.append(el('small', '', label), v);
+      return li;
+    }));
+    if (fresh) {
+      $('rollReveal').scrollTop = 0;
+      $('revealHalo').classList.remove('pop');
+      void $('revealHalo').offsetWidth;  // restarts the animation
+      $('revealHalo').classList.add('pop');
+    }
+  } else {
+    $('idleTitle').textContent = kept ? 'Tile kept' : 'Roll for land';
+    $('idleText').textContent = kept ? `${kept} is in your tiles.` : 'Each token rolls one random tile.';
+  }
+  armed = false;
+  renderRollButtons();
+  $('openLibrary').textContent = `YOUR TILES · ${state.library.length}`;
+}
+
+function renderRollButtons() {
+  const t = state.pendingRoll, can = state.tokens >= ROLL.cost;
+  setText($('rollMain'), t ? 'KEEP TILE' : can ? `ROLL · ${ROLL.cost}` : 'NO TOKENS');
+  $('rollMain').disabled = !t && !can;
+  setText($('reroll'), armed ? `LOSE THIS ${t.rarity.toUpperCase()}?` : `REROLL · ${ROLL.cost}`);
+  $('reroll').className = armed ? 'btn armed' : 'btn ghost';
+  $('reroll').disabled = !t || !can;
+}
+
+function openLibrary() {
+  $('libEmpty').hidden = state.library.length > 0;
+  $('libList').replaceChildren(...[...state.library].reverse().map(id => {
+    const t = state.tiles[id], li = el('li'), info = el('div'), badge = el('span', 'badge', t.rarity.toUpperCase());
+    li.dataset.rarity = t.rarity;
+    info.append(el('span', '', t.name), el('small', '', [ROLL.biomes[t.biome].name, ...describe(t).slice(0, -2).map(d => d[1])].join(' · ')));
+    li.append(drawTile(t), info, badge);
+    return li;
+  }));
+  $('library').showModal();
+}
+
+function renderOdds() {
+  const rows = (id, list) => $(id).replaceChildren(...list.map(([name, note, value, rarity]) => {
+    const tr = el('tr'), td = el('td');
+    if (rarity) tr.dataset.rarity = rarity;
+    td.append(el('b', '', name));
+    if (note) td.append(el('small', '', note));
+    tr.append(td, el('td', '', value));
+    return tr;
+  }));
+  rows('oddsRarity', RARITIES.map(r => [cap(r), RARITY_FROM[r], fmtChance(RARITY_CHANCE[r]), r]));
+  rows('oddsFeatures', Object.values(ROLL.features).map(f => [f.name, f.effect + (f.strength ? `, +${f.strength[0]}% to +${f.strength[1]}%` : ''), `1 in ${f.oneIn}`]));
+  const biomes = Object.values(ROLL.biomes);
+  rows('oddsBiomes', biomes.map(b => [b.name, `Grows ${b.crop.toLowerCase()} and ${b.tree}`, `1 in ${biomes.length}`]));
+  rows('oddsTokens', [['Playing', 'With the game open on screen', `1 per ${CONFIG.tokenEveryMs / 60000} min`],
+    ...Object.values(ACHIEVEMENTS).map(a => [a.name, 'Once', `+${a.tokens}`])]);
+}
+
 function frame() { render(); requestAnimationFrame(frame); }
 
 function showTab(name) {
@@ -264,7 +630,7 @@ function showTab(name) {
 let toastTimer;
 function toast(text) {
   // An open modal dialog covers the page, so the toast moves inside it.
-  ($('settings').open ? $('settings') : document.body).append($('toast'));
+  (document.querySelector('dialog[open]') || document.body).append($('toast'));
   $('toast').textContent = text;
   $('toast').hidden = false;
   clearTimeout(toastTimer);
@@ -287,6 +653,7 @@ function askConfirm(title, text, button, action) {
 }
 function replaceState(next, message) {
   state = next;
+  renderRoll();
   const saved = save();
   showView('main');
   $('settings').close();
@@ -337,13 +704,21 @@ let lastTick = performance.now();
 function tick() {
   const now = performance.now();
   // Only count time while the game is on screen; cap gaps from a sleeping phone.
-  if (!document.hidden) state.playMs += Math.min(now - lastTick, 1000);
+  if (!document.hidden) {
+    const before = Math.floor(state.playMs / CONFIG.tokenEveryMs);
+    state.playMs += Math.min(now - lastTick, 1000);
+    if (Math.floor(state.playMs / CONFIG.tokenEveryMs) > before) {
+      state.tokens++;
+      toast(`${CONFIG.tokenEveryMs / 60000} minutes played: +1 token`);
+    }
+  }
+  if (state.coins >= 1000) achieve('coins1k');
   lastTick = now;
 }
 
 /* ---------- PWA updates ---------- */
 async function startServiceWorker() {
-  if (!('serviceWorker' in navigator)) return;
+  if (TEST || !('serviceWorker' in navigator)) return;
   let reg;
   try { reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }); } catch { return; }
 
@@ -370,10 +745,29 @@ async function startServiceWorker() {
 
 /* ---------- Start ---------- */
 load();
-$('version').textContent = 'v' + VERSION;
+$('version').textContent = 'v' + VERSION + (TEST ? ' test copy' : '');
+all('[data-test]').forEach(e => { e.hidden = !TEST; });
+renderOdds();
+renderRoll();
+$('rollMain').addEventListener('click', () => {
+  if (performance.now() < lockedUntil) return;
+  lockTaps();
+  if (state.pendingRoll) keepTile(); else rollTile();
+});
+$('reroll').addEventListener('click', () => {
+  if (performance.now() < lockedUntil) return;
+  lockTaps();
+  if (!armed && RARITIES.indexOf(state.pendingRoll.rarity) >= RARITIES.indexOf('rare')) { armed = true; renderRollButtons(); return; }
+  rollTile();
+});
+$('openLibrary').addEventListener('click', openLibrary);
+$('openOdds').addEventListener('click', () => $('odds').showModal());
+all('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 $('nav').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]');
-  if (b) showTab(b.dataset.tab);
+  if (!b) return;
+  armed = false;  // leaving the tile cancels a half-confirmed reroll
+  showTab(b.dataset.tab);
 });
 $('openSettings').addEventListener('click', () => { showView('main'); $('settings').showModal(); });
 $('settings').addEventListener('click', e => {
