@@ -129,7 +129,7 @@ button.small{padding:0 6px}
 .legend{display:flex;justify-content:space-between;padding:6px 14px 0;font-size:11px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:4px}.legend i{width:10px;height:10px}
 .panel{background:var(--panel);border-radius:14px 14px 0 0;margin-top:6px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
-.info{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;line-height:1.35}.info span{flex:1}
+.info{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;line-height:1.35}.info>div{flex:1}.info small{display:block;font-size:12px;font-weight:600}
 .info .btn{min-height:44px;font-size:12px;flex:none}
 #cats,#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #cats button,#tools button{min-height:44px;border-radius:8px;background:var(--raised);font:700 10px var(--pixel)}
@@ -215,7 +215,7 @@ button.small{padding:0 6px}
       <div id="boardWrap"><canvas id="board" role="img" aria-label="12 by 12 build grid"></canvas></div>
       <div class="legend"><span><i style="background:#7A8094"></i>Rolled, fixed</span><span><i style="background:#B8F5A6"></i>Vein</span><span><i style="outline:2px dashed #F2C14E;outline-offset:-2px"></i>Placing</span><span id="cellCount"></span></div>
       <section class="panel" aria-label="Build menu">
-        <div class="info"><span id="infoText" role="status"></span><button class="btn main" id="infoBtn" hidden></button></div>
+        <div class="info"><div><span id="infoText" role="status"></span><small id="infoTrend" hidden></small></div><button class="btn main" id="infoBtn" hidden></button></div>
         <div id="cats"><button data-cat="machines">MACHINES</button><button data-cat="farms">FARMS</button><button data-cat="belts">BELTS</button><button data-cat="decor">DECOR</button></div>
         <div id="items"></div>
         <div id="tools"><button id="toolRotate">ROTATE</button><button id="toolMove">MOVE</button><button id="toolRemove" style="color:var(--down)">REMOVE</button><button id="toolBp" style="color:var(--token)">BLUEPRINT</button></div>
@@ -296,7 +296,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 5;
+const VERSION = 6;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -694,10 +694,14 @@ function price(id) {
 }
 let awayReport = null;
 
+// What n of an item would sell for right now.
+function quote(id, n) {
+  const m = state.market[id], { base, k } = ITEMS[id];
+  return base * m.demand * k * Math.log((1 + (m.soldRecently + n) / k) / (1 + m.soldRecently / k));
+}
 // Sells n of an item. Each one lowers the price of the next; the log is the exact running total, so n can be a fraction.
 function sell(id, n, tileId) {
-  const m = state.market[id], { base, k } = ITEMS[id];
-  const coins = base * m.demand * k * Math.log((1 + (m.soldRecently + n) / k) / (1 + m.soldRecently / k));
+  const m = state.market[id], coins = quote(id, n);
   m.soldRecently += n;
   state.coins += coins;
   const day = new Date().toDateString();
@@ -740,7 +744,7 @@ function marketTag(id) {
   if (ratio < MARKET.steady && p > before * 1.004) return ['Recovering', 'up'];
   if (ratio < MARKET.steady && p < before * 0.996) return ['Falling', 'down'];
   if (ratio >= MARKET.hot) return ['Hot: high demand', 'up'];
-  return ratio < MARKET.steady ? ['Below base', 'flat'] : ['Steady', 'flat'];
+  return ratio < MARKET.steady ? ['Low', 'flat'] : ['Steady', 'flat'];
 }
 
 /* ---------- Simulation: one step is a quarter of a second ---------- */
@@ -850,6 +854,7 @@ function reach(tile, layer, i, dir) {
 }
 
 const buildName = (type, tile) => type === 'crop' ? `${ITEMS[produceOf(tile, type)].name} crop` : type === 'sapling' ? `${cap(ROLL.biomes[tile.biome].tree)} tree` : BUILDS[type].name;
+const yieldOf = type => type === 'crop' ? 1 : SIM.logsPerTree;
 function produceOf(tile, type) { const b = ROLL.biomes[tile.biome]; return type === 'crop' ? b.cropItem : b.treeItem; }
 
 // Harvests everything ripe in its line, as soon as it's ripe.
@@ -1307,14 +1312,19 @@ function renderIsland() {
   renderIslandCard();
 }
 
+let lastTap = { slot: null, time: 0 };
 function tapSlot(slot) {
-  const open = state.unlockedSlots.includes(slot), id = state.island[slot];
+  const open = state.unlockedSlots.includes(slot), id = state.island[slot], now = performance.now();
+  const double = lastTap.slot === slot && now - lastTap.time < 400;
+  lastTap = { slot, time: now };
+  if (double && id && !island.moving) { openBuilder(slot); return; }
   if (island.moving) {
     if (!open) { toast('Pick one of your own slots.'); return; }
     const from = island.slot;
     [state.island[from], state.island[slot]] = [state.island[slot], state.island[from]];
     island.moving = false;
     island.slot = slot;
+    lastTap.slot = null;  // dropping a tile isn't the first half of a double tap
     save();
   } else if (!open && island.slot === slot && canUnlock(slot)) {
     unlockSlot();
@@ -1381,7 +1391,7 @@ function renderIslandCard() {
   } else {
     const has = state.library.length;
     card.replaceChildren(el('h2', '', placed().length ? 'Your island' : 'Welcome to your island'),
-      el('p', '', has ? 'Tap a + slot to place a tile from your library.' : placed().length ? 'Tap a tile to see what it makes.' : 'Roll a tile and keep it, then place it in a + slot.'));
+      el('p', '', has ? 'Tap a + slot to place a tile from your library.' : placed().length ? 'Tap a tile to see what it makes. Double tap to build on it.' : 'Roll a tile and keep it, then place it in a + slot.'));
     if (!has && !placed().length) card.append(buttons(['ROLL A TILE', () => showTab('roll'), 'main']));
     else if (slot !== null && has) card.append(buttons(['PLACE A TILE', () => openLibrary(slot), 'main']));
   }
@@ -1548,6 +1558,7 @@ function harvest(i) {
   const tile = buildTile(), c = layerCells()[i], item = produceOf(tile, c.type), n = c.type === 'crop' ? 1 : SIM.logsPerTree;
   c.state.g = 0;  // picked by hand, a tree leaves a sapling behind
   ui.note = `Sold ${n} ${ITEMS[item].name.toLowerCase()} for ${fmtPrice(sell(item, n))} coins.`;
+  ui.sold = { note: ui.note, item };
 }
 function openChest(tile, i) {
   const rng = makeRng(tile.seed + i * 7919), roll = rng() * LOOT.reduce((s, l) => s + l.weight, 0), amount = ([a, b]) => a + Math.floor(rng() * (b - a + 1));
@@ -1705,7 +1716,7 @@ function statusOf(i) {
   const exit = step(at, back(c.dir)), taker = exit && cellAt(exit);
   const out = taker && ['belt', 'seller', 'chest', 'ladder'].includes(taker.type) ? '' : 'Needs a belt, seller or chest behind it (gold edge).';
   switch (c.type) {
-    case 'crop': case 'sapling': return `${ITEMS[produceOf(tile, c.type)].name}: ${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown.`;
+    case 'crop': case 'sapling': return `${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown · sells for ${fmtPrice(quote(produceOf(tile, c.type), yieldOf(c.type)))}`;
     case 'breaker': { const n = reach(tile, ui.layer, i, c.dir).length; return !n ? 'Nothing it can reach ahead. Rotate or move it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : `Harvesting ${plural(n, 'cell')} ahead.`); }
     case 'placer': return `Replanting ${s.plant === 'crop' ? 'crop plots' : 'saplings'} ahead.`;
     case 'drill': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'ore' ? 'Not facing ore. Rotate or move it.' : out || 'Mining iron ore.'; }
@@ -1742,7 +1753,7 @@ function infoLine() {
   if (ui.mode === 'remove') return n ? [`${n} selected. Tap one again to remove.`, `REMOVE ${n} · +${fmtPrice(pickedRefund())}`, act(removePicked)] : ['Tap builds, or drag across a group. Half the cost comes back.'];
   if (n) return [`${n} selected. Now tap Move, Remove, Rotate or Blueprint.`, 'CLEAR', act(() => resetTool())];
   if (c) {
-    const i = ui.sel, name = `${BUILDS[c.type].name}: ${statusOf(i)}`;
+    const i = ui.sel, name = `${buildName(c.type, tile)}: ${statusOf(i)}`;
     if (c.type === 'placer') return [name, c.state.plant === 'crop' ? 'SAPLINGS' : 'CROPS', act(() => { c.state.plant = c.state.plant === 'crop' ? 'sapling' : 'crop'; })];
     if (c.type === 'chest' && c.state.n) return [name, 'SELL ALL', act(() => { ui.note = `Sold ${c.state.n} for ${fmt(sell(c.state.item, c.state.n))} coins.`; c.state.n = 0; c.state.item = null; })];
     return [name];
@@ -1764,7 +1775,21 @@ function infoLine() {
 const TOOL_BUTTONS = { move: 'toolMove', remove: 'toolRemove' };
 let infoAction = null;
 
+// The item the info line is talking about, if it's a plant or something just picked.
+function infoItem() {
+  if (ui.note) return ui.sold && ui.sold.note === ui.note ? ui.sold.item : null;
+  const c = ui.mode === 'select' && ui.sel !== null && !ui.picked.size && layerCells()[ui.sel];
+  return c && isPlant(c) ? produceOf(buildTile(), c.type) : null;
+}
+
 function renderInfo() {
+  const item = infoItem();
+  $('infoTrend').hidden = !item;
+  if (item) {
+    const [tag, tone] = marketTag(item), change = Math.round((price(item) / ITEMS[item].base - 1) * 100);
+    setText($('infoTrend'), `${tag} · ${change ? `${Math.abs(change)}% ${change > 0 ? 'above' : 'below'}` : 'at'} usual price`);
+    $('infoTrend').style.color = COLOURS[tone];
+  }
   const [text, label, action] = infoLine();
   setText($('infoText'), text);
   $('infoBtn').hidden = !label;

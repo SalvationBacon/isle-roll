@@ -1,5 +1,5 @@
 // Bump this with VERSION in index.html on every change.
-const CACHE = 'isleroll-v5';
+const CACHE = 'isleroll-v6';
 const PREFIX = 'isleroll-';
 const FILES = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;600;700&display=swap';
