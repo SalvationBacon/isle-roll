@@ -40,9 +40,10 @@ h1,h2,p{margin:0}
 .stat b{font:700 16px var(--pixel)}
 .c-coin{color:var(--coin)}.c-token{color:var(--token)}.c-shard{color:#B58CFF}
 
-#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--nav);border-top:1px solid var(--raised);padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+#nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--nav);border-top:1px solid var(--raised);padding:8px 2px calc(10px + env(safe-area-inset-bottom))}
 #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;font:700 10px var(--pixel)}
 #nav button[aria-current]{color:var(--coin)}
+#nav button{position:relative;font-size:9px}#nav .ready::after{content:'';position:absolute;top:2px;right:calc(50% - 18px);width:9px;height:9px;background:var(--up)}
 
 #update{margin:0 12px 8px;min-height:48px;border-radius:8px;background:var(--token);color:var(--bg);font:700 12px var(--pixel)}
 #toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));pointer-events:none;z-index:5;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 36px);background:var(--raised);border:2px solid var(--edge);border-radius:8px;padding:10px 14px;font-size:14px;margin:0;color:var(--text)}
@@ -66,7 +67,7 @@ dialog h2{font:700 16px var(--pixel)}
 .test-chip{font:700 10px var(--pixel);color:var(--bg);background:var(--down);padding:4px 6px;border-radius:4px;letter-spacing:0}
 
 .dim{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--panel);padding:4px;border-radius:8px}
-.dim button{min-height:44px;border-radius:6px;background:#5DAE5B;color:#0F1A10;font:700 11px var(--pixel)}
+.dim button{min-height:44px;border-radius:6px;background:var(--coin);color:var(--bg);font:700 11px var(--pixel)}
 .dim span{font-size:12px;color:var(--muted);text-align:center}
 .roll-body{flex:1;min-height:0;overflow-y:auto;padding:6px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .roll-body>:first-child{margin-top:auto}.roll-body>:last-child{margin-bottom:auto}
@@ -105,7 +106,7 @@ button.small{padding:0 6px}
 #rollPair.trio .btn{padding:0 4px;font-size:11px}
 #libList li{display:flex;flex-direction:column;align-items:stretch}
 .skills-head{padding-bottom:6px;gap:2px}.skills-head p{font-size:13px;color:var(--muted)}
-#skillTree{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+#skillTree{flex:1;min-height:0;overflow-y:auto;padding:4px 18px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;align-content:start}
 .branch{display:flex;flex-direction:column}.branch h3{margin:0 0 6px;font:700 11px var(--pixel);color:var(--coin);text-align:center}
 .skill{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;background:var(--panel);border:2px solid var(--line);border-radius:8px;font-size:12px;font-weight:600}
 .skill+.skill{margin-top:12px}.skill+.skill::before{content:'';position:absolute;top:-14px;left:calc(50% - 2px);width:4px;height:12px;background:var(--coin)}
@@ -146,20 +147,34 @@ button.small{padding:0 6px}
 .info{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;line-height:1.35}.info>div{flex:1}.info small{display:block;font-size:12px;font-weight:600}
 .info .btn{min-height:44px;font-size:12px;flex:none}
 #cats,#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#cats button{letter-spacing:-.3px}
 #cats button,#tools button{min-height:44px;border-radius:8px;background:var(--raised);font:700 10px var(--pixel)}
 #tools{grid-template-columns:minmax(0,6fr) minmax(0,5fr) minmax(0,6fr) minmax(0,8fr) 46px;gap:5px}#toolUndo{display:grid;place-items:center}#toolUndo:disabled{opacity:.3}
-@media (max-width:379px){#tools button{font-size:9px}}
+@media (max-width:379px){#tools button,#cats button{font-size:9px}#items .item{font-size:10px}}
 #cats .on{background:var(--coin);color:var(--bg)}
 #tools .on{outline:2px solid var(--coin);outline-offset:-2px}
 #items{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
 .item{min-width:0;border:2px solid var(--line);border-radius:8px;background:var(--raised);padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
 .item canvas{width:24px;height:24px}.item b{font:700 10px var(--pixel);color:var(--coin)}.item b.poor{color:var(--down)}
-.item.on{border-color:var(--coin)}
+.item.on{border-color:var(--coin)}.item.shut canvas,.item.shut span{opacity:.4}.item.shut b{color:var(--muted)}
 #buildEmpty{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px}
 .b-title{flex:1;min-width:0;text-align:center}.b-title small{font-size:11px;color:var(--muted)}
 .grows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grows>div{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:6px;padding:7px}
 .grows canvas{width:36px;height:36px;border-radius:4px;flex:none}.grows b{display:block;font-size:13px;font-weight:600}.grows small{display:block;font-size:11px;color:var(--muted)}
 .m-src{color:var(--muted)}
+.dim button.poor{background:var(--raised);color:var(--muted)}
+.dot{width:12px;height:12px;flex:none;border:1px solid rgba(255,255,255,.25)}
+.bar{height:8px;background:var(--bg);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coin)}
+.level{display:flex;flex-direction:column;gap:6px}.level .bar{background:var(--panel);height:10px}.level-text{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}#levelXp{white-space:nowrap}
+.market .fest{background:#2A2210;border:2px solid var(--coin);border-radius:8px;padding:10px 12px;color:var(--coin);font-weight:600}
+.orders{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.orders .card{border:2px solid var(--panel);padding:12px}.orders .ready{border-color:var(--up)}
+.orders .card-head{min-height:20px}.rush{font:700 11px var(--pixel);color:var(--down)}
+.want{display:flex;flex-direction:column;gap:5px}.want-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.want-top>b{font-size:13px;white-space:nowrap}.want small{display:block;font-size:11px;color:var(--muted)}
+.want.done .bar i{background:var(--up)}.want.done .want-top>b{color:var(--up)}
+.order-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}.order-foot .btn{min-width:88px;flex:none}.pays{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.goal-head{margin:6px 0 0;font:700 14px var(--pixel);color:var(--coin)}
+#pickList{display:flex;flex-direction:column;gap:8px}.recipe{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;padding:6px 12px}.recipe b{font:700 13px var(--pixel)}
+.level-title{text-align:center;font-size:24px!important;color:var(--coin)}#levelList canvas{width:40px;height:40px}#levelList li{display:block}
 @media (max-height:740px){.b-name,.legend{display:none}}
 
 .market{padding:0 18px 14px;display:flex;flex-direction:column;gap:12px}
@@ -199,7 +214,7 @@ button.small{padding:0 6px}
   <main class="screen" data-screen="roll" hidden>
     <header class="head">
       <div class="row"><h1 class="title">ROLL</h1><span class="test-chip" data-test hidden>TEST COPY</span><b class="c-token" style="font:700 14px var(--pixel)"><span data-show="tokens"></span> TOKENS</b></div>
-      <div class="dim"><button aria-pressed="true">SURFACE · 1</button><span>Next token in <b data-show="nextToken"></b></span></div>
+      <div class="dim"><button id="buyToken"></button><span>Next token in <b data-show="nextToken"></b></span></div>
     </header>
     <div class="roll-body" id="rollIdle">
       <div class="unknown" aria-hidden="true">?</div>
@@ -232,7 +247,7 @@ button.small{padding:0 6px}
       <div class="legend"><span><i style="background:#7A8094"></i>Rolled, fixed</span><span><i style="background:#B8F5A6"></i>Vein</span><span><i style="outline:2px dashed #F2C14E;outline-offset:-2px"></i>Placing</span><span id="cellCount"></span></div>
       <section class="panel" aria-label="Build menu">
         <div class="info"><div><span id="infoText" role="status"></span><small id="infoTrend" hidden></small></div><button class="btn main" id="infoBtn" hidden></button></div>
-        <div id="cats"><button data-cat="machines">MACHINES</button><button data-cat="farms">FARMS</button><button data-cat="belts">BELTS</button><button data-cat="decor">DECOR</button></div>
+        <div id="cats"><button data-cat="machines">MACHINES</button><button data-cat="farms">FARMS</button><button data-cat="factory">FACTORY</button><button data-cat="belts">BELTS</button><button data-cat="decor">DECOR</button></div>
         <div id="items"></div>
         <div id="tools"><button id="toolRotate">ROTATE</button><button id="toolMove">MOVE</button><button id="toolRemove" style="color:var(--down)">REMOVE</button><button id="toolBp" style="color:var(--token)">BLUEPRINT</button><button id="toolUndo" aria-label="Undo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 4L4 9l5 5M4 9h16v10h-9"/></svg></button></div>
       </section>
@@ -242,9 +257,21 @@ button.small{padding:0 6px}
   <main class="screen" data-screen="market" hidden>
     <header class="head"><div class="row"><h1 class="title">MARKET</h1><span id="nextDemand" style="font-size:12px;color:var(--muted)"></span></div></header>
     <div class="market">
+      <p class="fest" id="marketFest" hidden></p>
       <p>Selling lots of one thing drops its price. It climbs back when you stop, so spread your farms out.</p>
       <div class="pair"><div class="stat"><small>Sold today</small><b class="c-coin" id="soldToday"></b></div><div class="stat"><small>Best right now</small><b id="bestItem" style="color:var(--up);font-size:13px"></b></div></div>
       <ul id="marketList"></ul>
+    </div>
+  </main>
+
+  <main class="screen" data-screen="orders" hidden>
+    <header class="head"><div class="row"><h1 class="title">ORDERS</h1><b id="levelNo" style="font:700 14px var(--pixel)"></b></div>
+      <div class="level"><div class="bar"><i id="levelBar"></i></div><div class="level-text"><span id="levelNext"></span><span id="levelXp"></span></div></div></header>
+    <div class="market">
+      <p class="fest" id="orderFest" hidden></p>
+      <p>Anything you sell counts towards your orders.</p>
+      <ul class="orders" id="orderList"></ul>
+      <h3 class="goal-head" id="goalHead"></h3><ul class="orders" id="goalList"></ul>
     </div>
   </main>
 
@@ -258,6 +285,7 @@ button.small{padding:0 6px}
 
   <nav id="nav" aria-label="Main">
     <button data-tab="island" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>ISLAND</button>
+    <button data-tab="orders"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg>ORDERS</button>
     <button data-tab="roll"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><g fill="currentColor"><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/></g></svg>ROLL</button>
     <button data-tab="build"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6zM12 6l6 6"/></svg>BUILD</button>
     <button data-tab="market"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>MARKET</button>
@@ -296,6 +324,15 @@ button.small{padding:0 6px}
   <button class="btn main" id="bpNew">SAVE AN AREA</button><ul class="lib" id="bpList"></ul>
 </div></dialog>
 
+<dialog id="picker" aria-label="Pick one"><div class="view">
+  <div class="row sheet-head"><h2 id="pickTitle"></h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="pickList"></div>
+</div></dialog>
+
+<dialog id="levelUp" aria-label="Level up"><div class="view">
+  <h2 class="level-title" id="levelTitle"></h2><p id="levelText" style="text-align:center"></p><ul class="lib" id="levelList"></ul><button class="btn main" data-close>NICE</button>
+</div></dialog>
+
 <dialog id="auto" aria-label="Auto-roll"><div class="view">
   <div class="row sheet-head"><h2>AUTO-ROLL</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <p>Rolls until a tile has any of these. Tiles it passes are recycled into Shards. It also stops for every Epic and Legendary, and when tokens run out.</p>
@@ -319,7 +356,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 11;
+const VERSION = 12;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -331,6 +368,7 @@ const CONFIG = {
   islandSlots: 25, bigIslandSlots: 49,
   librarySize: 6,
   startShards: TEST ? 300 : 0,
+  startLevel: TEST ? 12 : 1,
   autosaveMs: 15000,
   tickMs: 250,
   grid: 12,
@@ -357,6 +395,8 @@ const ROLL = {
     desert: { name: 'Desert',       ground: '#DDBF78', leaf: '#7A8F3A', trunk: '#8A5A35', trees: [1, 3], rocks: [3, 7],  water: [0, 0],   crop: 'Cactus',     tree: 'acacia', cropItem: 'cactus', treeItem: 'acacia',   nouns: ['Dunes', 'Flats', 'Sands'] },
     pond:   { name: 'Pond',         ground: '#4F9E6B', leaf: '#23604A', trunk: '#6B4421', trees: [2, 4], rocks: [1, 3],  water: [14, 24], crop: 'Sugar cane', tree: 'willow', cropItem: 'cane', treeItem: 'willow',   nouns: ['Pond', 'Lagoon', 'Shallows'] },
     caves:  { name: 'Deep caves',   ground: '#3A3F52', leaf: '#B5564E', trunk: '#D9CDB4', trees: [1, 3], rocks: [8, 14], water: [0, 3],   crop: 'Mushroom',   tree: 'mushroom', cropItem: 'mushroom', treeItem: 'stem', nouns: ['Cavern', 'Hollow', 'Grotto'] },
+    tundra: { name: 'Tundra',       ground: '#C9DDE8', leaf: '#3E6E6A', trunk: '#6B4421', trees: [3, 7], rocks: [2, 5],  water: [4, 10],  crop: 'Frostberry', tree: 'pine', cropItem: 'berry', treeItem: 'pine',     nouns: ['Tundra', 'Icefield', 'Snowdrift'] },
+    volcano: { name: 'Volcano',     ground: '#5A3B3B', leaf: '#D0563E', trunk: '#2A2E3B', trees: [2, 5], rocks: [6, 12], water: [0, 0],   crop: 'Fire pepper', tree: 'ashwood', cropItem: 'pepper', treeItem: 'ash',    nouns: ['Caldera', 'Ashlands', 'Crater'] },
   },
   adjectives: {
     ruins: ['Sunken', 'Lost', 'Forgotten'], chests: ['Hidden', 'Buried', 'Secret'], greenVein: ['Verdant', 'Ancient', 'Blooming'],
@@ -398,6 +438,17 @@ const SKILLS = {
   tokens:    { branch: 'ISLAND',   name: 'Token sense',    max: 4, cost: 5, needs: 1, info: 'Free roll tokens come sooner.', show: n => `1 every ${10 - n} min` },
   land:      { branch: 'ISLAND',   name: 'Land deals',     max: 5, cost: 3, needs: 1, info: 'Each new island slot costs less extra than the last.', show: n => `×${(SIM.slotGrowth - n * .04).toFixed(2)} a slot` },
   horizon:   { branch: 'ISLAND',   name: 'New horizons',   max: 1, cost: 40, needs: 3, info: 'A ring of 24 new slots around your island.', show: n => n ? '7 × 7 island' : '5 × 5 island' },
+  craft:     { branch: 'FACTORY',  name: 'Fast hands',     max: 5, cost: 3, info: 'Factory machines work faster.', show: n => `+${n * 10}% speed` },
+  batch:     { branch: 'FACTORY',  name: 'Double batch',   max: 3, cost: 8, needs: 2, info: 'Factory machines sometimes make two for the price of one.', show: n => `${n * 10}% chance` },
+  seams:     { branch: 'FACTORY',  name: 'Rich seams',     max: 3, cost: 5, needs: 1, info: 'Drills and Traps sometimes drop a second item.', show: n => `${n * 10}% chance` },
+  builder:   { branch: 'FACTORY',  name: 'Thrifty builder', max: 4, cost: 5, needs: 1, info: 'Everything you build costs less.', show: n => `${n * 5}% off` },
+  haggle:    { branch: 'ORDERS',   name: 'Haggler',        max: 5, cost: 3, info: 'Orders pay more coins.', show: n => `+${n * 20}% coins` },
+  name:      { branch: 'ORDERS',   name: 'Good name',      max: 4, cost: 4, needs: 1, info: 'Orders give more XP.', show: n => `+${n * 10}% XP` },
+  tips:      { branch: 'ORDERS',   name: 'Token tips',     max: 2, cost: 12, needs: 2, info: 'Every order pays extra roll tokens.', show: n => `+${n} a order`.replace('a o', 'an o') },
+  fest:      { branch: 'ORDERS',   name: 'Party planner',  max: 3, cost: 6, needs: 1, info: 'Festivals push prices higher.', show: n => `×${FESTIVAL.price + n * .5} price` },
+  dice:      { branch: 'LUCK',     name: 'Lucky dice',     max: 5, cost: 5, info: 'Every special feature turns up more often.', show: n => `+${n * 10}% odds` },
+  bulk:      { branch: 'LUCK',     name: 'Bulk tokens',    max: 5, cost: 3, needs: 1, info: 'Tokens cost fewer coins.', show: n => `${n * 8}% off` },
+  sparkle:   { branch: 'LUCK',     name: 'Shard eye',      max: 2, cost: 10, needs: 2, info: 'More Shards for every tile you recycle.', show: n => `+${n} a tile` },
 };
 const skillAbove = id => { const ids = Object.keys(SKILLS), up = ids[ids.indexOf(id) - 1]; return up && SKILLS[up].branch === SKILLS[id].branch ? up : null; };
 const skill = id => state.skills[id] || 0;
@@ -406,6 +457,10 @@ const reachNow = () => SIM.reach + skill('arms');
 const chestMax = () => SIM.chestMax + skill('chests') * 250;
 const libraryMax = () => CONFIG.librarySize + skill('library') * 3;
 const libraryFull = () => state.library.length >= libraryMax();
+const shardsFor = tile => SHARDS[tile.rarity] + skill('sparkle');
+const costOf = type => Math.round(BUILDS[type].cost * (1 - skill('builder') * .05));
+const chanceOf = f => Math.min(1, (1 + skill('dice') * .1) / f.oneIn);  // of a rolled feature
+const lucky = id => skill(id) > 0 && Math.random() < skill(id) * .1;
 const tokenEvery = () => CONFIG.tokenEveryMs - skill('tokens') * 60000;
 
 /* ---------- Items: every base price and k value lives here ---------- */
@@ -428,6 +483,101 @@ const ITEMS = {
   string:   { name: 'String',        base: 8.5,  k: 600,  colour: '#C9CEDD' },
   glowmoss: { name: 'Glowmoss',      base: 60,   k: 1500, colour: '#5FE0D6' },
   part:     { name: 'Machine part',  base: 1200, k: 3000, colour: '#B58CFF' },
+  berry:    { name: 'Frostberry',    base: 5.5,  k: 420,  colour: '#6FA8E8' },
+  pine:     { name: 'Pine log',      base: 6.5,  k: 850,  colour: '#7D5A3C' },
+  pepper:   { name: 'Fire pepper',   base: 6.5,  k: 380,  colour: '#E8482E' },
+  ash:      { name: 'Ashwood log',   base: 7.5,  k: 750,  colour: '#8B8494' },
+  // Made in factories.
+  plank:    { name: 'Plank',         base: 15,   k: 700,  colour: '#DDB071' },
+  charcoal: { name: 'Charcoal',      base: 21,   k: 500,  colour: '#4B4F63' },
+  bar:      { name: 'Iron bar',      base: 28,   k: 500,  colour: '#D5DBE8' },
+  flour:    { name: 'Flour',         base: 14,   k: 500,  colour: '#F6EBCB' },
+  juice:    { name: 'Melon juice',   base: 15,   k: 500,  colour: '#FF7F8F' },
+  dye:      { name: 'Dye',           base: 17,   k: 500,  colour: '#2FA38A' },
+  sugar:    { name: 'Sugar',         base: 14,   k: 500,  colour: '#FFFFFF' },
+  spice:    { name: 'Spice',         base: 18,   k: 500,  colour: '#C4622D' },
+  jam:      { name: 'Jam',           base: 18,   k: 500,  colour: '#9B3FA0' },
+  sauce:    { name: 'Hot sauce',     base: 21,   k: 500,  colour: '#FF5A36' },
+  cake:     { name: 'Cake',          base: 78,   k: 400,  colour: '#FFC4D6' },
+  tools:    { name: 'Tools',         base: 105,  k: 400,  colour: '#7F9BD1' },
+  bow:      { name: 'Bow',           base: 62,   k: 400,  colour: '#B07A45' },
+  paint:    { name: 'Paint',         base: 50,   k: 400,  colour: '#46C7E0' },
+  tonic:    { name: 'Tonic',         base: 64,   k: 400,  colour: '#A8E05F' },
+  hamper:   { name: 'Picnic hamper', base: 74,   k: 400,  colour: '#E0A15F' },
+  lantern:  { name: 'Lantern',       base: 160,  k: 400,  colour: '#FFE08A' },
+  feast:    { name: 'Feast',         base: 420,  k: 300,  colour: '#FF9F43' },
+  furniture:{ name: 'Furniture',     base: 360,  k: 300,  colour: '#8F5F3A' },
+  armour:   { name: 'Armour',        base: 310,  k: 300,  colour: '#9FB4D9' },
+  engine:   { name: 'Engine',        base: 400,  k: 300,  colour: '#6D7CA8' },
+  robot:    { name: 'Robot',         base: 1150, k: 300,  colour: '#5AA9FF' },
+  airship:  { name: 'Airship',       base: 4800, k: 300,  colour: '#F2C14E' },
+};
+const LOGS = ['oak', 'birch', 'acacia', 'willow', 'stem', 'pine', 'ash'];
+// What each factory machine makes. A Sawmill, Kitchen or Furnace works out the recipe from what arrives; the others need one picked.
+const RECIPES = {
+  ...Object.fromEntries(LOGS.flatMap(l => [['plank_' + l, { at: 'sawmill', needs: { [l]: 1 }, makes: 'plank' }], ['coal_' + l, { at: 'furnace', needs: { [l]: 2 }, makes: 'charcoal' }]])),
+  flour:     { at: 'kitchen',   needs: { wheat: 2 }, makes: 'flour' },
+  juice:     { at: 'kitchen',   needs: { melon: 2 }, makes: 'juice' },
+  dye:       { at: 'kitchen',   needs: { cactus: 2 }, makes: 'dye' },
+  sugar:     { at: 'kitchen',   needs: { cane: 2 }, makes: 'sugar' },
+  spice:     { at: 'kitchen',   needs: { mushroom: 2 }, makes: 'spice' },
+  jam:       { at: 'kitchen',   needs: { berry: 2 }, makes: 'jam' },
+  sauce:     { at: 'kitchen',   needs: { pepper: 2 }, makes: 'sauce' },
+  bar:       { at: 'furnace',   needs: { ore: 2 }, makes: 'bar' },
+  cake:      { at: 'workbench', needs: { flour: 2, sugar: 1 }, makes: 'cake' },
+  tools:     { at: 'workbench', needs: { plank: 2, bar: 1 }, makes: 'tools' },
+  bow:       { at: 'workbench', needs: { plank: 1, string: 2 }, makes: 'bow' },
+  paint:     { at: 'workbench', needs: { dye: 1, bone: 1 }, makes: 'paint' },
+  tonic:     { at: 'workbench', needs: { juice: 1, spice: 1 }, makes: 'tonic' },
+  hamper:    { at: 'workbench', needs: { jam: 1, sauce: 1 }, makes: 'hamper' },
+  lantern:   { at: 'workbench', needs: { bar: 1, glowmoss: 1 }, makes: 'lantern' },
+  feast:     { at: 'assembler', needs: { cake: 2, tonic: 1 }, makes: 'feast' },
+  furniture: { at: 'assembler', needs: { tools: 1, plank: 3, paint: 1 }, makes: 'furniture' },
+  armour:    { at: 'assembler', needs: { bar: 3, bow: 1 }, makes: 'armour' },
+  engine:    { at: 'assembler', needs: { tools: 1, bar: 2, charcoal: 2 }, makes: 'engine' },
+  robot:     { at: 'assembler', needs: { engine: 1, lantern: 1 }, makes: 'robot' },
+  airship:   { at: 'assembler', needs: { robot: 1, furniture: 1, feast: 1 }, makes: 'airship' },
+};
+const recipesOf = type => Object.keys(RECIPES).filter(r => RECIPES[r].at === type);
+const makerOf = item => { const r = Object.values(RECIPES).find(x => x.makes === item); return r ? r.at : null; };
+
+/* ---------- Orders, levels, festivals and goals ---------- */
+const ORDERS = {
+  slots: 3, extraSlotAt: [8, 12],       // levels that add another order
+  value: 240, valueGrowth: 1.35, valueCap: 15,  // how much an order asks for, in coins at base price, by level
+  craftedOdds: .6, wishOdds: .2,        // asks for something made in a factory, or from land you don't have
+  rushOdds: .2, rushFrom: 3, rushMs: 20 * 60 * 1000,
+  skipMs: 2 * 60 * 1000,
+  xp: 10, xpPerExtra: 5,
+  who: ['Harbour cafe', 'Island school', 'Lighthouse', 'Night market', 'Old mill', 'Sailors guild', 'Snack boat', 'Tide museum', 'Toy shop', 'Village hall', 'Windy inn', 'Boat yard'],
+};
+const LEVEL = { tokens: 3, shards: 3, need: n => 20 + (n - 1) * 10 };  // XP from level n to the next
+const FESTIVAL = { price: 2, ms: 6 * 60 * 1000, gap: [12 * 60 * 1000, 20 * 60 * 1000] };
+const TOKEN_SHOP = { price: 400, growth: 1.25, coolMs: 5 * 60 * 1000 };  // each one bought raises the price; one step wears off every 5 minutes
+const soldOf = id => state.sold[id] || 0;
+const GOALS = {
+  place3:    { name: 'Place 3 tiles',                 goal: 3,     have: () => state.island.filter(Boolean).length, tokens: 3, shards: 2 },
+  order1:    { name: 'Fill an order',                 goal: 1,     have: () => state.orderCount, tokens: 2, shards: 2 },
+  logs100:   { name: 'Sell 100 logs',                 goal: 100,   have: () => LOGS.reduce((n, l) => n + soldOf(l), 0), tokens: 3, shards: 2 },
+  biomes3:   { name: 'Own 3 kinds of land',           goal: 3,     have: () => ownedBiomes().size, tokens: 3, shards: 3 },
+  plank50:   { name: 'Sell 50 planks',                goal: 50,    have: () => soldOf('plank'), tokens: 4, shards: 3 },
+  order10:   { name: 'Fill 10 orders',                goal: 10,    have: () => state.orderCount, tokens: 5, shards: 5 },
+  kinds10:   { name: 'Sell 10 kinds of item',         goal: 10,    have: () => Object.keys(state.sold).length, tokens: 5, shards: 5 },
+  skills10:  { name: 'Learn 10 skill levels',         goal: 10,    have: () => Object.values(state.skills).reduce((a, b) => a + b, 0), tokens: 6, shards: 5 },
+  bar100:    { name: 'Sell 100 iron bars',            goal: 100,   have: () => soldOf('bar'), tokens: 6, shards: 5 },
+  place7:    { name: 'Place 7 tiles',                 goal: 7,     have: () => state.island.filter(Boolean).length, tokens: 8, shards: 8 },
+  earn100k:  { name: 'Earn 100K from sales',          goal: 1e5,   have: () => state.earned, tokens: 8, shards: 8 },
+  biomes7:   { name: 'Own all 7 kinds of land',       goal: 7,     have: () => ownedBiomes().size, tokens: 10, shards: 10 },
+  bench50:   { name: 'Sell 50 Workbench goods',       goal: 50,    have: () => soldFrom('workbench'), tokens: 10, shards: 10 },
+  order50:   { name: 'Fill 50 orders',                goal: 50,    have: () => state.orderCount, tokens: 15, shards: 15 },
+  roll200:   { name: 'Roll 200 tiles',                goal: 200,   have: () => state.rollCount, tokens: 20, shards: 10 },
+  kinds25:   { name: 'Sell 25 kinds of item',         goal: 25,    have: () => Object.keys(state.sold).length, tokens: 15, shards: 15 },
+  assemble:  { name: 'Sell 20 Assembler goods',       goal: 20,    have: () => soldFrom('assembler'), tokens: 15, shards: 20 },
+  robot5:    { name: 'Sell 5 robots',                 goal: 5,     have: () => soldOf('robot'), tokens: 20, shards: 25 },
+  earn1m:    { name: 'Earn 1M from sales',            goal: 1e6,   have: () => state.earned, tokens: 25, shards: 25 },
+  level15:   { name: 'Reach level 15',                goal: 15,    have: () => state.level, tokens: 25, shards: 25 },
+  airship:   { name: 'Launch an airship',             goal: 1,     have: () => soldOf('airship'), tokens: 50, shards: 50 },
+  kindsAll:  { name: 'Sell every kind of item',       goal: Object.keys(ITEMS).length, have: () => Object.keys(state.sold).length, tokens: 100, shards: 100 },
 };
 const MARKET = {
   decayPerMinute: 0.97, demandSwing: 0.10, historyPoints: 24,
@@ -443,15 +593,24 @@ const BUILDS = {
   drill:   { name: 'Drill',   cat: 'machines', cost: 600, line: true, turns: true, info: 'Face it at ore or glowmoss. Drops go behind it.' },
   trap:    { name: 'Trap',    cat: 'machines', cost: 500, line: true, turns: true, info: 'Face it at a mob spawner. Drops go behind it.' },
   chest:   { name: 'Chest',   cat: 'machines', cost: 100, line: true, info: 'Stores {chest} of one item. Tap it to sell.' },
+  sawmill:   { name: 'Sawmill',   cat: 'factory', cost: 800,   level: 2,  turns: true, info: 'Any log goes in, a plank comes out of the gold edge.' },
+  kitchen:   { name: 'Kitchen',   cat: 'factory', cost: 1000,  level: 3,  turns: true, info: 'Turns 2 of a crop into flour, sugar, juice, jam and more.' },
+  furnace:   { name: 'Furnace',   cat: 'factory', cost: 1500,  level: 5,  turns: true, info: '2 iron ore make a bar. 2 logs make charcoal.' },
+  workbench: { name: 'Workbench', cat: 'factory', cost: 4000,  level: 7,  turns: true, choose: true, info: 'Pick a recipe, then feed it both parts.' },
+  assembler: { name: 'Assembler', cat: 'factory', cost: 15000, level: 10, turns: true, choose: true, info: 'Builds the best goods, right up to an airship.' },
   crop:    { name: 'Crop plot', cat: 'farms', cost: 15, area: true, info: 'Drag to lay plots. Tap an empty one to plant it, or use a Placer.' },
   sapling: { name: 'Sapling', cat: 'farms', cost: 10, area: true, info: 'Grows 3 logs. Tap an empty plot to plant it, or use a Placer.' },
   belt:    { name: 'Belt',    cat: 'belts', cost: 5, line: true, turns: true, info: 'Drag to lay a line, or tap a start and an end.' },
   ladder:  { name: 'Ladder',  cat: 'belts', cost: 300, turns: true, info: 'Moves items to the other layer, out of its front.' },
+  bridge:  { name: 'Bridge',  cat: 'belts', cost: 60,  level: 3, line: true, info: 'Two belts can cross here without mixing.' },
+  splitter:{ name: 'Splitter', cat: 'belts', cost: 80, level: 4, info: 'Shares items out between every way on.' },
+  sorter:  { name: 'Sorter',  cat: 'belts', cost: 120, level: 6, turns: true, info: 'The item you pick goes straight on. The rest turn off to the sides.' },
   path:    { name: 'Path',    cat: 'decor', cost: 2, area: true, info: 'Decoration.' },
   fence:   { name: 'Fence',   cat: 'decor', cost: 2, area: true, info: 'Decoration.' },
   lamp:    { name: 'Lamp',    cat: 'decor', cost: 10, area: true, info: 'Decoration.' },
 };
 const SIM = {
+  craftTicks: { sawmill: 4, kitchen: 8, furnace: 12, workbench: 16, assembler: 24 },
   cropTicks: 120, treeTicks: 240,   // 4 ticks a second: 30 s and 60 s
   breakerTicks: 4, drillTicks: 40, spawnTicks: 24, placerTicks: 4,
   mossTicks: 160, mossRegrowMs: 30 * 60 * 1000,  // glowmoss: a Drill's time for one, and a hand-mined cell's time to grow back
@@ -480,6 +639,9 @@ function newCell(type, dir = 0, setup = {}) {
   const start = {
     crop: { g: 0 }, sapling: { g: 0 }, belt: { item: null }, ladder: { item: null }, breaker: { out: [] },
     placer: { t: 0 }, drill: { t: 0 }, trap: { t: 0 }, chest: { item: null, n: 0 },
+    // have: parts waiting. now: what it's making. make: the recipe picked. twin: 1 while handing out the second of a double batch.
+    ...Object.fromEntries(Object.keys(SIM.craftTicks).map(k => [k, { t: 0, have: {}, now: null, make: null, twin: 0 }])),
+    bridge: { h: null, hd: 1, v: null, vd: 0 }, splitter: { item: null, from: 0, n: 0 }, sorter: { item: null, pick: null, n: 0 },
   }[type] || {};
   return { type, dir, state: { ...start, ...setup } };
 }
@@ -494,7 +656,9 @@ function isCell(c) {
   if (c === null) return true;
   if (!isObj(c) || !Object.hasOwn(BUILDS, c.type) || ![0, 1, 2, 3].includes(c.dir) || !isObj(c.state)) return false;
   const want = newCell(c.type).state, s = c.state, item = v => typeof v === 'string' && Object.hasOwn(ITEMS, v);
-  return Object.keys(want).every(k => k === 'item' ? s.item === null || item(s.item) : k === 'out' ? Array.isArray(s.out) && s.out.every(item) : isCount(s[k]));
+  return Object.keys(want).every(k => ['item', 'h', 'v', 'pick', 'now'].includes(k) ? s[k] === null || item(s[k])
+    : k === 'have' ? isObj(s.have) && Object.entries(s.have).every(([id, n]) => item(id) && isCount(n))
+    : k === 'make' ? s.make === null || (Object.hasOwn(RECIPES, s.make) && RECIPES[s.make].at === c.type) : k === 'out' ? Array.isArray(s.out) && s.out.every(item) : isCount(s[k]));
 }
 
 /* ---------- State ---------- */
@@ -511,6 +675,13 @@ function newState() {
     unlockedSlots: [...CONFIG.startSlots],         // positions on the island, 0 to 24
     shards: CONFIG.startShards,                    // from recycled tiles, spent on skills
     skills: {},                                    // skillId: level
+    level: CONFIG.startLevel, xp: 0,               // island level, and XP towards the next
+    orders: [],                                    // { who, wants: [{ item, n, got }], coins, tokens, shards, xp, until }
+    orderCount: 0, skipAt: 0,                      // orders filled, and when one can next be skipped
+    sold: {}, earned: 0,                           // itemId: how many ever sold, and coins from all sales
+    goals: {},                                     // goalId: when it was claimed
+    festival: null, nextFestival: 0,               // { item, until }
+    tokenHeat: 0, heatAt: 0,                       // how far recent buying has pushed up the token price
     island: Array(CONFIG.islandSlots).fill(null),  // null | tileId
     library: [],                                   // tileIds not on the island
     tiles: {},        // id: { seed, biome, name, rarity, features[], cleared[], layers, moss? }, moss is cell: when it was last mined
@@ -544,6 +715,8 @@ function isOwnedTile(t) {
     && (t.moss === undefined || (isObj(t.moss) && Object.values(t.moss).every(isCount)))
     && ['surface', 'underground'].every(l => Array.isArray(t.layers[l]) && t.layers[l].length === CELLS && t.layers[l].every(isCell));
 }
+const isOrder = o => isObj(o) && typeof o.who === 'string' && ['coins', 'tokens', 'shards', 'xp', 'until'].every(k => isCount(o[k])) && Array.isArray(o.wants) && o.wants.length > 0
+  && o.wants.every(w => isObj(w) && Object.hasOwn(ITEMS, w.item) && isCount(w.n) && isCount(w.got));
 const isBlueprint = b => isObj(b) && Array.isArray(b.cells) && [b.w, b.h].every(n => Number.isInteger(n) && n > 0 && n <= N)
   && b.cells.every(c => isObj(c) && [c.x, c.y].every(n => Number.isInteger(n) && n >= 0) && c.x < b.w && c.y < b.h && isObj(c.setup) && isCell(newCell(c.type, c.dir, c.setup)));
 const TERRAIN = { tree: 'tree', rock: 'rock', water: 'water' };
@@ -601,6 +774,9 @@ function parseSave(text) {
     && Object.values(data.tiles).every(isOwnedTile) && data.library.every(id => Object.hasOwn(data.tiles, id))
     && data.island.every(id => id === null || Object.hasOwn(data.tiles, id))
     && Array.isArray(s.unlockedSlots) && s.unlockedSlots.every(n => Number.isInteger(n) && n >= 0 && n < data.island.length)
+    && ['level', 'xp', 'orderCount', 'skipAt', 'earned', 'nextFestival', 'tokenHeat', 'heatAt'].every(k => isCount(s[k])) && s.level >= 1
+    && Array.isArray(s.orders) && s.orders.every(isOrder) && isObj(s.goals) && isObj(s.sold) && Object.entries(s.sold).every(([id, n]) => Object.hasOwn(ITEMS, id) && isCount(n))
+    && (s.festival === null || (isObj(s.festival) && Object.hasOwn(ITEMS, s.festival.item) && isCount(s.festival.until)))
     && isCount(s.shards) && isObj(s.skills) && Object.entries(s.skills).every(([id, n]) => Object.hasOwn(SKILLS, id) && Number.isInteger(n) && n >= 0 && n <= SKILLS[id].max)
     && isCount(s.marketMinute) && Array.isArray(s.blueprints) && s.blueprints.every(isBlueprint)
     && Array.isArray(s.autoPick) && s.autoPick.every(id => Object.hasOwn(ROLL.features, id))
@@ -668,7 +844,7 @@ function generateTile(seed) {
   const between = ([min, max]) => min + Math.floor(rng() * (max - min + 1));
   const pick = list => list[Math.floor(rng() * list.length)];
   const biomeId = pick(Object.keys(ROLL.biomes)), biome = ROLL.biomes[biomeId];
-  const types = Object.keys(ROLL.features).filter(t => rng() < 1 / ROLL.features[t].oneIn);
+  const types = Object.keys(ROLL.features).filter(t => rng() < chanceOf(ROLL.features[t]));
   for (const t of [...types]) {
     const extra = ROLL.features[t].brings;
     if (extra && !types.includes(extra)) types.push(extra);
@@ -714,14 +890,14 @@ function generateTile(seed) {
 }
 
 // Exact chance of each rarity, worked out from ROLL.features so the odds screen can't disagree with the game.
-const RARITY_CHANCE = (() => {
+function rarityChance() {
   const types = Object.keys(ROLL.features), out = Object.fromEntries(RARITIES.map(r => [r, 0]));
   for (let mask = 0; mask < 1 << types.length; mask++) {
     const has = types.filter((_, i) => mask >> i & 1);
-    out[rarityOf(has)] += types.reduce((p, t) => p * (has.includes(t) ? 1 : ROLL.features[t].oneIn - 1) / ROLL.features[t].oneIn, 1);
+    out[rarityOf(has)] += types.reduce((p, t) => p * (has.includes(t) ? chanceOf(ROLL.features[t]) : 1 - chanceOf(ROLL.features[t])), 1);
   }
   return out;
-})();
+}
 function fmtChance(p) { return p >= .2 ? `${Math.round(p * 100)}% of rolls` : `1 in ${Math.round(1 / p)} rolls`; }
 
 /* ---------- Terrain ---------- */
@@ -775,22 +951,27 @@ function ensureMarket(s) {
     s.market[id] = { soldRecently: 0, demand: swing(), history: Array.from({ length: MARKET.historyPoints }, () => ITEMS[id].base * swing()) };
   }
 }
+const festivalPrice = () => FESTIVAL.price + skill('fest') * .5;
+const boost = id => state.festival && state.festival.item === id && state.lastSeen < state.festival.until ? festivalPrice() : 1;
 function price(id) {
   const m = state.market[id], it = ITEMS[id];
-  return it.base * m.demand / (1 + m.soldRecently / it.k);
+  return it.base * m.demand * boost(id) / (1 + m.soldRecently / it.k);
 }
 let awayReport = null;
 
 // What n of an item would sell for right now.
 function quote(id, n) {
   const m = state.market[id], { base, k } = ITEMS[id];
-  return base * m.demand * k * Math.log((1 + (m.soldRecently + n) / k) / (1 + m.soldRecently / k));
+  return base * m.demand * boost(id) * k * Math.log((1 + (m.soldRecently + n) / k) / (1 + m.soldRecently / k));
 }
 // Sells n of an item. Each one lowers the price of the next; the log is the exact running total, so n can be a fraction.
 function sell(id, n, tileId) {
   const m = state.market[id], coins = quote(id, n);
   m.soldRecently += n;
   state.coins += coins;
+  state.earned += coins;
+  state.sold[id] = soldOf(id) + n;
+  countForOrders(id, n);
   const day = new Date().toDateString();
   if (state.soldToday.day !== day) state.soldToday = { day, coins: 0 };
   state.soldToday.coins += coins;
@@ -882,6 +1063,27 @@ function step(at, dir) {
   return { slot, layer: at.layer, i: y * N + x };
 }
 
+// The recipes a factory machine can use: the one picked, or all of them for machines that don't need a choice.
+const allRecipes = Object.fromEntries(Object.keys(SIM.craftTicks).map(k => [k, recipesOf(k)]));
+const openRecipes = c => BUILDS[c.type].choose ? (c.state.make ? [c.state.make] : []) : allRecipes[c.type];
+const hasAll = (have, needs) => Object.keys(needs).every(i => (have[i] || 0) >= needs[i]);
+function runFactory(c, id, behind) {
+  const s = c.state, full = SIM.craftTicks[c.type] * 100;
+  if (!s.now) {
+    const r = openRecipes(c).find(x => hasAll(s.have, RECIPES[x].needs));
+    if (!r) { s.t = 0; return; }
+    for (const i in RECIPES[r].needs) if (!(s.have[i] -= RECIPES[r].needs[i])) delete s.have[i];
+    s.now = RECIPES[r].makes;
+  }
+  if (s.t < full) s.t += 100 + skill('craft') * 10;
+  if (s.t < full || !behind(s.now)) return;
+  made(id, s.now);
+  if (!s.twin && lucky('batch')) { s.twin = 1; return; }  // the second one follows straight behind
+  s.twin = 0;
+  s.now = null;
+  s.t -= full;
+}
+
 // Hands an item travelling in direction dir to whatever is at a cell. False if it can't take it.
 function deliver(at, item, dir) {
   const c = at && cellAt(at);
@@ -901,6 +1103,31 @@ function deliver(at, item, dir) {
     if (c.state.n >= chestMax() || (c.state.n && c.state.item !== item)) return false;
     c.state.item = item;
     c.state.n++;
+    return true;
+  }
+  const s = c.state;
+  if (c.type === 'splitter') {
+    if (s.item) return false;
+    Object.assign(s, { item, from: dir });
+    return true;
+  }
+  if (c.type === 'sorter') {
+    if (s.item || dir !== c.dir) return false;  // only takes items from behind
+    s.item = item;
+    return true;
+  }
+  if (c.type === 'bridge') {
+    const lane = dir % 2 ? 'h' : 'v';
+    if (s[lane]) return false;
+    s[lane] = item;
+    s[lane + 'd'] = dir;
+    return true;
+  }
+  if (SIM.craftTicks[c.type]) {
+    if (dir === c.dir) return false;  // the gold edge is the way out
+    const need = Math.max(0, ...openRecipes(c).map(r => RECIPES[r].needs[item] || 0));
+    if ((s.have[item] || 0) >= need * 2) return false;  // holds enough for two
+    s.have[item] = (s.have[item] || 0) + 1;
     return true;
   }
   if (c.type === 'ladder') {
@@ -996,7 +1223,7 @@ function runMachine(at, c) {
       if (!f || !DRILLS[f.type]) break;
       const item = DRILLS[f.type], full = (item === 'ore' ? SIM.drillTicks : SIM.mossTicks) * 100;
       if (s.t < full) s.t += machineSpeed();
-      if (s.t >= full && behind(item)) { s.t = (s.t - full) % full; made(id, item); }
+      if (s.t >= full && behind(item)) { s.t = lucky('seams') ? full : (s.t - full) % full; made(id, item); }
       break;
     }
     case 'trap': {
@@ -1004,12 +1231,29 @@ function runMachine(at, c) {
       if (!f || f.type !== 'spawner') break;
       const full = SIM.spawnTicks * 100, drop = MOB_DROPS[f.kind];
       if (s.t < full) s.t += Math.floor((machineSpeed() + vein(tile, 'redVein')) / trapsOn(tile, at.layer, at.i, c.dir));
-      if (s.t >= full && behind(drop)) { s.t -= full; made(id, drop); }
+      if (s.t >= full && behind(drop)) { s.t = lucky('seams') ? full : s.t - full; made(id, drop); }
       break;
     }
     case 'ladder':
       if (s.item && deliver(step(at, c.dir), s.item, c.dir)) s.item = null;
       break;
+    case 'bridge':
+      for (const lane of ['h', 'v']) if (s[lane] && deliver(step(at, s[lane + 'd']), s[lane], s[lane + 'd'])) s[lane] = null;
+      break;
+    case 'splitter': case 'sorter': {
+      if (!s.item) break;
+      const from = c.type === 'sorter' ? c.dir : s.from, left = (from + 3) % 4, right = (from + 1) % 4;
+      const ways = c.type === 'splitter' ? [left, from, right] : !s.pick || s.item === s.pick ? [from] : [left, right];
+      for (let k = 0; k < ways.length; k++) {  // take turns, passing over any way that's blocked
+        const d = ways[(s.n + k) % ways.length];
+        if (!deliver(step(at, d), s.item, d)) continue;
+        s.item = null;
+        s.n = (s.n + k + 1) % ways.length;
+        break;
+      }
+      break;
+    }
+    default: if (SIM.craftTicks[c.type]) runFactory(c, id, behind);
   }
 }
 
@@ -1076,7 +1320,7 @@ function achieve(id) {
 function rollTile(auto = false) {
   if (state.tokens < ROLL.cost) return;
   state.tokens -= ROLL.cost;
-  if (state.pendingRoll) state.shards += SHARDS[state.pendingRoll.rarity];  // passing on a tile recycles it
+  if (state.pendingRoll) state.shards += shardsFor(state.pendingRoll);  // passing on a tile recycles it
   state.rollCount++;
   state.pendingRoll = generateTile(Math.floor(Math.random() * 2 ** 32));
   const r = state.pendingRoll.rarity;
@@ -1087,12 +1331,12 @@ function rollTile(auto = false) {
 
 function recycleRoll() {
   const t = state.pendingRoll;
-  state.shards += SHARDS[t.rarity];
+  state.shards += shardsFor(t);
   state.pendingRoll = null;
   save();
   renderRoll();
   $('idleTitle').textContent = 'Tile recycled';
-  $('idleText').textContent = `+${plural(SHARDS[t.rarity], 'Shard')}. Spend them on the Skills tab.`;
+  $('idleText').textContent = `+${plural(shardsFor(t), 'Shard')}. Spend them on the Skills tab.`;
 }
 
 // What recycling a kept tile pays: Shards for the tile, and half the cost of its builds.
@@ -1101,7 +1345,7 @@ function recycleValue(tile) {
   for (const layer in tile.layers) for (const c of tile.layers[layer]) {
     if (c && !c.state.free && !(c.type === 'ladder' && layer === 'underground')) coins += BUILDS[c.type].cost * SIM.refund;  // a ladder fills two cells but is paid for once
   }
-  return { shards: SHARDS[tile.rarity], coins };
+  return { shards: shardsFor(tile), coins };
 }
 function recycleTile(id) {
   const tile = state.tiles[id], v = recycleValue(tile), slot = state.island.indexOf(id);
@@ -1117,7 +1361,8 @@ function recycleTile(id) {
   save();
   toast(`${tile.name} recycled: +${plural(v.shards, 'Shard')}` + (coins ? ` and ${fmt(coins)} coins.` : '.'));
 }
-const recycleText = tile => { const v = recycleValue(tile); return `RECYCLE +${v.shards}`; };
+const shardWord = n => `+${n} SHARD${n === 1 ? '' : 'S'}`;
+const recycleText = tile => { const v = recycleValue(tile); return `RECYCLE · ${shardWord(v.shards)}`; };
 const sureText = tile => { const v = recycleValue(tile); return v.coins ? `SURE? +${fmt(v.coins)} COINS` : 'SURE?'; };
 
 // With a full library, you pick a tile to swap out first.
@@ -1206,7 +1451,7 @@ function renderRoll(fresh = false, kept = '') {
     $('revealTile').replaceChildren(drawTile(t, 48));
     $('revealRarity').textContent = t.rarity.toUpperCase();
     $('revealName').textContent = t.name;
-    $('revealOdds').textContent = `${ROLL.biomes[t.biome].name} · ${cap(t.rarity)} is ${fmtChance(RARITY_CHANCE[t.rarity])}`;
+    $('revealOdds').textContent = `${ROLL.biomes[t.biome].name} · ${cap(t.rarity)} is ${fmtChance(rarityChance()[t.rarity])}`;
     $('revealCards').replaceChildren(...describe(t).map(([label, value, colour]) => {
       const li = el('li');
       const v = el('span', '', value);
@@ -1233,9 +1478,11 @@ function renderRollButtons() {
   const t = state.pendingRoll, can = state.tokens >= ROLL.cost, open = state.rollCount >= AUTO_UNLOCK;
   setText($('rollMain'), autoTimer ? 'STOP' : t ? (libraryFull() ? 'KEEP · SWAP ONE OUT' : 'KEEP TILE') : can ? `ROLL · ${ROLL.cost}` : 'NO TOKENS');
   $('rollMain').disabled = !autoTimer && !t && !can;
+  setText($('buyToken'), `BUY 1 · ${fmt(tokenPrice())} COINS`);
+  $('buyToken').classList.toggle('poor', state.coins < tokenPrice());
   $('recycle').hidden = !t || !!autoTimer;
   $('rollPair').className = $('recycle').hidden ? 'pair' : 'trio';
-  setText($('recycle'), armed === 'recycle' ? 'SURE?' : t ? `RECYCLE +${SHARDS[t.rarity]}` : '');
+  setText($('recycle'), armed === 'recycle' ? 'SURE?' : t ? `RECYCLE · ${shardWord(shardsFor(t))}` : '');
   $('recycle').className = armed === 'recycle' ? 'btn armed' : 'btn ghost c-shard';
   setText($('reroll'), armed === 'reroll' ? 'SURE?' : `REROLL · ${ROLL.cost}`);
   $('reroll').className = armed === 'reroll' ? 'btn armed' : 'btn ghost';
@@ -1260,7 +1507,7 @@ function openLibrary(slot = null, swap = false) {
     if (pick) row.addEventListener('click', () => { $('library').close(); placeTile(id, slot); });
     li.append(row);
     if (!pick) {
-      const b = el('button', 'btn small ghost c-shard', swap ? `SWAP OUT · +${plural(SHARDS[t.rarity], 'SHARD').replace('SHARDs', 'SHARDS')}` : recycleText(t));
+      const b = el('button', 'btn small ghost c-shard', swap ? `SWAP OUT · ${shardWord(shardsFor(t))}` : recycleText(t));
       b.addEventListener('click', () => {
         if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = sureText(t); b.className = 'btn small armed'; return; }
         recycleTile(id);
@@ -1285,8 +1532,9 @@ function renderOdds() {
     tr.append(td, el('td', '', value));
     return tr;
   }));
-  rows('oddsRarity', RARITIES.map(r => [cap(r), RARITY_FROM[r], fmtChance(RARITY_CHANCE[r]), r]));
-  rows('oddsFeatures', Object.values(ROLL.features).map(f => [f.name, f.effect + (f.strength ? `, +${f.strength[0]}% to +${f.strength[1]}%` : ''), `1 in ${f.oneIn}`]));
+  const chance = rarityChance();
+  rows('oddsRarity', RARITIES.map(r => [cap(r), RARITY_FROM[r], fmtChance(chance[r]), r]));
+  rows('oddsFeatures', Object.values(ROLL.features).map(f => [f.name, f.effect + (f.strength ? `, +${f.strength[0]}% to +${f.strength[1]}%` : ''), `1 in ${Math.round(1 / chanceOf(f))}`]));
   const biomes = Object.values(ROLL.biomes);
   rows('oddsBiomes', biomes.map(b => [b.name, `Grows ${b.crop.toLowerCase()} and ${b.tree}`, `1 in ${biomes.length}`]));
   rows('oddsTokens', [['Playing', 'With the game open on screen', `1 per ${tokenEvery() / 60000} min`],
@@ -1311,6 +1559,8 @@ function frame() {
     if (tab === 'market') renderMarket();
     if (tab === 'island') updateIslandCard();
     if (tab === 'build') tintCosts();
+    if (tab === 'orders') updateOrders();
+    renderBadge();
   }
   requestAnimationFrame(frame);
 }
@@ -1328,6 +1578,7 @@ function showTab(name) {
   if (name === 'build') renderBuild();
   if (name === 'market') renderMarket();
   if (name === 'skills') renderSkills();
+  if (name === 'orders') { fillOrders(); renderOrders(); }
 }
 
 let toastTimer;
@@ -1371,6 +1622,9 @@ function paintBuild(g, X, Y, s, c, biome) {
   const p = (...a) => box(g, X, Y, s, ...a), t = (x, y, w, h, colour) => box(g, X, Y, s, x, y, w, h, colour, c.dir);
   const body = colour => { p(0, 0, 16, 16, colour); p(0, 13, 16, 3, 'rgba(0,0,0,.35)'); };
   const chute = () => t(5, 14, 6, 2, '#F2C14E');  // gold edge: where items come out
+  const light = () => p(13, 1, 2, 2, c.state.now ? '#6BCB77' : '#FF8A7A');  // green while working
+  const goods = () => c.state.make ? ITEMS[RECIPES[c.state.make].makes].colour : '#4B5372';
+  const held = (item, x, y) => { if (item) p(x, y, 4, 4, ITEMS[item].colour); };
   switch (c.type) {
     case 'crop': {
       const f = Math.min(1, c.state.g / (SIM.cropTicks * 100)), h = 2 + Math.floor(f * 8);
@@ -1397,6 +1651,14 @@ function paintBuild(g, X, Y, s, c, biome) {
     case 'ladder': p(0, 0, 16, 16, '#2A2E3B'); p(3, 0, 2, 16, '#D9A35C'); p(11, 0, 2, 16, '#D9A35C'); for (const y of [2, 6, 10, 14]) p(5, y, 6, 1, '#D9A35C'); t(6, 0, 4, 2, '#F2C14E'); break;
     case 'path': p(0, 0, 16, 16, '#CBB58A'); p(3, 4, 4, 2, '#B39C70'); p(9, 10, 4, 2, '#B39C70'); break;
     case 'fence': p(2, 2, 3, 12, '#8A5A35'); p(11, 2, 3, 12, '#8A5A35'); p(0, 5, 16, 2, '#A9743F'); p(0, 10, 16, 2, '#A9743F'); break;
+    case 'sawmill': body('#A9743F'); p(4, 2, 8, 8, '#EDEFF5'); p(3, 4, 10, 4, '#EDEFF5'); p(6, 4, 4, 4, '#9CA3B8'); light(); chute(); break;
+    case 'kitchen': body('#D9756C'); p(3, 3, 10, 8, '#EDEFF5'); p(5, 5, 6, 4, '#F2C14E'); light(); chute(); break;
+    case 'furnace': body('#6B7186'); p(3, 3, 10, 9, '#2A2E3B'); p(5, 7, 6, 5, c.state.now ? '#FF9F43' : '#4B5372'); p(7, 9, 2, 3, c.state.now ? '#F2C14E' : '#4B5372'); light(); chute(); break;
+    case 'workbench': body('#8A5A35'); p(1, 1, 14, 3, '#C9873C'); p(4, 5, 8, 7, '#12141F'); p(5, 6, 6, 5, goods()); light(); chute(); break;
+    case 'assembler': body('#4F5BA8'); p(1, 1, 3, 3, '#8FD3FF'); p(1, 9, 3, 3, '#8FD3FF'); p(12, 9, 3, 3, '#8FD3FF'); p(4, 3, 8, 8, '#12141F'); p(5, 4, 6, 6, goods()); light(); chute(); break;
+    case 'bridge': p(0, 0, 16, 16, '#2A2E3B'); p(5, 0, 6, 16, '#3A3F52'); p(0, 4, 16, 8, '#12141F'); p(0, 5, 16, 6, '#5C6480'); held(c.state.v, 6, 1); held(c.state.h, 6, 6); break;
+    case 'splitter': p(0, 0, 16, 16, '#3A3F52'); for (const [x, y, w, h] of [[7, 1, 2, 14], [1, 7, 14, 2]]) p(x, y, w, h, '#F2C14E'); p(5, 5, 6, 6, '#12141F'); held(c.state.item, 6, 6); break;
+    case 'sorter': p(0, 0, 16, 16, '#3A3F52'); t(7, 1, 2, 5, '#F2C14E'); t(5, 3, 6, 2, '#F2C14E'); t(1, 9, 4, 2, '#8FD3FF'); t(11, 9, 4, 2, '#8FD3FF'); p(4, 5, 8, 8, '#12141F'); p(5, 6, 6, 6, c.state.pick ? ITEMS[c.state.pick].colour : '#4B5372'); break;
     case 'lamp': p(7, 7, 2, 8, '#4B5372'); p(5, 14, 6, 2, '#4B5372'); p(4, 1, 8, 7, '#FFE08A'); p(6, 3, 4, 3, '#FFFFFF'); break;
   }
 }
@@ -1517,7 +1779,7 @@ function renderIslandCard() {
     head.append(el('h2', '', tile.name), el('span', 'badge', tile.rarity.toUpperCase()));
     chips.append(el('span', '', ROLL.biomes[tile.biome].name));
     for (const [, text, colour] of describe(tile).slice(0, -2)) { const s = el('span', '', text); s.style.color = colour; chips.append(s); }
-    for (const c of [...tile.layers.surface, ...tile.layers.underground]) if (c && BUILDS[c.type].cat === 'machines') counts[c.type] = (counts[c.type] || 0) + 1;
+    for (const c of [...tile.layers.surface, ...tile.layers.underground]) if (c && ['machines', 'factory'].includes(BUILDS[c.type].cat)) counts[c.type] = (counts[c.type] || 0) + 1;
     const machines = Object.entries(counts).map(([t, n]) => BUILDS[t].name + (n > 1 ? ' ×' + n : '')).join(', ');
     if (machines) chips.append(el('span', '', machines));
     const left = el('div'), right = el('div');
@@ -1611,7 +1873,7 @@ function putBuild(tile, layer, i, type, dir, setup) {
   if (isPlant(c)) clearPlot(c);  // plots are laid empty
   if (type === 'ladder') tile.layers[layer === 'surface' ? 'underground' : 'surface'][i] = newCell(type, dir);
 }
-const costAt = (tile, layer, i, type) => tile.layers[layer][i] ? 0 : BUILDS[type].cost;
+const costAt = (tile, layer, i, type) => tile.layers[layer][i] ? 0 : costOf(type);
 
 function lineCells() {
   if (ui.start === null) return [];
@@ -1633,7 +1895,7 @@ function stampCells() {
   const tile = buildTile(), bp = ui.stamp, x0 = ui.start % N, y0 = Math.floor(ui.start / N);
   return bp.cells.map(c => { const i = (y0 + c.y) * N + x0 + c.x; return { ...c, i, ok: !tile.layers[ui.layer][i] && !blockedBy(tile, ui.layer, i, c.type) }; });
 }
-const stampCost = list => list.reduce((sum, c) => sum + (c.ok ? BUILDS[c.type].cost : 0), 0);
+const stampCost = list => list.reduce((sum, c) => sum + (c.ok ? costOf(c.type) : 0), 0);
 
 function pay(cost) {
   if (state.coins < cost) { toast(`You need ${fmt(Math.ceil(cost))} coins.`); return false; }
@@ -1696,7 +1958,7 @@ function confirmPlaceNow() {
   if (!pay(ok.reduce((sum, i) => sum + costAt(tile, ui.layer, i, ui.item), 0))) return;
   const dirs = ok.map(dirFor);
   for (const [n, i] of ok.entries()) putBuild(tile, ui.layer, i, ui.item, dirs[n]);
-  if (def.cat === 'machines') achieve('firstMachine');
+  if (def.cat === 'machines' || def.cat === 'factory') achieve('firstMachine');
   if (ui.item === 'belt') ui.start = ui.end;  // carry on from the end, so corners are easy
   else ui.start = ui.end = null;
 }
@@ -1893,7 +2155,7 @@ function boardUp(e) {
 /* Blueprints */
 function saveArea(list = areaCells()) {
   const cells = list.filter(i => layerCells()[i]), xs = cells.map(i => i % N), ys = cells.map(i => Math.floor(i / N)), x0 = Math.min(...xs), y0 = Math.min(...ys);
-  const found = cells.map(i => { const c = layerCells()[i]; return { x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup: {} }; });
+  const found = cells.map(i => { const c = layerCells()[i]; return { x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup: c.state.make ? { make: c.state.make } : c.state.pick ? { pick: c.state.pick } : {} }; });
   if (!found.length) { ui.note = 'Nothing built in that area.'; ui.start = ui.end = null; return; }
   state.blueprints.push({ w: Math.max(...xs) - x0 + 1, h: Math.max(...ys) - y0 + 1, cells: found });
   save();
@@ -1915,7 +2177,7 @@ function openBlueprints() {
     const pic = el('canvas', 'tile'), px = 8, side = Math.max(bp.w, bp.h) * px, g = pic.getContext('2d');
     pic.width = pic.height = side;
     for (const c of bp.cells) paintBuild(g, c.x * px, c.y * px, px, newCell(c.type, c.dir, c.setup), ROLL.biomes[buildTile().biome]);
-    info.append(el('span', '', `Blueprint ${n + 1}`), el('small', '', `${bp.w} × ${bp.h} · ${plural(bp.cells.length, 'piece')} · ${fmt(bp.cells.reduce((s, c) => s + BUILDS[c.type].cost, 0))} coins`));
+    info.append(el('span', '', `Blueprint ${n + 1}`), el('small', '', `${bp.w} × ${bp.h} · ${plural(bp.cells.length, 'piece')} · ${fmt(bp.cells.reduce((s, c) => s + costOf(c.type), 0))} coins`));
     use.addEventListener('click', () => { resetTool('stamp'); ui.stamp = bp; $('blueprints').close(); renderBuildPanel(); });
     del.addEventListener('click', () => {
       if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'SURE?'; return; }
@@ -1931,11 +2193,34 @@ function openBlueprints() {
   if (!$('blueprints').open) $('blueprints').showModal();
 }
 
+const needsText = (needs, have) => Object.entries(needs).map(([i, n]) => (have ? `${Math.min(n, have[i] || 0)}/${n} ` : `${n} `) + ITEMS[i].name.toLowerCase()).join(', ');
+// Picks a recipe for a Workbench or Assembler, or the item a Sorter lets through.
+function openPicker(c) {
+  const sorter = c.type === 'sorter', key = sorter ? 'pick' : 'make', can = canProduce();
+  const list = sorter ? Object.keys(ITEMS).filter(i => can.has(i) || soldOf(i) || c.state.pick === i) : recipesOf(c.type);
+  $('pickTitle').textContent = sorter ? 'GOES STRAIGHT ON' : 'WHAT TO MAKE';
+  $('pickList').replaceChildren(...list.map(id => {
+    const item = sorter ? id : RECIPES[id].makes, b = el('button', 'pick recipe' + (c.state[key] === id ? ' on' : '')), text = el('div');
+    text.append(el('span', '', ITEMS[item].name), el('small', '', sorter ? sourceOf(item) : needsText(RECIPES[id].needs)));
+    b.append(itemDot(item), text, el('b', 'c-coin', fmtPrice(price(item))));
+    b.addEventListener('click', () => {
+      if (c.state[key] !== id) { c.state[key] = id; if (!sorter) Object.assign(c.state, { have: {}, now: null, t: 0, twin: 0 }); }
+      $('picker').close();
+      boardDirty = true;
+      renderBuildPanel();
+      save();
+    });
+    return b;
+  }));
+  $('picker').showModal();
+}
+function itemDot(id) { const i = el('i', 'dot'); i.style.background = ITEMS[id].colour; return i; }
+
 /* What the info line says, and its button */
 function statusOf(i) {
   const tile = buildTile(), c = layerCells()[i], s = c.state, at = { slot: ui.slot, layer: ui.layer, i };
   const exit = step(at, back(c.dir)), taker = exit && cellAt(exit);
-  const out = taker && ['belt', 'seller', 'chest', 'ladder'].includes(taker.type) ? '' : 'Needs a belt, seller or chest behind it (gold edge).';
+  const out = taker && (['belt', 'seller', 'chest', 'ladder', 'bridge', 'splitter', 'sorter'].includes(taker.type) || SIM.craftTicks[taker.type]) ? '' : 'Needs a belt, seller or chest behind it (gold edge).';
   switch (c.type) {
     case 'crop': case 'sapling': return `${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown · sells for ${fmtPrice(quote(produceOf(tile, c.type), yieldOf(c.type)))}`;
     case 'breaker': { const n = reach(tile, ui.layer, i, c.dir).length; return !n ? 'Nothing it can reach ahead. Rotate or move it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : `Harvesting ${plural(n, 'cell')} ahead.`); }
@@ -1945,6 +2230,14 @@ function statusOf(i) {
     case 'seller': return 'Sells whatever reaches it.';
     case 'chest': return s.n ? `${s.n} / ${chestMax()} ${ITEMS[s.item].name.toLowerCase()}.` : 'Empty.';
     case 'ladder': return 'Items come out on the other layer.';
+    case 'bridge': return 'Items carry straight on, both ways.';
+    case 'splitter': return 'Shares items out between every way on.';
+    case 'sorter': return s.pick ? `${ITEMS[s.pick].name} goes straight on. The rest turn off.` : 'Pick which item goes straight on.';
+    case 'sawmill': case 'kitchen': case 'furnace': case 'workbench': case 'assembler': {
+      if (s.now) return s.t >= SIM.craftTicks[c.type] * 100 && out ? out : `Making ${ITEMS[s.now].name.toLowerCase()}.`;
+      if (BUILDS[c.type].choose && !s.make) return 'Pick what it makes.';
+      return s.make ? `${ITEMS[RECIPES[s.make].makes].name} needs ${needsText(RECIPES[s.make].needs, s.have)}.` : out || 'Waiting for something to work on.';
+    }
     case 'belt': { const n = step(at, c.dir); return n && n.slot !== ui.slot ? `Runs on into ${tileAt(n.slot).name}.` : n && cellAt(n) ? (s.item ? `Carrying ${ITEMS[s.item].name.toLowerCase()}.` : 'Empty.') : 'Leads nowhere yet.'; }
     default: return 'Decoration.';
   }
@@ -1976,6 +2269,8 @@ function infoLine() {
   if (n) return [`${n} selected. Now tap Move, Remove, Rotate or Blueprint.`, 'CLEAR', act(() => resetTool())];
   if (c) {
     const i = ui.sel, name = `${buildName(c.type, tile)}: ${statusOf(i)}`;
+    if (c.type === 'sorter') return [name, 'PICK ITEM', () => openPicker(c)];
+    if (BUILDS[c.type].choose) return [name, 'RECIPE', () => openPicker(c)];
     if (c.type === 'chest' && c.state.n) return [name, 'SELL ALL', act(() => { ui.note = `Sold ${c.state.n} for ${fmt(sell(c.state.item, c.state.n))} coins.`; c.state.n = 0; c.state.item = null; })];
     return [name];
   }
@@ -2035,11 +2330,12 @@ function renderBuildPanel() {
     const cell = newCell(type, 1);
     if (isPlant(cell)) cell.state.g = 1e9;
     paintBuild(pic.getContext('2d'), 0, 0, 64, cell, ROLL.biomes[tile.biome]);
-    const cost = el('b', '', fmt(d.cost));
-    cost.dataset.cost = d.cost;
+    const shut = (d.level || 1) > state.level, cost = el('b', '', shut ? `LVL ${d.level}` : fmt(costOf(type)));
+    if (shut) b.classList.add('shut'); else cost.dataset.cost = costOf(type);
     b.append(pic, el('span', '', buildName(type, tile)), cost);
     b.addEventListener('click', () => {
-      if (ui.mode === 'place' && ui.item === type) resetTool(); else resetTool('place', type);
+      if (shut) { resetTool(); ui.note = `${d.name} unlocks at island level ${d.level}. Fill orders to level up.`; }
+      else if (ui.mode === 'place' && ui.item === type) resetTool(); else resetTool('place', type);
       boardDirty = true;
       renderBuildPanel();
     });
@@ -2134,6 +2430,10 @@ function fmtPrice(n) { return n < 100 ? n.toFixed(1) : fmt(n); }
 function sourceOf(id) {
   const b = Object.values(ROLL.biomes).find(x => x.cropItem === id || x.treeItem === id), mob = Object.keys(MOB_DROPS).find(m => MOB_DROPS[m] === id);
   if (b) return `Grows in ${b.name}`;
+  if (id === 'plank') return 'Sawmill: any log';
+  if (id === 'charcoal') return 'Furnace: 2 logs';
+  const r = Object.values(RECIPES).find(x => x.makes === id);
+  if (r) return `${BUILDS[r.at].name}: ${needsText(r.needs)}`;
   return mob ? `${cap(mob)} spawners` : { cobble: 'Clearing rocks', ore: 'Drills on ore', glowmoss: 'Ruins', part: 'Sealed chests' }[id];
 }
 
@@ -2153,7 +2453,10 @@ function buildMarket() {
 function renderMarket() {
   let best = null, bestRatio = 0;
   for (const li of $('marketList').children) {
-    const id = li.dataset.item, p = price(id), base = ITEMS[id].base, ratio = p / base, [tag, tone] = marketTag(id), points = [...state.market[id].history, p].slice(-24);
+    const id = li.dataset.item, maker = makerOf(id);
+    li.hidden = !!maker && BUILDS[maker].level > state.level && !soldOf(id);  // goods from machines you haven't unlocked
+    if (li.hidden) continue;
+    const p = price(id), base = ITEMS[id].base, ratio = p / base, [tag, tone] = marketTag(id), points = [...state.market[id].history, p].slice(-24);
     if (ratio > bestRatio) { bestRatio = ratio; best = id; }
     setText(li.querySelector('.m-price'), fmtPrice(p));
     const change = Math.round((ratio - 1) * 100), line = li.querySelector('polyline'), tagEl = li.querySelector('.m-tag'), ch = li.querySelector('.m-change');
@@ -2164,9 +2467,244 @@ function renderMarket() {
     const top = base * 1.15;  // the same scale for every item: 0 up to 15% above base
     line.setAttribute('points', points.map((v, n) => `${(n * 72 / (points.length - 1)).toFixed(1)},${(25 - Math.min(1, v / top) * 24).toFixed(1)}`).join(' '));
   }
+  renderFestival($('marketFest'));
   setText($('bestItem'), ITEMS[best].name.toUpperCase());
   setText($('soldToday'), fmt(state.soldToday.day === new Date().toDateString() ? state.soldToday.coins : 0));
   setText($('nextDemand'), `New demand in ${60 - state.marketMinute % 60} min`);
+}
+
+/* ---------- Orders and levels ---------- */
+const ownedBiomes = () => new Set(Object.values(state.tiles).map(t => t.biome));
+const soldFrom = machine => Object.entries(state.sold).reduce((n, [id, k]) => n + (makerOf(id) === machine ? k : 0), 0);
+const orderSlots = () => ORDERS.slots + ORDERS.extraSlotAt.filter(l => state.level >= l).length;
+const orderDone = o => o.wants.every(w => w.got >= w.n - 1e-6);
+
+// Everything your tiles and unlocked machines could produce.
+function canProduce() {
+  const out = new Set();
+  for (const t of Object.values(state.tiles)) {
+    const b = ROLL.biomes[t.biome];
+    out.add(b.cropItem).add(b.treeItem);
+    for (const f of t.features) if (DRILLS[f.type]) out.add(DRILLS[f.type]); else if (f.type === 'spawner') out.add(MOB_DROPS[f.kind]);
+    if (state.underground) out.add('ore');
+  }
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const r of Object.values(RECIPES)) {
+      if (out.has(r.makes) || BUILDS[r.at].level > state.level || !Object.keys(r.needs).every(i => out.has(i))) continue;
+      out.add(r.makes);
+      grew = true;
+    }
+  }
+  return out;
+}
+function newOrder() {
+  const pick = list => list[Math.floor(Math.random() * list.length)], taken = state.orders.flatMap(o => o.wants.map(w => w.item));
+  const kinds = 1 + (state.level >= 3 && Math.random() < .5 ? 1 : 0) + (state.level >= 7 && Math.random() < .4 ? 1 : 0);
+  const value = ORDERS.value * ORDERS.valueGrowth ** (Math.min(state.level, ORDERS.valueCap) - 1) * (.8 + Math.random() * .4);
+  const mine = [...canProduce()], wants = [];
+  for (let k = 0; k < kinds; k++) {
+    const share = value / kinds, ok = id => ITEMS[id].base <= share * 1.5 && !taken.includes(id) && !wants.some(w => w.item === id);
+    const crafted = mine.filter(id => makerOf(id) && ok(id)), raw = mine.filter(id => !makerOf(id) && ok(id));
+    const wish = Object.values(ROLL.biomes).flatMap(b => [b.cropItem, b.treeItem]).filter(id => !mine.includes(id) && ok(id));
+    const list = !k && state.level > 1 && wish.length && Math.random() < ORDERS.wishOdds ? wish
+      : crafted.length && (!raw.length || Math.random() < ORDERS.craftedOdds) ? crafted : raw.length ? raw : wish;
+    if (!list.length) continue;
+    const item = pick(list), n = share / ITEMS[item].base, step = n > 200 ? 10 : n > 20 ? 5 : 1;
+    wants.push({ item, n: Math.max(1, Math.round(n / step) * step), got: 0 });
+  }
+  if (!wants.length) wants.push({ item: 'oak', n: 40, got: 0 });
+  const rush = state.level >= ORDERS.rushFrom && Math.random() < ORDERS.rushOdds, extra = wants.length - 1;
+  return {
+    who: pick(ORDERS.who.filter(w => !state.orders.some(o => o.who === w))), wants,
+    coins: Math.round(wants.reduce((sum, w) => sum + w.n * ITEMS[w.item].base, 0) / 10) * 10,
+    tokens: (1 + extra) * (rush ? 2 : 1), shards: (1 + extra) * (rush ? 2 : 1),
+    xp: Math.round((ORDERS.xp + extra * ORDERS.xpPerExtra) * (rush ? 1.5 : 1)), until: rush ? state.lastSeen + ORDERS.rushMs : 0,
+  };
+}
+const orderCoins = o => Math.round(o.coins * (1 + skill('haggle') * .2));
+const orderXp = o => Math.round(o.xp * (1 + skill('name') * .1));
+function fillOrders() {
+  state.orders = state.orders.filter(o => !o.until || state.lastSeen < o.until || orderDone(o));  // a rush order you've finished waits for you
+  while (state.orders.length < orderSlots()) state.orders.push(newOrder());
+}
+// Each item sold counts once, towards the first order that still wants it.
+function countForOrders(item, n) {
+  for (const o of state.orders) {
+    if (o.until && state.lastSeen >= o.until) continue;
+    for (const w of o.wants) {
+      if (w.item !== item || w.got >= w.n || n <= 0) continue;
+      const take = Math.min(n, w.n - w.got);
+      w.got += take;
+      n -= take;
+    }
+  }
+}
+function claimOrder(o) {
+  const at = state.orders.indexOf(o);
+  if (at < 0 || !orderDone(o)) return;
+  state.orders.splice(at, 1);
+  state.orderCount++;
+  state.coins += orderCoins(o);
+  state.tokens += o.tokens + skill('tips');
+  state.shards += o.shards;
+  state.xp += orderXp(o);
+  const from = state.level;
+  while (state.xp >= LEVEL.need(state.level)) {
+    state.xp -= LEVEL.need(state.level);
+    state.level++;
+    state.tokens += LEVEL.tokens;
+    state.shards += LEVEL.shards;
+  }
+  fillOrders();
+  save();
+  renderOrders();
+  if (state.level > from) showLevelUp(from);
+  else toast(`${o.who}: +${fmt(orderCoins(o))} coins, +${plural(o.tokens + skill('tips'), 'token')}, +${plural(o.shards, 'Shard')}.`);
+}
+function skipOrder(o) {
+  const wait = state.skipAt - state.lastSeen;
+  if (wait > 0) { toast(`You can skip another in ${fmtTime(wait)}.`); return; }
+  state.orders.splice(state.orders.indexOf(o), 1);
+  state.skipAt = state.lastSeen + ORDERS.skipMs;
+  fillOrders();
+  save();
+  renderOrders();
+}
+const goalReady = id => !state.goals[id] && GOALS[id].have() >= GOALS[id].goal;
+function claimGoal(id) {
+  if (!goalReady(id)) return;
+  const g = GOALS[id];
+  state.goals[id] = Date.now();
+  state.tokens += g.tokens;
+  state.shards += g.shards;
+  save();
+  renderOrders();
+  toast(`${g.name}: +${plural(g.tokens, 'token')}, +${plural(g.shards, 'Shard')}.`);
+}
+// A festival makes one thing you can produce sell for double for a few minutes.
+function runFestivals() {
+  const now = state.lastSeen;
+  if (state.festival && now >= state.festival.until) state.festival = null;
+  if (!state.nextFestival) state.nextFestival = now + FESTIVAL.gap[0] / 2;
+  if (now < state.nextFestival) return;
+  const list = [...canProduce()], [min, max] = FESTIVAL.gap;
+  state.nextFestival = now + FESTIVAL.ms + min + Math.random() * (max - min);
+  if (!list.length) return;
+  state.festival = { item: list[Math.floor(Math.random() * list.length)], until: now + FESTIVAL.ms };
+  toast(`Festival: ${ITEMS[state.festival.item].name.toLowerCase()} sells for ×${festivalPrice()} for ${FESTIVAL.ms / 60000} minutes.`);
+}
+const tokenHeat = () => Math.max(0, state.tokenHeat - Math.max(0, state.lastSeen - state.heatAt) / TOKEN_SHOP.coolMs);
+const tokenPrice = () => Math.round(TOKEN_SHOP.price * TOKEN_SHOP.growth ** tokenHeat() * (1 - skill('bulk') * .08) / 10) * 10;
+function buyToken() {
+  if (!pay(tokenPrice())) return;
+  Object.assign(state, { tokenHeat: tokenHeat() + 1, heatAt: state.lastSeen });
+  state.tokens++;
+  save();
+}
+
+const orderParts = new Map();  // order: the parts of its card that change as you sell
+function renderFestival(box) {
+  const f = state.festival, on = f && state.lastSeen < f.until;
+  box.hidden = !on;
+  if (on) setText(box, `Festival! ${ITEMS[f.item].name} sells for ×${festivalPrice()} · ${fmtTime(f.until - state.lastSeen)} left`);
+}
+function unlocksAt(level) {
+  const out = Object.keys(BUILDS).filter(t => BUILDS[t].level === level).map(t => BUILDS[t].name);
+  if (ORDERS.extraSlotAt.includes(level)) out.push('another order');
+  return out;
+}
+function progress(name, sub, item) {  // a labelled bar: [element, update(have, goal)]
+  const row = el('div', 'want'), top = el('div', 'want-top'), left = el('div'), label = el('span', 'm-name'), count = el('b'), bar = el('div', 'bar'), fill = el('i');
+  if (item) label.append(itemDot(item));
+  label.append(name);
+  left.append(label);
+  if (sub) left.append(el('small', '', sub));
+  top.append(left, count);
+  bar.append(fill);
+  row.append(top, bar);
+  return [row, (have, goal) => {
+    const f = Math.min(1, have / goal + 1e-9);
+    setText(count, `${fmt(Math.min(have + 1e-6, goal))} / ${fmt(goal)}`);
+    fill.style.width = `${f * 100}%`;
+    row.classList.toggle('done', f >= 1);
+  }];
+}
+function payRow(coins, tokens, shards) {
+  const row = el('div', 'pays');
+  if (coins) row.append(el('b', 'c-coin', `${fmt(coins)} coins`));
+  row.append(el('b', 'c-token', plural(tokens, 'token')), el('b', 'c-shard', plural(shards, 'Shard')));
+  return row;
+}
+function renderOrders() {
+  const can = canProduce();
+  orderParts.clear();
+  $('orderList').replaceChildren(...state.orders.map(o => {
+    const li = el('li', 'card'), head = el('div', 'card-head'), time = el('span', 'rush'), b = el('button', 'btn small'), foot = el('div', 'order-foot'), bars = [];
+    head.append(el('h2', '', o.who), time);
+    li.append(head);
+    for (const w of o.wants) {
+      const [row, set] = progress(ITEMS[w.item].name, sourceOf(w.item) + (can.has(w.item) ? '' : '. Roll one!'), w.item);
+      bars.push(() => set(w.got, w.n));
+      li.append(row);
+    }
+    b.addEventListener('click', () => orderDone(o) ? claimOrder(o) : skipOrder(o));
+    foot.append(payRow(orderCoins(o), o.tokens + skill('tips'), o.shards), b);
+    li.append(foot);
+    orderParts.set(o, () => {
+      const done = orderDone(o);
+      bars.forEach(f => f());
+      time.hidden = !o.until;
+      setText(time, done ? 'RUSH' : `RUSH · ${fmtTime(Math.max(0, o.until - state.lastSeen))}`);
+      setText(b, done ? 'COLLECT' : 'SKIP');
+      b.className = done ? 'btn small main' : 'btn small';
+      li.classList.toggle('ready', done);
+    });
+    return li;
+  }));
+  const left = Object.keys(GOALS).filter(id => !state.goals[id]).sort((a, b) => goalReady(b) - goalReady(a)).slice(0, 4);
+  $('goalList').replaceChildren(...left.map(id => {
+    const g = GOALS[id], li = el('li', 'card'), [row, set] = progress(g.name, ''), foot = el('div', 'order-foot'), b = el('button', 'btn small main', 'COLLECT');
+    b.addEventListener('click', () => claimGoal(id));
+    foot.append(payRow(0, g.tokens, g.shards), b);
+    li.append(row, foot);
+    orderParts.set(id, () => { set(g.have(), g.goal); b.hidden = !goalReady(id); li.classList.toggle('ready', !b.hidden); });
+    return li;
+  }));
+  $('goalHead').textContent = left.length ? `GOALS · ${Object.keys(state.goals).length}/${Object.keys(GOALS).length}` : 'GOALS · ALL DONE';
+  updateOrders();
+}
+function updateOrders() {  // only touches text and bars, so a button is never replaced under a finger
+  if (state.orders.some(o => !orderParts.has(o))) { renderOrders(); return; }
+  orderParts.forEach(f => f());
+  renderFestival($('orderFest'));
+  const need = LEVEL.need(state.level);
+  let next = state.level + 1;
+  while (next < 30 && !unlocksAt(next).length) next++;
+  setText($('levelNo'), `LEVEL ${state.level}`);
+  setText($('levelXp'), `${state.xp} / ${need} XP`);
+  $('levelBar').style.width = `${Math.min(100, state.xp / need * 100)}%`;
+  setText($('levelNext'), unlocksAt(next).length ? `Level ${next}: ${unlocksAt(next).join(' and ')}` : `Each level: +${LEVEL.tokens} tokens and +${LEVEL.shards} Shards`);
+}
+function renderBadge() {
+  const n = state.orders.filter(orderDone).length + Object.keys(GOALS).filter(goalReady).length;
+  document.querySelector('[data-tab=orders]').classList.toggle('ready', n > 0);
+}
+function showLevelUp(from) {
+  const types = Object.keys(BUILDS).filter(t => BUILDS[t].level > from && BUILDS[t].level <= state.level), up = state.level - from, extra = [];
+  for (const l of ORDERS.extraSlotAt) if (l > from && l <= state.level) extra.push('You can take one more order at a time.');
+  $('levelTitle').textContent = `LEVEL ${state.level}`;
+  $('levelText').textContent = [`+${up * LEVEL.tokens} tokens and +${up * LEVEL.shards} Shards.`, ...extra, types.length ? 'New to build:' : ''].join(' ').trim();
+  $('levelList').replaceChildren(...types.map(t => {
+    const li = el('li'), row = el('div'), pic = el('canvas'), text = el('div');
+    pic.width = pic.height = 64;
+    paintBuild(pic.getContext('2d'), 0, 0, 64, newCell(t), ROLL.biomes.meadow);
+    text.append(el('span', '', BUILDS[t].name), el('small', '', BUILDS[t].info));
+    row.append(pic, text);
+    li.append(row);
+    return li;
+  }));
+  $('levelUp').showModal();
 }
 
 /* ---------- Skills screen ---------- */
@@ -2178,6 +2716,14 @@ const SKILL_ART = {  // a build to draw, or rectangles on a 16 x 16 cell
   library: [[1, 1, 9, 9, '#5DAE5B'], [4, 4, 9, 9, '#12141F'], [4, 4, 8, 8, '#DDBF78'], [6, 6, 9, 9, '#12141F'], [7, 7, 8, 8, '#4F9E6B']],
   tokens: [[1, 1, 14, 14, '#8FD3FF'], [4, 4, 2, 2, '#12141F'], [7, 7, 2, 2, '#12141F'], [10, 10, 2, 2, '#12141F']],
   land: [[1, 1, 14, 14, '#4B5372'], [3, 3, 10, 10, '#1C2030'], [7, 5, 2, 6, '#F2C14E'], [5, 7, 6, 2, '#F2C14E']],
+  craft: ['sawmill'], batch: ['kitchen'], seams: ['trap'], builder: ['workbench'],
+  haggle: [[2, 2, 12, 12, '#F2C14E'], [7, 3, 2, 10, '#12141F'], [5, 5, 6, 2, '#12141F'], [5, 9, 6, 2, '#12141F']],
+  name: [[7, 1, 2, 14, '#F2C14E'], [1, 6, 14, 3, '#F2C14E'], [4, 4, 8, 8, '#F2C14E'], [3, 12, 3, 3, '#F2C14E'], [10, 12, 3, 3, '#F2C14E']],
+  tips: [[1, 5, 10, 10, '#8FD3FF'], [4, 8, 4, 4, '#12141F'], [12, 1, 2, 6, '#6BCB77'], [10, 3, 6, 2, '#6BCB77']],
+  fest: [[0, 1, 16, 2, '#EDEFF5'], [1, 3, 3, 6, '#FF8A7A'], [6, 3, 3, 8, '#F2C14E'], [11, 3, 3, 6, '#6BCB77']],
+  dice: [[1, 1, 14, 14, '#EDEFF5'], [3, 3, 3, 3, '#12141F'], [10, 3, 3, 3, '#12141F'], [6, 6, 4, 4, '#FF8A7A'], [3, 10, 3, 3, '#12141F'], [10, 10, 3, 3, '#12141F']],
+  bulk: [[1, 8, 6, 6, '#8FD3FF'], [9, 8, 6, 6, '#8FD3FF'], [5, 1, 6, 6, '#8FD3FF']],
+  sparkle: [[7, 1, 2, 14, '#B58CFF'], [1, 7, 14, 2, '#B58CFF'], [5, 5, 6, 6, '#EDEFF5']],
   horizon: [[0, 0, 16, 16, '#4B5372'], [4, 4, 8, 8, '#5DAE5B'], [1, 1, 2, 2, '#F2C14E'], [13, 1, 2, 2, '#F2C14E'], [1, 13, 2, 2, '#F2C14E'], [13, 13, 2, 2, '#F2C14E']],
 };
 const skillOpen = id => !skillAbove(id) || skill(skillAbove(id)) >= SKILLS[id].needs;
@@ -2246,7 +2792,7 @@ function openAuto() {
   $('autoPicks').replaceChildren(...Object.entries(ROLL.features).map(([id, f]) => {
     const b = el('button', 'pick' + (state.autoPick.includes(id) ? ' on' : ''));
     b.setAttribute('aria-pressed', state.autoPick.includes(id));
-    b.append(el('span', '', f.name), el('small', '', `1 in ${f.oneIn}`));
+    b.append(el('span', '', f.name), el('small', '', `1 in ${Math.round(1 / chanceOf(f))}`));
     b.addEventListener('click', () => {
       state.autoPick = state.autoPick.includes(id) ? state.autoPick.filter(x => x !== id) : [...state.autoPick, id];
       openAuto();
@@ -2307,6 +2853,7 @@ function replaceState(next, message) {
   state.lastSeen = Date.now();  // an old save doesn't earn for the time it sat in a file
   advanceMarket(state.lastSeen);
   stats.clear();
+  orderParts.clear();
   undoSteps.clear();
   island.slot = ui.slot = null;
   resetTool();
@@ -2377,6 +2924,8 @@ function tick() {
     for (; gap >= CONFIG.tickMs; gap -= CONFIG.tickMs) { simTick(); state.lastSeen += CONFIG.tickMs; }
     advanceMarket(state.lastSeen);
   }
+  fillOrders();
+  runFestivals();
   if (state.coins >= 1000) achieve('coins1k');
   if (state.coins >= 10000) achieve('coins10k');
   if (state.coins >= 100000) achieve('coins100k');
@@ -2441,6 +2990,7 @@ $('recycle').addEventListener('click', () => {
   lockTaps();
   if (!needsSure('recycle')) recycleRoll();
 });
+$('buyToken').addEventListener('click', buyToken);
 $('skillBuy').addEventListener('click', buySkill);
 $('openLibrary').addEventListener('click', () => openLibrary());
 $('autoBtn').addEventListener('click', openAuto);
