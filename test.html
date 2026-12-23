@@ -33,17 +33,12 @@ h1,h2,p{margin:0}
 .head{padding:14px 18px 10px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px}
 .title{font:700 22px var(--pixel);color:var(--coin);letter-spacing:1px}
-.icon-btn{width:44px;height:44px;border-radius:8px;background:var(--raised);display:grid;place-items:center}
+.icon-btn{flex:none;width:44px;height:44px;border-radius:8px;background:var(--raised);display:grid;place-items:center}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stat{background:var(--panel);border-radius:6px;padding:8px 10px}
 .stat small{display:block;font-size:11px;color:var(--muted)}
 .stat b{font:700 16px var(--pixel)}
 .c-coin{color:var(--coin)}.c-token{color:var(--token)}
-
-.soon{margin:4px 18px 18px;flex:1;background:var(--panel);border-radius:10px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-.soon svg{color:var(--edge)}
-.soon h2{font:700 14px var(--pixel)}
-.soon p{font-size:14px;line-height:1.5;color:var(--muted);max-width:28ch}
 
 #nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--nav);border-top:1px solid var(--raised);padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
 #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;font:700 10px var(--pixel)}
@@ -89,19 +84,7 @@ dialog h2{font:700 16px var(--pixel)}
 @keyframes pop{from{transform:scale(.86)}to{transform:scale(1)}}
 .pop{animation:pop .45s ease-out}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}}
-.tile{--u:18px;position:relative;width:calc(var(--u)*12);height:calc(var(--u)*12);background:var(--ground);border-radius:4px;overflow:hidden;flex:none}
-.tile::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*.5);background:rgba(0,0,0,.28)}
-.tile i{position:absolute;width:var(--u);height:var(--u)}
-.tile i::before{content:"";position:absolute}
-.t-tree::before{left:10%;top:6%;width:80%;height:66%;background:var(--leaf);z-index:1}.t-tree::after{content:"";position:absolute;left:38%;bottom:0;width:24%;height:34%;background:var(--trunk)}
-.t-rock{background:#7A8094;box-shadow:inset calc(var(--u)*-.16) calc(var(--u)*-.16) 0 #5C6275}
-.t-water{background:#3C8DD9}
-.t-ore{background:#7A8094}.t-ore::before{left:20%;top:20%;width:28%;height:28%;background:#E8A06A;box-shadow:calc(var(--u)*.34) calc(var(--u)*.32) 0 #E8A06A}
-.t-greenVein{box-shadow:inset 0 0 0 calc(var(--u)*.14) #3F8F3A}.t-greenVein::before{inset:22%;background:#B8F5A6}
-.t-redVein{box-shadow:inset 0 0 0 calc(var(--u)*.14) #8A2F2A}.t-redVein::before{inset:22%;background:#FF8A7A}
-.t-spawner{background:#2A2E3B;box-shadow:inset 0 0 0 calc(var(--u)*.16) #9CA3B8}.t-spawner::before{inset:34%;background:#FF9F43}
-.t-chests{background:#C9873C;box-shadow:inset 0 0 0 calc(var(--u)*.16) #6B4421}.t-chests::before{inset:38%;background:#F2C14E}
-.t-ruins{background:#127A74}.t-ruins::before{left:18%;top:18%;width:32%;height:32%;background:#5FE0D6;box-shadow:calc(var(--u)*.34) calc(var(--u)*.3) 0 #1AA39B}
+.tile{--u:18px;display:block;width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:4px;flex:none}
 .unknown{--u:18px;width:calc(var(--u)*12);height:calc(var(--u)*12);border:2px dashed var(--edge);border-radius:6px;display:grid;place-items:center;font:700 72px var(--pixel);color:var(--edge)}
 @media (max-height:900px){.halo .tile,.unknown{--u:15px}.roll-body{gap:8px}.roll-foot{gap:8px}}
 @media (max-height:740px){.halo .tile,.unknown{--u:8px}.halo{padding:6px}.roll-no{display:none}.roll-body h2{font-size:18px}}
@@ -117,6 +100,61 @@ dialog h2{font:700 16px var(--pixel)}
 .odds small{display:block;color:var(--muted);margin-top:2px}.odds b{color:var(--r,var(--text))}
 .view h3{margin:4px 0 0;font:700 12px var(--pixel);color:var(--coin)}
 .sheet-head{position:sticky;top:-14px;background:var(--panel);z-index:1}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button.small{padding:0 6px}
+
+.isle{padding:4px 18px 14px;display:flex;flex-direction:column;gap:14px}
+#islandGrid{background:#18223A;border-radius:10px;padding:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.slot{aspect-ratio:1;border-radius:4px;position:relative;background:#161A27;min-width:44px;min-height:44px}
+.slot .tile{width:100%;height:100%}
+.slot.open{background:var(--panel);outline:2px dashed var(--edge);outline-offset:-4px;color:var(--muted);font:700 22px var(--pixel)}
+.slot.next{background:#1E2336}
+.slot.sel{outline:3px solid var(--coin);outline-offset:2px}
+.card{background:var(--panel);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:17px}.card p{font-size:14px;line-height:1.45;color:var(--muted)}
+.card-head,.live{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.live{border-top:1px solid var(--line);padding-top:10px;font-size:14px}.live div:last-child{text-align:right}
+.live small{display:block;font-size:11px;color:var(--muted)}.live b{font-weight:600}.live .earning{font:700 15px var(--pixel)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;background:var(--raised);padding:5px 8px;border-radius:4px}
+
+#builder{flex:1;min-height:0;display:flex;flex-direction:column}
+.b-top{padding:8px 12px 6px;display:flex;flex-direction:column;gap:6px}
+.b-name{display:flex;align-items:center;gap:8px;min-height:44px}.b-name h1{flex:1;font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-name .icon-btn:disabled{opacity:.3}
+.tabs{display:grid;grid-template-columns:.8fr 1fr 1.35fr .9fr;align-items:center;text-align:center;gap:4px;background:var(--panel);padding:3px;border-radius:8px}
+.tabs button{min-height:44px;border-radius:6px;font:700 10px var(--pixel)}.tabs button:disabled{color:#7A8199}
+.tabs .on{background:#5DAE5B;color:#0F1A10}
+#boardWrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 6px}
+#board{display:block;border-radius:4px;touch-action:manipulation;cursor:pointer}
+.legend{display:flex;justify-content:space-between;padding:6px 14px 0;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:4px}.legend i{width:10px;height:10px}
+.panel{background:var(--panel);border-radius:14px 14px 0 0;margin-top:6px;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.info{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;line-height:1.35}.info span{flex:1}
+.info .btn{min-height:44px;font-size:12px;flex:none}
+#cats,#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#cats button,#tools button{min-height:44px;border-radius:8px;background:var(--raised);font:700 10px var(--pixel)}
+#cats .on{background:var(--coin);color:var(--bg)}
+#tools .on{outline:2px solid var(--coin);outline-offset:-2px}
+#items{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#items::-webkit-scrollbar{display:none}
+.item{flex:0 0 74px;border:2px solid var(--line);border-radius:8px;background:var(--raised);padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600}
+.item canvas{width:24px;height:24px}.item b{font:700 10px var(--pixel);color:var(--coin)}.item b.poor{color:var(--down)}
+.item.on{border-color:var(--coin)}
+#buildEmpty{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px}
+@media (max-height:740px){.b-name,.legend{display:none}}
+
+.market{padding:0 18px 14px;display:flex;flex-direction:column;gap:12px}
+.market p{font-size:13px;line-height:1.45;color:var(--muted)}
+#marketList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#marketList li{display:grid;grid-template-columns:1fr 72px 66px;align-items:center;gap:10px;background:var(--panel);border-radius:8px;padding:9px 12px}
+.m-name{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}.m-name i{width:9px;height:9px;flex:none}
+#marketList small{display:block;font-size:11px}.m-right{text-align:right}.m-right b{font:700 14px var(--pixel)}.m-right small{font-weight:600}
+
+.lib li>button,.lib li>div:only-child{width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.lib li:has(>:only-child){display:block}#bpList li{grid-template-columns:48px 1fr}.bp-acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#autoPicks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick{min-height:52px;border:2px solid var(--line);border-radius:8px;background:var(--raised);font-size:14px;font-weight:600}
+.pick small{display:block;font-size:11px;font-weight:400;color:var(--muted)}.pick.on{border-color:var(--coin);background:#2A2210}
+.big-coins{font:700 28px var(--pixel);color:var(--coin);text-align:center}
 </style>
 </head>
 <body>
@@ -135,10 +173,7 @@ dialog h2{font:700 16px var(--pixel)}
         <div class="stat"><small>Tiles</small><b data-show="tiles"></b></div>
       </div>
     </header>
-    <section class="soon">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
-      <h2>YOUR ISLAND</h2><p>The 5×5 island grid arrives in Milestone 3.</p>
-    </section>
+    <div class="isle"><div id="islandGrid"></div><section class="card" id="islandCard"></section></div>
   </main>
 
   <main class="screen" data-screen="roll" hidden>
@@ -161,25 +196,36 @@ dialog h2{font:700 16px var(--pixel)}
     </div>
     <footer class="roll-foot">
       <button class="btn main" id="rollMain"></button>
-      <div class="pair"><button class="btn ghost" id="reroll"></button><button class="btn ghost" disabled>AUTO · LOCKED</button></div>
+      <div class="pair"><button class="btn ghost" id="reroll"></button><button class="btn ghost" id="autoBtn"></button></div>
       <div class="pair"><button class="btn small" id="openLibrary"></button><button class="btn small" id="openOdds">SEE ODDS</button></div>
     </footer>
   </main>
 
   <main class="screen" data-screen="build" hidden>
-    <header class="head"><div class="row"><h1 class="title">BUILD</h1></div></header>
-    <section class="soon">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-9 9H5v-6zM12 6l6 6"/></svg>
-      <h2>TILE BUILDER</h2><p>The 12×12 builder arrives in Milestone 4.</p>
-    </section>
+    <div id="buildEmpty"><section class="card"><h2>Nothing to build on yet</h2><p>Place a tile on your island first, then come back to build on it.</p><button class="btn main" id="goIsland">GO TO ISLAND</button></section></div>
+    <div id="builder" hidden>
+      <div class="b-top">
+        <div class="b-name"><button class="icon-btn" id="prevTile" aria-label="Previous tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="buildName"></h1><span class="badge" id="buildRarity"></span><button class="icon-btn" id="nextTile" aria-label="Next tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="tabs"><button disabled>SKY LOCKED</button><button id="tabSurface">SURFACE</button><button id="tabUnder"></button><b class="c-coin" style="font:700 12px var(--pixel)" data-show="coins" aria-label="Coins"></b></div>
+      </div>
+      <div id="boardWrap"><canvas id="board" role="img" aria-label="12 by 12 build grid"></canvas></div>
+      <div class="legend"><span><i style="background:#7A8094"></i>Rolled, fixed</span><span><i style="background:#B8F5A6"></i>Vein</span><span><i style="outline:2px dashed #F2C14E;outline-offset:-2px"></i>Placing</span><span id="cellCount"></span></div>
+      <section class="panel" aria-label="Build menu">
+        <div class="info"><span id="infoText" role="status"></span><button class="btn main" id="infoBtn" hidden></button></div>
+        <div id="cats"><button data-cat="machines">MACHINES</button><button data-cat="farms">FARMS</button><button data-cat="belts">BELTS</button><button data-cat="decor">DECOR</button></div>
+        <div id="items"></div>
+        <div id="tools"><button id="toolRotate">ROTATE</button><button id="toolMove">MOVE</button><button id="toolRemove" style="color:var(--down)">REMOVE</button><button id="toolBp" style="color:var(--token)">BLUEPRINT</button></div>
+      </section>
+    </div>
   </main>
 
   <main class="screen" data-screen="market" hidden>
-    <header class="head"><div class="row"><h1 class="title">MARKET</h1></div></header>
-    <section class="soon">
-      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
-      <h2>MARKET PRICES</h2><p>Moving prices arrive in Milestone 6.</p>
-    </section>
+    <header class="head"><div class="row"><h1 class="title">MARKET</h1><span id="nextDemand" style="font-size:12px;color:var(--muted)"></span></div></header>
+    <div class="market">
+      <p>Selling lots of one thing drops its price. It climbs back when you stop, so spread your farms out.</p>
+      <div class="pair"><div class="stat"><small>Sold today</small><b class="c-coin" id="soldToday"></b></div><div class="stat"><small>Best right now</small><b id="bestItem" style="color:var(--up);font-size:13px"></b></div></div>
+      <ul id="marketList"></ul>
+    </div>
   </main>
 
   <button id="update" hidden>UPDATE READY · TAP TO RELOAD</button>
@@ -214,7 +260,25 @@ dialog h2{font:700 16px var(--pixel)}
 
 <dialog id="library" aria-label="Your tiles"><div class="view">
   <div class="row sheet-head"><h2>YOUR TILES</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
-  <p id="libEmpty">No tiles yet. Roll one and tap Keep.</p><ul class="lib" id="libList"></ul>
+  <p id="libEmpty">No tiles yet. Roll one and tap Keep.</p><p id="libHint" hidden>Tap the tile to place.</p><ul class="lib" id="libList"></ul>
+</div></dialog>
+
+<dialog id="blueprints" aria-label="Blueprints"><div class="view">
+  <div class="row sheet-head"><h2>BLUEPRINTS</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p id="bpEmpty">Save an area of builds, then stamp copies of it on any tile.</p>
+  <button class="btn main" id="bpNew">SAVE AN AREA</button><ul class="lib" id="bpList"></ul>
+</div></dialog>
+
+<dialog id="auto" aria-label="Auto-roll"><div class="view">
+  <div class="row sheet-head"><h2>AUTO-ROLL</h2><button class="icon-btn" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p>Rolls until a tile has any of these. It also stops for every Epic and Legendary, and when tokens run out.</p>
+  <div id="autoPicks"></div><p class="err" id="autoWarn" style="color:var(--down)"></p>
+  <button class="btn main" id="autoStart">START</button>
+</div></dialog>
+
+<dialog id="away" aria-label="While you were away"><div class="view">
+  <h2>WHILE YOU WERE AWAY</h2><p id="awayText"></p><div class="big-coins" id="awayCoins"></div>
+  <table class="odds"><tbody id="awayList"></tbody></table><button class="btn main" data-close>COLLECT</button>
 </div></dialog>
 
 <dialog id="odds" aria-label="Odds"><div class="view">
@@ -228,15 +292,15 @@ dialog h2{font:700 16px var(--pixel)}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 3;
+const VERSION = 4;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
 
 const CONFIG = {
-  startCoins: 250,
+  startCoins: TEST ? 50000 : 250,
   startTokens: TEST ? 500 : 10,
-  startSlots: 3,
+  startSlots: [11, 12, 13],  // the centre of the island and either side
   islandSlots: 25,
   autosaveMs: 15000,
   tickMs: 250,
@@ -259,11 +323,11 @@ const ROLL = {
   ruinsChests: 2,
   // Equal odds. trees, rocks and water are how many cells of each, [min, max].
   biomes: {
-    meadow: { name: 'Meadow',       ground: '#7CB342', leaf: '#3F7A2E', trunk: '#8A5A35', trees: [2, 5], rocks: [1, 4],  water: [0, 4],   crop: 'Melon',      tree: 'oak',      nouns: ['Meadow', 'Pasture', 'Fields'] },
-    birch:  { name: 'Birch forest', ground: '#5DAE5B', leaf: '#2F6B35', trunk: '#EDE3C8', trees: [6, 11], rocks: [1, 3], water: [0, 4],   crop: 'Wheat',      tree: 'birch',    nouns: ['Birch Grove', 'Birchwood', 'Glade'] },
-    desert: { name: 'Desert',       ground: '#DDBF78', leaf: '#7A8F3A', trunk: '#8A5A35', trees: [1, 3], rocks: [3, 7],  water: [0, 0],   crop: 'Cactus',     tree: 'acacia',   nouns: ['Dunes', 'Flats', 'Sands'] },
-    pond:   { name: 'Pond',         ground: '#4F9E6B', leaf: '#23604A', trunk: '#6B4421', trees: [2, 4], rocks: [1, 3],  water: [14, 24], crop: 'Sugar cane', tree: 'willow',   nouns: ['Pond', 'Lagoon', 'Shallows'] },
-    caves:  { name: 'Deep caves',   ground: '#3A3F52', leaf: '#B5564E', trunk: '#D9CDB4', trees: [1, 3], rocks: [8, 14], water: [0, 3],   crop: 'Mushroom',   tree: 'mushroom', nouns: ['Cavern', 'Hollow', 'Grotto'] },
+    meadow: { name: 'Meadow',       ground: '#7CB342', leaf: '#3F7A2E', trunk: '#8A5A35', trees: [2, 5], rocks: [1, 4],  water: [0, 4],   crop: 'Melon',      tree: 'oak', cropItem: 'melon', treeItem: 'oak',      nouns: ['Meadow', 'Pasture', 'Fields'] },
+    birch:  { name: 'Birch forest', ground: '#5DAE5B', leaf: '#2F6B35', trunk: '#EDE3C8', trees: [6, 11], rocks: [1, 3], water: [0, 4],   crop: 'Wheat',      tree: 'birch', cropItem: 'wheat', treeItem: 'birch',    nouns: ['Birch Grove', 'Birchwood', 'Glade'] },
+    desert: { name: 'Desert',       ground: '#DDBF78', leaf: '#7A8F3A', trunk: '#8A5A35', trees: [1, 3], rocks: [3, 7],  water: [0, 0],   crop: 'Cactus',     tree: 'acacia', cropItem: 'cactus', treeItem: 'acacia',   nouns: ['Dunes', 'Flats', 'Sands'] },
+    pond:   { name: 'Pond',         ground: '#4F9E6B', leaf: '#23604A', trunk: '#6B4421', trees: [2, 4], rocks: [1, 3],  water: [14, 24], crop: 'Sugar cane', tree: 'willow', cropItem: 'cane', treeItem: 'willow',   nouns: ['Pond', 'Lagoon', 'Shallows'] },
+    caves:  { name: 'Deep caves',   ground: '#3A3F52', leaf: '#B5564E', trunk: '#D9CDB4', trees: [1, 3], rocks: [8, 14], water: [0, 3],   crop: 'Mushroom',   tree: 'mushroom', cropItem: 'mushroom', treeItem: 'stem', nouns: ['Cavern', 'Hollow', 'Grotto'] },
   },
   adjectives: {
     ruins: ['Sunken', 'Lost', 'Forgotten'], chests: ['Hidden', 'Buried', 'Secret'], greenVein: ['Verdant', 'Ancient', 'Blooming'],
@@ -282,8 +346,96 @@ const ACHIEVEMENTS = {
   firstRare:      { name: 'First Rare tile',      tokens: 3 },
   firstEpic:      { name: 'First Epic tile',      tokens: 5 },
   firstLegendary: { name: 'First Legendary tile', tokens: 10 },
+  firstPlaced:    { name: 'First tile placed',    tokens: 1 },
+  firstMachine:   { name: 'First machine built',  tokens: 2 },
   coins1k:        { name: 'First 1K coins',       tokens: 3 },
+  coins10k:       { name: 'First 10K coins',      tokens: 5 },
+  coins100k:      { name: 'First 100K coins',     tokens: 10 },
 };
+
+/* ---------- Items: every base price and k value lives here ---------- */
+// price = base x demand / (1 + soldRecently / k). A small k crashes quickly, a big k barely moves.
+const ITEMS = {
+  wheat:    { name: 'Wheat',         base: 4,    k: 500,  colour: '#E3C04F' },
+  melon:    { name: 'Melon',         base: 4.5,  k: 500,  colour: '#6BCB77' },
+  cactus:   { name: 'Cactus',        base: 5,    k: 450,  colour: '#4FA35B' },
+  cane:     { name: 'Sugar cane',    base: 4,    k: 500,  colour: '#B8E08A' },
+  mushroom: { name: 'Mushroom',      base: 5.5,  k: 400,  colour: '#D9756C' },
+  oak:      { name: 'Oak log',       base: 6,    k: 900,  colour: '#A9743F' },
+  birch:    { name: 'Birch log',     base: 6,    k: 900,  colour: '#EDE3C8' },
+  acacia:   { name: 'Acacia log',    base: 7,    k: 800,  colour: '#D08A4E' },
+  willow:   { name: 'Willow log',    base: 6.5,  k: 850,  colour: '#8A8F5A' },
+  stem:     { name: 'Mushroom stem', base: 7,    k: 800,  colour: '#D9CDB4' },
+  cobble:   { name: 'Cobblestone',   base: 1,    k: 150,  colour: '#9CA3B8' },
+  ore:      { name: 'Iron ore',      base: 8,    k: 600,  colour: '#E8A06A' },
+  flesh:    { name: 'Rotten flesh',  base: 8,    k: 600,  colour: '#B5564E' },
+  bone:     { name: 'Bone',          base: 9,    k: 600,  colour: '#EDEFF5' },
+  string:   { name: 'String',        base: 8.5,  k: 600,  colour: '#C9CEDD' },
+  glowmoss: { name: 'Glowmoss',      base: 60,   k: 1500, colour: '#5FE0D6' },
+  part:     { name: 'Machine part',  base: 1200, k: 3000, colour: '#B58CFF' },
+};
+const MARKET = {
+  decayPerMinute: 0.97, demandSwing: 0.10, historyPoints: 24,
+  hot: 1.05, steady: 0.94, oversold: 0.4,  // tags compare the live price with the base price
+};
+
+/* ---------- Builds: every cost and speed lives here ---------- */
+// stay: keeps the item selected after placing. line: tap a start and an end to lay a row.
+const BUILDS = {
+  breaker: { name: 'Breaker', cat: 'machines', cost: 400, turns: true, info: 'On a pulse, harvests up to 6 cells ahead. Drops go behind it.' },
+  placer:  { name: 'Placer',  cat: 'machines', cost: 500, turns: true, info: 'Replants empty cells up to 6 ahead.' },
+  timer:   { name: 'Timer',   cat: 'machines', cost: 100, info: 'Pulses the machines touching it.' },
+  seller:  { name: 'Seller',  cat: 'machines', cost: 150, info: 'Sells whatever reaches it at the live price.' },
+  drill:   { name: 'Drill',   cat: 'machines', cost: 600, turns: true, info: 'Face it at ore. Drops go behind it.' },
+  trap:    { name: 'Trap',    cat: 'machines', cost: 500, turns: true, info: 'Face it at a mob spawner. Drops go behind it.' },
+  chest:   { name: 'Chest',   cat: 'machines', cost: 100, info: 'Stores 500 of one item. Tap it to sell.' },
+  crop:    { name: 'Crop plot', cat: 'farms', cost: 15, stay: true, line: true, info: 'Regrows after each harvest. Tap ripe crops to sell.' },
+  sapling: { name: 'Sapling', cat: 'farms', cost: 10, stay: true, line: true, info: 'Grows into a tree worth 3 logs. Tap it to harvest.' },
+  belt:    { name: 'Belt',    cat: 'belts', cost: 5, stay: true, line: true, turns: true, info: 'Tap a start, then an end, then the end again.' },
+  ladder:  { name: 'Ladder',  cat: 'belts', cost: 300, turns: true, info: 'Moves items to the other layer, out of its front.' },
+  path:    { name: 'Path',    cat: 'decor', cost: 2, stay: true, line: true, info: 'Decoration.' },
+  fence:   { name: 'Fence',   cat: 'decor', cost: 2, stay: true, line: true, info: 'Decoration.' },
+  lamp:    { name: 'Lamp',    cat: 'decor', cost: 10, stay: true, line: true, info: 'Decoration.' },
+};
+const SIM = {
+  cropTicks: 120, treeTicks: 240,   // 4 ticks a second: 30 s and 60 s
+  drillTicks: 40, spawnTicks: 24, placerTicks: 4,
+  reach: 6, chestMax: 500, breakerHolds: 40,
+  logsPerTree: 3, cobblePerRock: 4,
+  timerSeconds: [5, 10, 20, 30, 60],
+  refund: 0.5, undergroundCost: 3000, slotCost: 500, slotGrowth: 1.5,
+  awayCapMs: 8 * 3600 * 1000, awayDialogMs: 5 * 60 * 1000,
+  awayWarmTicks: 960, awayExactTicks: 2880,  // simulate 12 minutes exactly, then extend that rate
+};
+const MOB_DROPS = { zombie: 'flesh', skeleton: 'bone', spider: 'string' };
+// Chest loot: one of these per chest.
+const LOOT = [
+  { weight: 50, coins: [200, 800] },
+  { weight: 35, tokens: [2, 5] },
+  { weight: 15, item: 'part' },
+];
+
+const N = CONFIG.grid, CELLS = N * N, SIDE = 5;
+const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];  // directions: up, right, down, left
+const back = dir => (dir + 2) % 4;
+
+function newCell(type, dir = 0, setup = {}) {
+  const start = {
+    crop: { g: 0 }, sapling: { g: 0 }, belt: { item: null }, ladder: { item: null }, breaker: { out: [] },
+    placer: { t: 0, plant: 'sapling' }, drill: { t: 0 }, trap: { t: 0 }, timer: { t: 0, n: 10 }, chest: { item: null, n: 0 },
+  }[type] || {};
+  return { type, dir, state: { ...start, ...setup } };
+}
+const isPlant = c => c.type === 'crop' || c.type === 'sapling';
+const isRipe = c => c.state.g >= (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks) * 100;
+
+function isCell(c) {
+  if (c === null) return true;
+  if (!isObj(c) || !Object.hasOwn(BUILDS, c.type) || ![0, 1, 2, 3].includes(c.dir) || !isObj(c.state)) return false;
+  const want = newCell(c.type).state, s = c.state, item = v => typeof v === 'string' && Object.hasOwn(ITEMS, v);
+  return Object.keys(want).every(k => k === 'item' ? s.item === null || item(s.item) : k === 'out' ? Array.isArray(s.out) && s.out.every(item)
+    : k === 'plant' ? ['crop', 'sapling'].includes(s.plant) : isCount(s[k])) && (c.type !== 'timer' || s.n > 0);
+}
 
 /* ---------- State ---------- */
 const SAVE_KEY = TEST ? 'isleroll_test_save' : 'isleroll_save';
@@ -291,12 +443,12 @@ const BACKUP_KEY = SAVE_KEY + '_backup';
 const SAVE_FORMAT = 1;
 
 function newState() {
-  return {
+  const s = {
     version: SAVE_FORMAT,
     coins: CONFIG.startCoins,
     tokens: CONFIG.startTokens,
     rollCount: 0,
-    unlockedSlots: CONFIG.startSlots,
+    unlockedSlots: [...CONFIG.startSlots],         // positions on the island, 0 to 24
     island: Array(CONFIG.islandSlots).fill(null),  // null | tileId
     library: [],                                   // tileIds not on the island
     tiles: {},        // id: { seed, biome, name, rarity, features[], cleared[], layers }
@@ -305,8 +457,14 @@ function newState() {
     pendingRoll: null,                             // rolled but not yet kept
     playMs: 0,
     soldToday: { day: '', coins: 0 },
-    lastSeen: Date.now(),
+    marketMinute: 0,                               // last minute the market was updated
+    underground: false,
+    blueprints: [],                                // { w, h, cells[] }
+    autoPick: [],                                  // features auto-roll looks for
+    lastSeen: Date.now(),                          // the simulation has run up to here
   };
+  ensureMarket(s);
+  return s;
 }
 
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -318,6 +476,13 @@ function isTile(t) {
     && Array.isArray(t.features) && t.features.every(f => isObj(f) && (Object.hasOwn(ROLL.features, f.type) || Object.hasOwn(TERRAIN, f.type))
       && Array.isArray(f.cells) && f.cells.every(c => Number.isInteger(c) && c >= 0 && c < cells));
 }
+// A tile you own also has its cleared cells and both layers of builds.
+function isOwnedTile(t) {
+  return isTile(t) && isCount(t.seed) && Array.isArray(t.cleared) && t.cleared.every(Number.isInteger) && isObj(t.layers)
+    && ['surface', 'underground'].every(l => Array.isArray(t.layers[l]) && t.layers[l].length === CELLS && t.layers[l].every(isCell));
+}
+const isBlueprint = b => isObj(b) && Array.isArray(b.cells) && [b.w, b.h].every(n => Number.isInteger(n) && n > 0 && n <= N)
+  && b.cells.every(c => isObj(c) && [c.x, c.y].every(n => Number.isInteger(n) && n >= 0) && c.x < b.w && c.y < b.h && isObj(c.setup) && isCell(newCell(c.type, c.dir, c.setup)));
 const TERRAIN = { tree: 'tree', rock: 'rock', water: 'water' };
 
 // Text -> state, or null if it isn't an Isle Roll save. Missing newer fields get defaults.
@@ -325,14 +490,21 @@ function parseSave(text) {
   let data;
   try { data = JSON.parse(text); } catch { return null; }
   if (!isObj(data)) return null;
+  if (isCount(data.unlockedSlots)) data.unlockedSlots = [...CONFIG.startSlots];  // saves before v4 held a count
   const s = { ...newState(), ...data };
-  const ok = ['version', 'coins', 'tokens', 'rollCount', 'unlockedSlots', 'lastSeen'].every(k => isCount(data[k]))
+  const ok = ['version', 'coins', 'tokens', 'rollCount', 'lastSeen'].every(k => isCount(data[k]))
     && Array.isArray(data.island) && data.island.length === CONFIG.islandSlots
     && Array.isArray(data.library) && isObj(data.tiles)
     && isObj(s.market) && isObj(s.achievements) && isObj(s.soldToday) && isCount(s.playMs)
-    && Object.values(data.tiles).every(isTile) && data.library.every(id => Object.hasOwn(data.tiles, id))
+    && Object.values(data.tiles).every(isOwnedTile) && data.library.every(id => Object.hasOwn(data.tiles, id))
+    && data.island.every(id => id === null || Object.hasOwn(data.tiles, id))
+    && Array.isArray(s.unlockedSlots) && s.unlockedSlots.every(n => Number.isInteger(n) && n >= 0 && n < CONFIG.islandSlots)
+    && isCount(s.marketMinute) && Array.isArray(s.blueprints) && s.blueprints.every(isBlueprint)
+    && Array.isArray(s.autoPick) && s.autoPick.every(id => Object.hasOwn(ROLL.features, id))
     && (s.pendingRoll === null || isTile(s.pendingRoll));
-  return ok ? s : null;
+  if (!ok) return null;
+  ensureMarket(s);
+  return s;
 }
 
 let state, lastSavedAt = 0;
@@ -349,7 +521,6 @@ function load() {
 }
 
 function save() {
-  state.lastSeen = Date.now();
   try {
     const prev = localStorage.getItem(SAVE_KEY);
     if (prev && parseSave(prev)) localStorage.setItem(BACKUP_KEY, prev);  // never back up a damaged save
@@ -443,6 +614,349 @@ const RARITY_CHANCE = (() => {
 })();
 function fmtChance(p) { return p >= .2 ? `${Math.round(p * 100)}% of rolls` : `1 in ${Math.round(1 / p)} rolls`; }
 
+/* ---------- Terrain ---------- */
+// The underground comes from the same seed, so every tile has ore below it.
+function undergroundFeatures(seed) {
+  const rng = makeRng(seed ^ 0x5EED), used = new Set(), size = N;
+  const pick = list => list[Math.floor(rng() * list.length)];
+  const free = () => pick([...Array(CELLS).keys()].filter(i => !used.has(i)));
+  const ore = [free()];
+  used.add(ore[0]);
+  while (ore.length < 5) {
+    const next = ore.flatMap(c => [c % size ? c - 1 : -1, c % size < size - 1 ? c + 1 : -1, c - size, c + size]).filter(c => c >= 0 && c < CELLS && !used.has(c));
+    const c = pick(next);
+    used.add(c);
+    ore.push(c);
+  }
+  const rock = [];
+  for (let n = 8 + Math.floor(rng() * 7); n > 0; n--) { const c = free(); used.add(c); rock.push(c); }
+  return [{ type: 'ore', cells: ore }, { type: 'rock', cells: rock }];
+}
+
+const terrainCache = new WeakMap();
+// Array of 144: the rolled feature on each cell, or null where the ground is free. Cleared cells are free.
+function terrain(tile, layer) {
+  let maps = terrainCache.get(tile);
+  if (!maps) terrainCache.set(tile, maps = {});
+  if (!maps[layer]) {
+    const map = Array(CELLS).fill(null), offset = layer === 'surface' ? 0 : CELLS;
+    for (const f of layer === 'surface' ? tile.features : undergroundFeatures(tile.seed)) {
+      for (const c of f.cells) if (!tile.cleared || !tile.cleared.includes(c + offset)) map[c] = f;
+    }
+    maps[layer] = map;
+  }
+  return maps[layer];
+}
+function clearTerrain(tile, layer, i) {
+  tile.cleared.push(i + (layer === 'surface' ? 0 : CELLS));
+  terrainCache.delete(tile);
+}
+const vein = (tile, type) => (tile.features.find(f => f.type === type) || { strength: 0 }).strength;
+const canGrow = (tile, layer) => layer === 'surface' || tile.biome === 'caves';
+
+/* ---------- Market ---------- */
+const recent = {};  // itemId: last few minutes of prices, for the Falling and Recovering tags
+const swing = () => 1 + (Math.random() * 2 - 1) * MARKET.demandSwing;
+
+function ensureMarket(s) {
+  for (const id in ITEMS) {
+    const m = s.market[id];
+    if (isObj(m) && isCount(m.soldRecently) && isCount(m.demand) && Array.isArray(m.history) && m.history.every(isCount)) continue;
+    s.market[id] = { soldRecently: 0, demand: swing(), history: Array.from({ length: MARKET.historyPoints }, () => ITEMS[id].base * swing()) };
+  }
+}
+function price(id) {
+  const m = state.market[id], it = ITEMS[id];
+  return it.base * m.demand / (1 + m.soldRecently / it.k);
+}
+let awayReport = null;
+
+// Sells n of an item. Each one lowers the price of the next; the log is the exact running total, so n can be a fraction.
+function sell(id, n, tileId) {
+  const m = state.market[id], { base, k } = ITEMS[id];
+  const coins = base * m.demand * k * Math.log((1 + (m.soldRecently + n) / k) / (1 + m.soldRecently / k));
+  m.soldRecently += n;
+  state.coins += coins;
+  const day = new Date().toDateString();
+  if (state.soldToday.day !== day) state.soldToday = { day, coins: 0 };
+  state.soldToday.coins += coins;
+  if (tileId) bucket(tileId).coins += coins;
+  if (awayReport) {
+    const r = awayReport.items[id] || (awayReport.items[id] = { n: 0, coins: 0 });
+    r.n += n;
+    r.coins += coins;
+  }
+  return coins;
+}
+
+function advanceMarket(now) {
+  const target = Math.floor(now / 60000);
+  if (state.marketMinute > target || !state.marketMinute) state.marketMinute = target;
+  state.marketMinute = Math.max(state.marketMinute, target - 2880);  // two days is a full recovery
+  while (state.marketMinute < target) {
+    state.marketMinute++;
+    const hour = state.marketMinute % 60 === 0;
+    for (const id in ITEMS) {
+      const m = state.market[id];
+      m.soldRecently = m.soldRecently < 0.01 ? 0 : m.soldRecently * MARKET.decayPerMinute;
+      const r = recent[id] || (recent[id] = []);
+      r.push(price(id));
+      if (r.length > 5) r.shift();
+      if (hour) {
+        m.history.push(price(id));
+        m.history = m.history.slice(-MARKET.historyPoints);
+        m.demand = swing();
+      }
+    }
+  }
+}
+
+function marketTag(id) {
+  const p = price(id), ratio = p / ITEMS[id].base, before = (recent[id] && recent[id][0]) || p;
+  if (ratio < MARKET.oversold) return ['Oversold: price crashed', 'down'];
+  if (ratio < MARKET.steady && p > before * 1.004) return ['Recovering', 'up'];
+  if (ratio < MARKET.steady && p < before * 0.996) return ['Falling', 'down'];
+  if (ratio >= MARKET.hot) return ['Hot: high demand', 'up'];
+  return ratio < MARKET.steady ? ['Below base', 'flat'] : ['Steady', 'flat'];
+}
+
+/* ---------- Simulation: one step is a quarter of a second ---------- */
+let simTicks = 0;
+const stats = new Map();     // tileId: { since, list of 10 second buckets }
+const motion = new WeakMap();  // belt cell: how its item arrived, for smooth drawing
+const pulses = new WeakMap();  // timer or breaker cell: tick it last fired
+
+function bucket(tileId) {
+  let s = stats.get(tileId);
+  if (!s) stats.set(tileId, s = { since: simTicks, list: [] });
+  const n = Math.floor(simTicks / 40);
+  let last = s.list.at(-1);
+  if (!last || last.n !== n) {
+    s.list.push(last = { n, made: {}, coins: 0 });
+    while (s.list[0].n <= n - 30) s.list.shift();
+  }
+  return last;
+}
+// Hourly rates over the last 5 minutes, or null in the first 30 seconds.
+function rates(tileId) {
+  const s = stats.get(tileId);
+  if (!s || simTicks - s.since < 120) return null;
+  const from = Math.floor(simTicks / 40) - 30, perHour = 14400 / Math.min(simTicks - s.since, 1200), made = {};
+  let coins = 0;
+  for (const b of s.list) if (b.n > from) {
+    coins += b.coins * perHour;
+    for (const id in b.made) made[id] = (made[id] || 0) + b.made[id] * perHour;
+  }
+  return { coins, made };
+}
+function made(tileId, item) { const m = bucket(tileId).made; m[item] = (m[item] || 0) + 1; }
+
+const tileAt = slot => state.tiles[state.island[slot]];
+const cellAt = at => tileAt(at.slot).layers[at.layer][at.i];
+
+// The next cell in a direction. Runs off the edge into the neighbouring island tile, or gives null.
+function step(at, dir) {
+  let x = at.i % N + DX[dir], y = Math.floor(at.i / N) + DY[dir], slot = at.slot;
+  if (x < 0 || x >= N || y < 0 || y >= N) {
+    const sx = slot % SIDE + DX[dir], sy = Math.floor(slot / SIDE) + DY[dir];
+    if (sx < 0 || sx >= SIDE || sy < 0 || sy >= SIDE) return null;
+    slot = sy * SIDE + sx;
+    if (!state.island[slot]) return null;
+    x = (x + N) % N;
+    y = (y + N) % N;
+  }
+  return { slot, layer: at.layer, i: y * N + x };
+}
+
+// Hands an item travelling in direction dir to whatever is at a cell. False if it can't take it.
+function deliver(at, item, dir) {
+  const c = at && cellAt(at);
+  if (!c) return false;
+  if (c.type === 'belt') {
+    if (c.state.item || c.dir === back(dir)) return false;
+    c.state.item = item;
+    motion.set(c, { dir, tick: simTicks });
+    return true;
+  }
+  if (c.type === 'seller') {
+    sell(item, 1, state.island[at.slot]);
+    pulses.set(c, simTicks);
+    return true;
+  }
+  if (c.type === 'chest') {
+    if (c.state.n >= SIM.chestMax || (c.state.n && c.state.item !== item)) return false;
+    c.state.item = item;
+    c.state.n++;
+    return true;
+  }
+  if (c.type === 'ladder') {
+    const other = tileAt(at.slot).layers[at.layer === 'surface' ? 'underground' : 'surface'][at.i];
+    if (!other || other.type !== 'ladder' || other.state.item) return false;
+    other.state.item = item;
+    return true;
+  }
+  return false;
+}
+
+// Moves the belt in front first, so a full line shifts along together.
+function advanceBelt(at, done) {
+  const c = cellAt(at);
+  if (done.has(c)) return;
+  done.add(c);
+  if (!c.state.item) return;
+  const next = step(at, c.dir), n = next && cellAt(next);
+  if (!n) return;
+  if (n.type === 'belt') advanceBelt(next, done);
+  if (deliver(next, c.state.item, c.dir)) c.state.item = null;
+}
+
+// Cells a Breaker or Placer can reach: straight ahead, through plants and bare ground, stopping at anything else.
+function reach(tile, layer, i, dir) {
+  const out = [], map = terrain(tile, layer);
+  let x = i % N, y = Math.floor(i / N);
+  for (let n = 0; n < SIM.reach; n++) {
+    x += DX[dir];
+    y += DY[dir];
+    const j = y * N + x;
+    if (x < 0 || x >= N || y < 0 || y >= N || map[j]) break;
+    const c = tile.layers[layer][j];
+    if (c && !isPlant(c)) break;
+    out.push(j);
+  }
+  return out;
+}
+
+function produceOf(tile, type) { const b = ROLL.biomes[tile.biome]; return type === 'crop' ? b.cropItem : b.treeItem; }
+
+function fireBreaker(at, c) {
+  if (c.state.out.length >= SIM.breakerHolds) return;
+  const tile = tileAt(at.slot), id = state.island[at.slot], cells = tile.layers[at.layer];
+  pulses.set(c, simTicks);
+  for (const j of reach(tile, at.layer, at.i, c.dir)) {
+    const p = cells[j];
+    if (!p || !isRipe(p)) continue;
+    const item = produceOf(tile, p.type), n = p.type === 'crop' ? 1 : SIM.logsPerTree;
+    for (let k = 0; k < n; k++) { c.state.out.push(item); made(id, item); }
+    if (p.type === 'crop') p.state.g = 0; else cells[j] = null;
+  }
+}
+
+// The rolled feature directly in front of a machine, on its own tile.
+function facing(tile, layer, i, dir) {
+  const x = i % N + DX[dir], y = Math.floor(i / N) + DY[dir];
+  return x < 0 || x >= N || y < 0 || y >= N ? null : terrain(tile, layer)[y * N + x];
+}
+function trapsOn(tile, layer, i, dir) {  // traps sharing the spawner this one faces
+  const sx = i % N + DX[dir], sy = Math.floor(i / N) + DY[dir];
+  let n = 0;
+  for (let d = 0; d < 4; d++) {
+    const x = sx - DX[d], y = sy - DY[d], c = x >= 0 && x < N && y >= 0 && y < N && tile.layers[layer][y * N + x];
+    if (c && c.type === 'trap' && c.dir === d) n++;
+  }
+  return n;
+}
+
+function runMachine(at, c) {
+  const tile = tileAt(at.slot), id = state.island[at.slot], s = c.state;
+  const behind = item => deliver(step(at, back(c.dir)), item, back(c.dir));
+  switch (c.type) {
+    case 'crop': case 'sapling':
+      if (!isRipe(c)) s.g += 100 + vein(tile, 'greenVein');
+      break;
+    case 'timer':
+      if (++s.t < s.n * 4) break;
+      s.t = 0;
+      pulses.set(c, simTicks);
+      for (let d = 0; d < 4; d++) {
+        const n = step(at, d);
+        if (!n || n.slot !== at.slot) continue;
+        const m = cellAt(n);
+        if (m && m.type === 'breaker') fireBreaker(n, m);
+      }
+      break;
+    case 'breaker':
+      if (s.out.length && behind(s.out[0])) s.out.shift();
+      break;
+    case 'placer': {
+      if (++s.t < SIM.placerTicks) break;
+      s.t = 0;
+      if (!canGrow(tile, at.layer)) break;
+      const j = reach(tile, at.layer, at.i, c.dir).find(k => !tile.layers[at.layer][k]);
+      if (j !== undefined) tile.layers[at.layer][j] = newCell(s.plant, 0, { free: true });  // free: no refund when removed
+      break;
+    }
+    case 'drill': {
+      const f = facing(tile, at.layer, at.i, c.dir);
+      if (!f || f.type !== 'ore') break;
+      if (s.t < SIM.drillTicks) s.t++;
+      if (s.t >= SIM.drillTicks && behind('ore')) { s.t = 0; made(id, 'ore'); }
+      break;
+    }
+    case 'trap': {
+      const f = facing(tile, at.layer, at.i, c.dir);
+      if (!f || f.type !== 'spawner') break;
+      const full = SIM.spawnTicks * 100, drop = MOB_DROPS[f.kind];
+      if (s.t < full) s.t += Math.floor((100 + vein(tile, 'redVein')) / trapsOn(tile, at.layer, at.i, c.dir));
+      if (s.t >= full && behind(drop)) { s.t = 0; made(id, drop); }
+      break;
+    }
+    case 'ladder':
+      if (s.item && deliver(step(at, c.dir), s.item, c.dir)) s.item = null;
+      break;
+  }
+}
+
+function eachBuilt(fn) {
+  for (let slot = 0; slot < state.island.length; slot++) {
+    const tile = tileAt(slot);
+    if (!tile) continue;
+    for (const layer of ['surface', 'underground']) {
+      const cells = tile.layers[layer];
+      for (let i = 0; i < CELLS; i++) if (cells[i]) fn({ slot, layer, i }, cells[i]);
+    }
+  }
+}
+function simTick() {
+  simTicks++;
+  for (const id of state.island) if (id && !stats.has(id)) bucket(id);
+  const done = new Set();
+  eachBuilt((at, c) => { if (c.type === 'belt') advanceBelt(at, done); });
+  eachBuilt((at, c) => { if (c.type !== 'belt') runMachine(at, c); });
+}
+
+/* ---------- Offline progress ---------- */
+// Runs the first 12 minutes for real, then carries on at the measured rate, selling minute by minute at the live price.
+function runAway(ms) {
+  const from = state.lastSeen, counted = Math.min(ms, SIM.awayCapMs), ticks = Math.min(Math.floor(counted / CONFIG.tickMs), SIM.awayExactTicks);
+  const before = state.coins, chests = [];
+  let clock = from, warm = {};
+  awayReport = { items: {} };
+  for (let t = 0; t < ticks; t++) {
+    if (t === SIM.awayWarmTicks) {
+      for (const id in awayReport.items) warm[id] = awayReport.items[id].n;
+      eachBuilt((at, c) => { if (c.type === 'chest') chests.push([c, c.state.n]); });
+    }
+    simTick();
+    clock += CONFIG.tickMs;
+    advanceMarket(clock);
+  }
+  const minutes = Math.floor((counted - ticks * CONFIG.tickMs) / 60000), measured = (SIM.awayExactTicks - SIM.awayWarmTicks) / 240;
+  if (minutes > 0) {
+    const perMinute = Object.entries(awayReport.items).map(([id, r]) => [id, (r.n - (warm[id] || 0)) / measured]).filter(r => r[1] > 0);
+    for (let m = 0; m < minutes; m++) {
+      clock += 60000;
+      advanceMarket(clock);
+      for (const [id, n] of perMinute) sell(id, n);
+    }
+    for (const [c, n] of chests) c.state.n = Math.min(SIM.chestMax, Math.floor(c.state.n + Math.max(0, c.state.n - n) / measured * minutes));
+  }
+  state.lastSeen = from + ms;
+  advanceMarket(state.lastSeen);
+  const report = { ms, counted, coins: state.coins - before, items: awayReport.items };
+  awayReport = null;
+  return report;
+}
+
 /* ---------- Rolling, keeping, tokens ---------- */
 function achieve(id) {
   if (state.achievements[id]) return;
@@ -452,15 +966,15 @@ function achieve(id) {
   toast(`${a.name}: +${a.tokens} token${a.tokens > 1 ? 's' : ''}`);
 }
 
-function rollTile() {
+function rollTile(auto = false) {
   if (state.tokens < ROLL.cost) return;
   state.tokens -= ROLL.cost;
   state.rollCount++;
   state.pendingRoll = generateTile(Math.floor(Math.random() * 2 ** 32));
   const r = state.pendingRoll.rarity;
   if (r !== 'common') achieve('first' + cap(r));
-  save();  // straight away, so closing the game can't undo a roll
-  renderRoll(true);
+  if (!auto) save();  // straight away, so closing the game can't undo a roll
+  renderRoll(!auto);
 }
 
 function keepTile() {
@@ -496,7 +1010,7 @@ function render() {
   const values = {
     coins: fmt(state.coins),
     tokens: fmt(state.tokens),
-    tiles: `${state.island.filter(Boolean).length} / ${state.unlockedSlots}`,
+    tiles: `${state.island.filter(Boolean).length} / ${state.unlockedSlots.length}`,
     nextToken: fmtTime(CONFIG.tokenEveryMs - state.playMs % CONFIG.tokenEveryMs),
   };
   all('[data-show]').forEach(el => setText(el, values[el.dataset.show]));
@@ -512,23 +1026,13 @@ function el(tag, className, text) {
   return e;
 }
 
-function drawTile(tile) {
-  const b = ROLL.biomes[tile.biome], box = el('div', 'tile'), size = CONFIG.grid;
-  box.style.setProperty('--ground', b.ground);
-  box.style.setProperty('--leaf', b.leaf);
-  box.style.setProperty('--trunk', b.trunk);
-  for (const f of tile.features) for (const c of f.cells) {
-    const i = el('i', 't-' + f.type);
-    i.style.left = `calc(var(--u)*${c % size})`;
-    i.style.top = `calc(var(--u)*${Math.floor(c / size)})`;
-    box.append(i);
-  }
-  return box;
-}
-
 // [label, value, colour] for each thing worth knowing about a tile.
 function describe(tile) {
-  const b = ROLL.biomes[tile.biome], find = t => tile.features.find(f => f.type === t), out = [];
+  const b = ROLL.biomes[tile.biome], out = [];
+  const find = t => {  // only what hasn't been cleared yet
+    const f = tile.features.find(x => x.type === t), cells = f ? f.cells.filter(c => !tile.cleared || !tile.cleared.includes(c)) : [];
+    return cells.length ? { ...f, cells, amount: f.amount && Math.round(f.amount * cells.length / f.cells.length) } : null;
+  };
   const ruins = find('ruins'), chests = find('chests'), green = find('greenVein'), red = find('redVein'), spawner = find('spawner'), ore = find('ore');
   if (ruins) out.push(['Rare block', `Glowmoss × ${ruins.amount}`, '#5FE0D6']);
   if (chests) out.push(['Loot', plural(chests.cells.length, 'sealed chest'), '#F2C14E']);
@@ -538,7 +1042,7 @@ function describe(tile) {
   if (ore) out.push(['Ore patch', plural(ore.cells.length, 'cell') + ' to drill', '#E8A06A']);
   out.push(['Grows', `${b.crop}, ${b.tree}`]);
   const ground = ['tree', 'rock', 'water'].filter(find).map(t => t === 'water' ? `${find(t).cells.length} water` : plural(find(t).cells.length, t));
-  out.push(['Terrain', ground.join(', ')]);
+  out.push(['Terrain', ground.join(', ') || 'Open ground']);
   return out;
 }
 
@@ -553,7 +1057,7 @@ function renderRoll(fresh = false, kept = '') {
   if (t) {
     $('rollReveal').dataset.rarity = t.rarity;
     $('revealNo').textContent = `ROLL #${state.rollCount}`;
-    $('revealTile').replaceChildren(drawTile(t));
+    $('revealTile').replaceChildren(drawTile(t, 48));
     $('revealRarity').textContent = t.rarity.toUpperCase();
     $('revealName').textContent = t.name;
     $('revealOdds').textContent = `${ROLL.biomes[t.biome].name} · ${cap(t.rarity)} is ${fmtChance(RARITY_CHANCE[t.rarity])}`;
@@ -580,21 +1084,29 @@ function renderRoll(fresh = false, kept = '') {
 }
 
 function renderRollButtons() {
-  const t = state.pendingRoll, can = state.tokens >= ROLL.cost;
-  setText($('rollMain'), t ? 'KEEP TILE' : can ? `ROLL · ${ROLL.cost}` : 'NO TOKENS');
-  $('rollMain').disabled = !t && !can;
+  const t = state.pendingRoll, can = state.tokens >= ROLL.cost, open = state.rollCount >= AUTO_UNLOCK;
+  setText($('rollMain'), autoTimer ? 'STOP' : t ? 'KEEP TILE' : can ? `ROLL · ${ROLL.cost}` : 'NO TOKENS');
+  $('rollMain').disabled = !autoTimer && !t && !can;
   setText($('reroll'), armed ? `LOSE THIS ${t.rarity.toUpperCase()}?` : `REROLL · ${ROLL.cost}`);
   $('reroll').className = armed ? 'btn armed' : 'btn ghost';
-  $('reroll').disabled = !t || !can;
+  $('reroll').disabled = !!autoTimer || !t || !can;
+  setText($('autoBtn'), autoTimer ? 'ROLLING' : open ? 'AUTO-ROLL' : `AUTO · ${state.rollCount}/${AUTO_UNLOCK}`);
+  $('autoBtn').style.color = open ? 'var(--token)' : 'var(--muted)';
+  $('autoBtn').disabled = !!autoTimer;
 }
 
-function openLibrary() {
+// With a slot, tapping a tile places it there.
+function openLibrary(slot = null) {
+  const pick = Number.isInteger(slot);
   $('libEmpty').hidden = state.library.length > 0;
+  $('libHint').hidden = !pick || !state.library.length;
   $('libList').replaceChildren(...[...state.library].reverse().map(id => {
-    const t = state.tiles[id], li = el('li'), info = el('div'), badge = el('span', 'badge', t.rarity.toUpperCase());
+    const t = state.tiles[id], li = el('li'), row = el(pick ? 'button' : 'div'), info = el('div'), badge = el('span', 'badge', t.rarity.toUpperCase());
     li.dataset.rarity = t.rarity;
     info.append(el('span', '', t.name), el('small', '', [ROLL.biomes[t.biome].name, ...describe(t).slice(0, -2).map(d => d[1])].join(' · ')));
-    li.append(drawTile(t), info, badge);
+    row.append(drawTile(t), info, badge);
+    if (pick) row.addEventListener('click', () => { $('library').close(); placeTile(id, slot); });
+    li.append(row);
     return li;
   }));
   $('library').showModal();
@@ -617,14 +1129,40 @@ function renderOdds() {
     ...Object.values(ACHIEVEMENTS).map(a => [a.name, 'Once', `+${a.tokens}`])]);
 }
 
-function frame() { render(); requestAnimationFrame(frame); }
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let tab = 'island', drawnTick = -1, liveTick = -1;
+
+function frame() {
+  render();
+  if (tab === 'build' && buildTile()) {
+    // Between ticks the board is only redrawn while something is sliding along a belt.
+    if (boardDirty || drawnTick !== simTicks) {
+      drawnTick = simTicks;
+      boardDirty = drawBoard(Math.min(1, Math.max(0, (Date.now() - state.lastSeen) / CONFIG.tickMs)));
+      renderInfo();
+    }
+  }
+  if (liveTick !== Math.floor(simTicks / 4)) {  // once a second
+    liveTick = Math.floor(simTicks / 4);
+    if (tab === 'market') renderMarket();
+    if (tab === 'island') updateIslandCard();
+    if (tab === 'build') tintCosts();
+  }
+  requestAnimationFrame(frame);
+}
 
 function showTab(name) {
+  tab = name;
+  if (autoTimer && name !== 'roll') stopAuto();
+  island.moving = false;
   all('[data-screen]').forEach(el => { el.hidden = el.dataset.screen !== name; });
   all('[data-tab]').forEach(el => {
     if (el.dataset.tab === name) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   });
+  if (name === 'island') renderIsland();
+  if (name === 'build') renderBuild();
+  if (name === 'market') renderMarket();
 }
 
 let toastTimer;
@@ -635,6 +1173,672 @@ function toast(text) {
   $('toast').hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3500);
+}
+
+/* ---------- Drawing cells: flat rectangles on a 16 x 16 cell ---------- */
+// Paints rectangle x,y,w,h in sixteenths of a cell. dir turns art that was drawn facing up.
+function box(g, X, Y, s, x, y, w, h, colour, dir = 0) {
+  if (dir === 1) [x, y, w, h] = [16 - y - h, x, h, w];
+  else if (dir === 2) [x, y] = [16 - x - w, 16 - y - h];
+  else if (dir === 3) [x, y, w, h] = [y, 16 - x - w, h, w];
+  const a = Math.round(X + x * s / 16), b = Math.round(Y + y * s / 16);
+  g.fillStyle = colour;
+  g.fillRect(a, b, Math.round(X + (x + w) * s / 16) - a, Math.round(Y + (y + h) * s / 16) - b);
+}
+
+function paintTerrain(g, X, Y, s, type, biome) {
+  const p = (...a) => box(g, X, Y, s, ...a);
+  switch (type) {
+    case 'tree': p(6, 10, 4, 6, biome.trunk); p(2, 1, 12, 10, biome.leaf); p(2, 9, 12, 2, 'rgba(0,0,0,.25)'); break;
+    case 'rock': p(1, 2, 14, 13, '#7A8094'); p(12, 2, 3, 13, '#5C6275'); p(1, 12, 14, 3, '#5C6275'); break;
+    case 'water': p(0, 0, 16, 16, '#3C8DD9'); p(3, 5, 5, 1, '#6FB0EA'); p(9, 10, 4, 1, '#6FB0EA'); break;
+    case 'ore': p(0, 0, 16, 16, '#7A8094'); p(2, 3, 5, 5, '#E8A06A'); p(9, 8, 5, 5, '#E8A06A'); p(10, 2, 3, 3, '#C97F4A'); break;
+    case 'greenVein': p(1, 1, 14, 14, '#3F8F3A'); p(4, 4, 8, 8, '#B8F5A6'); break;
+    case 'redVein': p(1, 1, 14, 14, '#8A2F2A'); p(4, 4, 8, 8, '#FF8A7A'); break;
+    case 'spawner': p(0, 0, 16, 16, '#9CA3B8'); p(2, 2, 12, 12, '#2A2E3B'); p(5, 5, 6, 6, '#FF9F43'); break;
+    case 'chests': p(1, 2, 14, 12, '#6B4421'); p(3, 4, 10, 8, '#C9873C'); p(6, 6, 4, 4, '#F2C14E'); break;
+    case 'ruins': p(0, 0, 16, 16, '#127A74'); p(2, 2, 6, 6, '#5FE0D6'); p(9, 8, 5, 5, '#1AA39B'); break;
+  }
+}
+
+function paintBuild(g, X, Y, s, c, biome) {
+  const p = (...a) => box(g, X, Y, s, ...a), t = (x, y, w, h, colour) => box(g, X, Y, s, x, y, w, h, colour, c.dir);
+  const body = colour => { p(0, 0, 16, 16, colour); p(0, 13, 16, 3, 'rgba(0,0,0,.35)'); };
+  const chute = () => t(5, 14, 6, 2, '#F2C14E');  // gold edge: where items come out
+  switch (c.type) {
+    case 'crop': {
+      const f = Math.min(1, c.state.g / (SIM.cropTicks * 100)), h = 2 + Math.floor(f * 8);
+      p(0, 0, 16, 16, '#8A5A35');
+      for (const x of [1, 6, 11]) { p(x, 13 - h, 4, h, f === 1 ? '#4E8F3A' : '#7CB342'); if (f === 1) p(x, 2, 4, 5, ITEMS[biome.cropItem].colour); }
+      break;
+    }
+    case 'sapling': {
+      const f = Math.min(1, c.state.g / (SIM.treeTicks * 100));
+      p(2, 14, 12, 2, '#8A5A35');
+      if (f === 1) { p(6, 10, 4, 5, biome.trunk); p(1, 0, 14, 11, biome.leaf); p(1, 9, 14, 2, 'rgba(0,0,0,.25)'); p(4, 2, 3, 3, 'rgba(255,255,255,.3)'); }
+      else { const w = 4 + Math.floor(f * 4) * 2; p(7, 10, 2, 4, biome.trunk); p(8 - w / 2, 11 - w * .7, w, w * .7, biome.leaf); }
+      break;
+    }
+    case 'belt': p(0, 0, 16, 16, '#3A3F52'); t(0, 0, 2, 16, '#2A2E3B'); t(14, 0, 2, 16, '#2A2E3B'); t(7, 4, 2, 3, '#F2C14E'); t(5, 6, 2, 3, '#F2C14E'); t(9, 6, 2, 3, '#F2C14E'); break;
+    case 'breaker': body('#9CA3B8'); t(3, 0, 10, 6, '#2A2E3B'); t(4, 0, 2, 3, '#FF8A7A'); t(7, 0, 2, 3, '#FF8A7A'); t(10, 0, 2, 3, '#FF8A7A'); chute(); break;
+    case 'placer': body('#B9A27A'); t(3, 0, 10, 6, '#2A2E3B'); t(6, 1, 4, 4, '#6BCB77'); break;
+    case 'drill': body('#5F78B0'); t(3, 4, 10, 3, '#C9CEDD'); t(5, 2, 6, 2, '#C9CEDD'); t(7, 0, 2, 2, '#C9CEDD'); chute(); break;
+    case 'trap': body('#8A62B8'); t(2, 0, 12, 6, '#2A2E3B'); t(3, 0, 1, 6, '#EDEFF5'); t(6, 0, 1, 6, '#EDEFF5'); t(9, 0, 1, 6, '#EDEFF5'); t(12, 0, 1, 6, '#EDEFF5'); chute(); break;
+    case 'timer': body(simTicks - (pulses.get(c) ?? -9) < 2 ? '#8FD3FF' : '#4B5372'); p(3, 2, 10, 10, '#EDEFF5'); p(7, 3, 2, 5, '#12141F'); p(7, 7, 4, 2, '#12141F'); break;
+    case 'seller': body(simTicks - (pulses.get(c) ?? -9) < 2 ? '#FFE08A' : '#F2C14E'); for (const r of [[7, 1, 2, 12], [4, 3, 8, 2], [4, 3, 2, 4], [4, 6, 8, 2], [10, 6, 2, 4], [4, 9, 8, 2]]) p(...r, '#12141F'); break;
+    case 'chest': p(0, 0, 16, 16, '#6B4421'); p(2, 2, 12, 12, '#C9873C'); p(2, 7, 12, 1, '#6B4421'); p(6, 6, 4, 4, c.state.n ? ITEMS[c.state.item].colour : '#2A2E3B'); break;
+    case 'ladder': p(0, 0, 16, 16, '#2A2E3B'); p(3, 0, 2, 16, '#D9A35C'); p(11, 0, 2, 16, '#D9A35C'); for (const y of [2, 6, 10, 14]) p(5, y, 6, 1, '#D9A35C'); t(6, 0, 4, 2, '#F2C14E'); break;
+    case 'path': p(0, 0, 16, 16, '#CBB58A'); p(3, 4, 4, 2, '#B39C70'); p(9, 10, 4, 2, '#B39C70'); break;
+    case 'fence': p(2, 2, 3, 12, '#8A5A35'); p(11, 2, 3, 12, '#8A5A35'); p(0, 5, 16, 2, '#A9743F'); p(0, 10, 16, 2, '#A9743F'); break;
+    case 'lamp': p(7, 7, 2, 8, '#4B5372'); p(5, 14, 6, 2, '#4B5372'); p(4, 1, 8, 7, '#FFE08A'); p(6, 3, 4, 3, '#FFFFFF'); break;
+  }
+}
+
+const GROUND = { underground: '#4A4F63' };
+const groundOf = (tile, layer) => GROUND[layer] || ROLL.biomes[tile.biome].ground;
+
+// A small picture of a tile's surface, builds included. px is the size of one cell in real pixels.
+function drawTile(tile, px = 8) {
+  const c = el('canvas', 'tile'), g = c.getContext('2d'), b = ROLL.biomes[tile.biome], map = terrain(tile, 'surface');
+  c.width = c.height = px * N;
+  g.fillStyle = b.ground;
+  g.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < CELLS; i++) {
+    const x = i % N * px, y = Math.floor(i / N) * px, cell = tile.layers && tile.layers.surface[i];
+    if (map[i]) paintTerrain(g, x, y, px, map[i].type, b);
+    else if (cell) paintBuild(g, x, y, px, cell, b);
+  }
+  g.fillStyle = 'rgba(0,0,0,.28)';
+  g.fillRect(0, c.height - px / 2, c.width, px / 2);
+  return c;
+}
+
+/* ---------- Island screen ---------- */
+const island = { slot: null, moving: false };
+const slotPrice = () => Math.round(SIM.slotCost * SIM.slotGrowth ** (state.unlockedSlots.length - CONFIG.startSlots.length) / 50) * 50;
+const touching = (a, b) => Math.abs(a % SIDE - b % SIDE) + Math.abs(Math.floor(a / SIDE) - Math.floor(b / SIDE)) === 1;
+const canUnlock = slot => state.unlockedSlots.some(s => touching(s, slot));
+const placed = () => state.island.map((id, slot) => id ? slot : -1).filter(s => s >= 0);
+
+function renderIsland() {
+  $('islandGrid').replaceChildren(...state.island.map((id, slot) => {
+    const open = state.unlockedSlots.includes(slot), b = el('button', 'slot');
+    if (id) { b.append(drawTile(state.tiles[id], 12)); b.setAttribute('aria-label', state.tiles[id].name); }
+    else if (open) { b.classList.add('open'); b.textContent = '+'; b.setAttribute('aria-label', 'Empty slot'); }
+    else { b.classList.add('locked'); if (canUnlock(slot)) b.classList.add('next'); b.setAttribute('aria-label', 'Locked slot'); }
+    if (slot === island.slot) b.classList.add('sel');
+    b.addEventListener('click', () => tapSlot(slot));
+    return b;
+  }));
+  renderIslandCard();
+}
+
+function tapSlot(slot) {
+  const open = state.unlockedSlots.includes(slot), id = state.island[slot];
+  if (island.moving) {
+    if (!open) { toast('Pick one of your own slots.'); return; }
+    const from = island.slot;
+    [state.island[from], state.island[slot]] = [state.island[slot], state.island[from]];
+    island.moving = false;
+    island.slot = slot;
+    save();
+  } else if (!open && island.slot === slot && canUnlock(slot)) {
+    unlockSlot();
+    return;
+  } else {
+    island.slot = slot;
+    if (open && !id) openLibrary(slot);
+  }
+  renderIsland();
+}
+function unlockSlot() {
+  const cost = slotPrice();
+  if (state.coins < cost) { toast(`You need ${fmt(cost)} coins.`); return; }
+  state.coins -= cost;
+  state.unlockedSlots.push(island.slot);
+  save();
+  renderIsland();
+  toast('Slot unlocked.');
+}
+function placeTile(id, slot) {
+  state.library = state.library.filter(t => t !== id);
+  state.island[slot] = id;
+  achieve('firstPlaced');
+  save();
+  renderIsland();
+}
+
+function renderIslandCard() {
+  const slot = island.slot, id = slot !== null && state.island[slot], tile = id && state.tiles[id], card = $('islandCard');
+  const buttons = (...list) => {
+    const row = el('div', list.length === 3 ? 'trio' : 'pair');
+    if (list.length === 1) row.style.gridTemplateColumns = '1fr';
+    row.append(...list.map(([text, fn, cls]) => { const b = el('button', 'btn small ' + (cls || ''), text); b.addEventListener('click', fn); return b; }));
+    return row;
+  };
+  card.removeAttribute('data-rarity');
+  if (tile) {
+    card.dataset.rarity = tile.rarity;
+    const head = el('div', 'card-head'), chips = el('div', 'chips'), live = el('div', 'live'), counts = {};
+    head.append(el('h2', '', tile.name), el('span', 'badge', tile.rarity.toUpperCase()));
+    chips.append(el('span', '', ROLL.biomes[tile.biome].name));
+    for (const [, text, colour] of describe(tile).slice(0, -2)) { const s = el('span', '', text); s.style.color = colour; chips.append(s); }
+    for (const c of [...tile.layers.surface, ...tile.layers.underground]) if (c && BUILDS[c.type].cat === 'machines') counts[c.type] = (counts[c.type] || 0) + 1;
+    const machines = Object.entries(counts).map(([t, n]) => BUILDS[t].name + (n > 1 ? ' ×' + n : '')).join(', ');
+    if (machines) chips.append(el('span', '', machines));
+    const left = el('div'), right = el('div');
+    left.append(el('small', '', 'Producing'), el('b', 'making'));
+    right.append(el('small', '', 'Sales here'), el('b', 'c-coin earning'));
+    live.append(left, right);
+    card.replaceChildren(head, chips, live, island.moving
+      ? buttons(['TAP A SLOT · CANCEL', () => { island.moving = false; renderIsland(); }])
+      : buttons(['BUILD', () => openBuilder(slot), 'main'], ['MOVE', () => { island.moving = true; renderIsland(); }], ['LIBRARY', () => {
+        state.library.push(id);
+        state.island[slot] = null;
+        save();
+        renderIsland();
+        toast('Back in your library, with its builds.');
+      }]));
+    updateIslandCard();
+  } else if (slot !== null && !state.unlockedSlots.includes(slot)) {
+    const near = canUnlock(slot), cost = slotPrice();
+    card.replaceChildren(el('h2', '', 'Locked slot'), el('p', '', near ? 'Belts can run into neighbouring tiles, so think about what goes side by side.' : 'Unlock a slot beside it first.'));
+    if (near) card.append(buttons([`UNLOCK · ${fmt(cost)}`, unlockSlot, state.coins >= cost ? 'main' : '']));
+  } else {
+    const has = state.library.length;
+    card.replaceChildren(el('h2', '', placed().length ? 'Your island' : 'Welcome to your island'),
+      el('p', '', has ? 'Tap a + slot to place a tile from your library.' : placed().length ? 'Tap a tile to see what it makes.' : 'Roll a tile and keep it, then place it in a + slot.'));
+    if (!has && !placed().length) card.append(buttons(['ROLL A TILE', () => showTab('roll'), 'main']));
+    else if (slot !== null && has) card.append(buttons(['PLACE A TILE', () => openLibrary(slot), 'main']));
+  }
+}
+function updateIslandCard() {
+  const id = island.slot !== null && state.island[island.slot], making = document.querySelector('#islandCard .making');
+  if (!id || !making) return;
+  const r = rates(id), top = r && Object.entries(r.made).sort((a, b) => b[1] - a[1]);
+  setText(making, !r ? 'Measuring' : top.length ? `${fmt(top[0][1])} ${ITEMS[top[0][0]].name.toLowerCase()} / hr` + (top.length > 1 ? ` +${top.length - 1} more` : '') : 'Nothing yet');
+  setText(document.querySelector('#islandCard .earning'), r ? `${fmt(r.coins)} / hr` : '...');
+}
+
+/* ---------- Build screen ---------- */
+const ui = {
+  slot: null, layer: 'surface', cat: 'machines',
+  mode: 'select',       // select, place, move, remove, area (saving a blueprint), stamp
+  item: null, dir: 1,
+  start: null, end: null,  // the previewed cell, line or area
+  sel: null, from: null, stamp: null, armUnder: false, note: '',
+};
+const buildTile = () => ui.slot === null ? null : tileAt(ui.slot) || null;
+const layerCells = () => buildTile().layers[ui.layer];
+let boardDirty = true;
+
+function resetTool(mode = 'select', item = null) {
+  Object.assign(ui, { mode, item, start: null, end: null, sel: null, from: null, note: '', armUnder: false });
+  if (mode !== 'stamp') ui.stamp = null;
+}
+function openBuilder(slot) {
+  ui.slot = slot;
+  ui.layer = 'surface';
+  resetTool();
+  showTab('build');
+}
+function shiftTile(by) {
+  const list = placed();
+  openBuilder(list[(list.indexOf(ui.slot) + by + list.length) % list.length]);
+}
+
+// Why a build can't go on a cell, or '' if it can.
+function blockedBy(tile, layer, i, type) {
+  const at = tile.layers[layer][i];
+  if (terrain(tile, layer)[i]) return 'Rolled terrain is in the way.';
+  if (at && !(type === 'belt' && at.type === 'belt')) return 'Something is already there.';
+  if ((type === 'crop' || type === 'sapling') && !canGrow(tile, layer)) return 'Plants only grow on the surface here.';
+  if (type === 'ladder') {
+    if (!state.underground) return 'Unlock the Underground first.';
+    const other = layer === 'surface' ? 'underground' : 'surface';
+    if (tile.layers[other][i] || terrain(tile, other)[i]) return `The ${other} side of that cell isn't free.`;
+  }
+  return '';
+}
+function putBuild(tile, layer, i, type, dir, setup) {
+  const old = tile.layers[layer][i];
+  if (old && type === 'belt') { old.dir = dir; return; }
+  tile.layers[layer][i] = newCell(type, dir, setup);
+  if (type === 'ladder') tile.layers[layer === 'surface' ? 'underground' : 'surface'][i] = newCell(type, dir);
+}
+const costAt = (tile, layer, i, type) => tile.layers[layer][i] ? 0 : BUILDS[type].cost;
+
+function lineCells() {
+  if (ui.start === null) return [];
+  const out = [], [ax, ay, bx, by] = [ui.start % N, Math.floor(ui.start / N), ui.end % N, Math.floor(ui.end / N)];
+  const sx = Math.sign(bx - ax), sy = Math.sign(by - ay);
+  for (let x = ax, y = ay; ; x += sx, y += sy) { out.push(y * N + x); if (x === bx && y === by) return out; }
+}
+function areaCells() {
+  if (ui.start === null) return [];
+  const [x0, x1] = [ui.start % N, ui.end % N].sort((a, b) => a - b), [y0, y1] = [Math.floor(ui.start / N), Math.floor(ui.end / N)].sort((a, b) => a - b), out = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push(y * N + x);
+  return out;
+}
+// Where each piece of the blueprint would land, and whether it fits.
+function stampCells() {
+  if (ui.start === null) return [];
+  const tile = buildTile(), bp = ui.stamp, x0 = ui.start % N, y0 = Math.floor(ui.start / N);
+  return bp.cells.map(c => { const i = (y0 + c.y) * N + x0 + c.x; return { ...c, i, ok: !tile.layers[ui.layer][i] && !blockedBy(tile, ui.layer, i, c.type) }; });
+}
+const stampCost = list => list.reduce((sum, c) => sum + (c.ok ? BUILDS[c.type].cost : 0), 0);
+
+function pay(cost) {
+  if (state.coins < cost) { toast(`You need ${fmt(Math.ceil(cost))} coins.`); return false; }
+  state.coins -= cost;
+  return true;
+}
+
+function confirmPlace() {
+  const tile = buildTile(), def = BUILDS[ui.item], cells = lineCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item));
+  if (!ok.length) { toast(blockedBy(tile, ui.layer, cells[0], ui.item)); return; }
+  if (!pay(ok.reduce((sum, i) => sum + costAt(tile, ui.layer, i, ui.item), 0))) return;
+  for (const i of ok) putBuild(tile, ui.layer, i, ui.item, ui.dir);
+  if (def.cat === 'machines') achieve('firstMachine');
+  if (!def.stay) { const last = ok[0]; resetTool(); ui.sel = last; }
+  else if (ui.item === 'belt') ui.start = ui.end;  // carry on from the end, so corners are easy
+  else ui.start = ui.end = null;
+}
+// A drill or trap turns itself towards what it needs.
+function aim(i) {
+  const want = { drill: 'ore', trap: 'spawner' }[ui.item];
+  if (!want) return;
+  const ok = d => { const f = facing(buildTile(), ui.layer, i, d); return f && f.type === want; };
+  if (!ok(ui.dir)) { const d = [0, 1, 2, 3].find(ok); if (d !== undefined) ui.dir = d; }
+}
+
+function harvest(i) {
+  const tile = buildTile(), c = layerCells()[i], item = produceOf(tile, c.type), n = c.type === 'crop' ? 1 : SIM.logsPerTree;
+  c.state.g = 0;  // picked by hand, a tree leaves a sapling behind
+  ui.note = `Sold ${n} ${ITEMS[item].name.toLowerCase()} for ${fmtPrice(sell(item, n))} coins.`;
+}
+function openChest(tile, i) {
+  const rng = makeRng(tile.seed + i * 7919), roll = rng() * LOOT.reduce((s, l) => s + l.weight, 0), amount = ([a, b]) => a + Math.floor(rng() * (b - a + 1));
+  let sum = 0;
+  const loot = LOOT.find(l => (sum += l.weight) > roll);
+  if (loot.coins) { const n = amount(loot.coins); state.coins += n; return `The chest held ${n} coins.`; }
+  if (loot.tokens) { const n = amount(loot.tokens); state.tokens += n; return `The chest held ${n} tokens.`; }
+  return `The chest held a ${ITEMS[loot.item].name.toLowerCase()}. Sold for ${fmt(sell(loot.item, 1))} coins.`;
+}
+const mossPerCell = f => f.amount / f.cells.length;
+
+function clearAt(i) {
+  const tile = buildTile(), f = terrain(tile, ui.layer)[i], b = ROLL.biomes[tile.biome];
+  if (f.type === 'chests') ui.note = openChest(tile, i);
+  else {
+    const [item, n] = f.type === 'tree' ? [b.treeItem, SIM.logsPerTree] : f.type === 'rock' ? ['cobble', SIM.cobblePerRock] : ['glowmoss', mossPerCell(f)];
+    ui.note = `Sold ${Math.round(n * 10) / 10} ${ITEMS[item].name.toLowerCase()} for ${fmtPrice(sell(item, n))} coins.`;
+  }
+  clearTerrain(tile, ui.layer, i);
+  ui.sel = null;
+  save();
+}
+
+function removeAt(i) {
+  const tile = buildTile(), c = layerCells()[i];
+  let back = c.state.free ? 0 : BUILDS[c.type].cost * SIM.refund, extra = '';
+  if (c.type === 'chest' && c.state.n) extra = ` Contents sold for ${fmt(sell(c.state.item, c.state.n))}.`;
+  state.coins += back;
+  layerCells()[i] = null;
+  if (c.type === 'ladder') tile.layers[ui.layer === 'surface' ? 'underground' : 'surface'][i] = null;
+  ui.sel = null;
+  ui.note = `${BUILDS[c.type].name} removed. ${back ? fmtPrice(back) + ' coins back.' : 'No refund: a Placer planted it.'}${extra}`;
+}
+
+function tapCell(i) {
+  const tile = buildTile(), c = layerCells()[i], f = terrain(tile, ui.layer)[i], same = ui.start !== null && i === ui.end;
+  ui.note = '';
+  if (ui.mode === 'place') {
+    const inLine = ui.start !== null && i !== ui.start && (i % N === ui.start % N || Math.floor(i / N) === Math.floor(ui.start / N));
+    if (same) confirmPlace();
+    else if (BUILDS[ui.item].line && inLine) {
+      ui.end = i;
+      const dx = Math.sign(i % N - ui.start % N), dy = Math.sign(Math.floor(i / N) - Math.floor(ui.start / N));
+      ui.dir = [0, 1, 2, 3].find(d => DX[d] === dx && DY[d] === dy);
+    } else { ui.start = ui.end = i; aim(i); }
+  } else if (ui.mode === 'move') {
+    if (ui.from === null) {
+      if (!c) ui.note = 'Tap something you built.';
+      else if (c.type === 'ladder') ui.note = 'Ladders sit on both layers. Remove it and place a new one.';
+      else ui.from = i;
+    } else if (i === ui.from) ui.from = ui.start = ui.end = null;
+    else if (same) {
+      const moving = layerCells()[ui.from];
+      const why = c ? 'Something is already there.' : blockedBy(tile, ui.layer, i, moving.type);
+      if (why) ui.note = why;
+      else { layerCells()[i] = moving; layerCells()[ui.from] = null; ui.from = ui.start = ui.end = null; ui.note = 'Moved. Tap another, or tap Move to finish.'; }
+    } else ui.start = ui.end = i;
+  } else if (ui.mode === 'remove') {
+    if (!c) { ui.sel = null; ui.note = f ? 'Rolled terrain stays. Tap Remove to finish, then tap it to see your options.' : ''; }
+    else if (ui.sel === i) removeAt(i);
+    else ui.sel = i;
+  } else if (ui.mode === 'area') {
+    if (ui.start === null) ui.start = ui.end = i;
+    else if (same && i !== ui.start) saveArea();
+    else ui.end = i;
+  } else if (ui.mode === 'stamp') {
+    const x = Math.min(i % N, N - ui.stamp.w), y = Math.min(Math.floor(i / N), N - ui.stamp.h), at = y * N + x;
+    if (ui.start === at) confirmStamp(); else ui.start = ui.end = at;
+  } else if (c && isPlant(c) && isRipe(c)) { ui.sel = null; harvest(i); }
+  else if (c && c.type === 'timer' && ui.sel === i) nextTimer(c);
+  else ui.sel = c || f ? i : null;
+  boardDirty = true;
+  renderBuildPanel();
+}
+function nextTimer(c) {
+  const list = SIM.timerSeconds;
+  c.state.n = list[(list.indexOf(c.state.n) + 1) % list.length];
+  c.state.t = 0;
+}
+
+/* Blueprints */
+function saveArea() {
+  const cells = areaCells(), x0 = Math.min(...cells.map(i => i % N)), y0 = Math.floor(cells[0] / N), found = [];
+  for (const i of cells) {
+    const c = layerCells()[i];
+    if (!c) continue;
+    const setup = c.type === 'timer' ? { n: c.state.n } : c.type === 'placer' ? { plant: c.state.plant } : {};
+    found.push({ x: i % N - x0, y: Math.floor(i / N) - y0, type: c.type, dir: c.dir, setup });
+  }
+  if (!found.length) { ui.note = 'Nothing built in that area.'; ui.start = ui.end = null; return; }
+  const last = cells.at(-1);
+  state.blueprints.push({ w: last % N - x0 + 1, h: Math.floor(last / N) - y0 + 1, cells: found });
+  save();
+  resetTool();
+  ui.note = `Saved as Blueprint ${state.blueprints.length}.`;
+}
+function confirmStamp() {
+  const tile = buildTile(), list = stampCells(), ok = list.filter(c => c.ok);
+  if (!ok.length) { toast('Nothing fits there.'); return; }
+  if (!pay(stampCost(list))) return;
+  for (const c of ok) if (!layerCells()[c.i]) putBuild(tile, ui.layer, c.i, c.type, c.dir, { ...c.setup });
+  resetTool();
+  ui.note = `Stamped ${plural(ok.length, 'piece')}` + (ok.length < list.length ? `, skipped ${list.length - ok.length} blocked.` : '.');
+}
+function openBlueprints() {
+  $('bpList').replaceChildren(...state.blueprints.map((bp, n) => {
+    const li = el('li'), info = el('div'), acts = el('div', 'bp-acts'), use = el('button', 'btn small main', 'STAMP'), del = el('button', 'btn small bad', 'DELETE');
+    const pic = el('canvas', 'tile'), px = 8, side = Math.max(bp.w, bp.h) * px, g = pic.getContext('2d');
+    pic.width = pic.height = side;
+    for (const c of bp.cells) paintBuild(g, c.x * px, c.y * px, px, newCell(c.type, c.dir, c.setup), ROLL.biomes[buildTile().biome]);
+    info.append(el('span', '', `Blueprint ${n + 1}`), el('small', '', `${bp.w} × ${bp.h} · ${plural(bp.cells.length, 'piece')} · ${fmt(bp.cells.reduce((s, c) => s + BUILDS[c.type].cost, 0))} coins`));
+    use.addEventListener('click', () => { resetTool('stamp'); ui.stamp = bp; $('blueprints').close(); renderBuildPanel(); });
+    del.addEventListener('click', () => {
+      if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'SURE?'; return; }
+      state.blueprints.splice(n, 1);
+      save();
+      openBlueprints();
+    });
+    acts.append(use, del);
+    li.append(pic, info, acts);
+    return li;
+  }));
+  $('bpEmpty').hidden = state.blueprints.length > 0;
+  if (!$('blueprints').open) $('blueprints').showModal();
+}
+
+/* What the info line says, and its button */
+function statusOf(i) {
+  const tile = buildTile(), c = layerCells()[i], s = c.state, at = { slot: ui.slot, layer: ui.layer, i };
+  const nextTo = type => [0, 1, 2, 3].some(d => { const n = step(at, d), m = n && n.slot === ui.slot && cellAt(n); return m && m.type === type; });
+  const exit = step(at, back(c.dir)), taker = exit && cellAt(exit);
+  const out = taker && ['belt', 'seller', 'chest', 'ladder'].includes(taker.type) ? '' : 'Needs a belt, seller or chest behind it (gold edge).';
+  switch (c.type) {
+    case 'crop': case 'sapling': return `${ITEMS[produceOf(tile, c.type)].name}: ${Math.min(100, Math.floor(s.g / (c.type === 'crop' ? SIM.cropTicks : SIM.treeTicks)))}% grown.`;
+    case 'breaker': return !nextTo('timer') ? 'Needs a Timer touching it.' : out || (s.out.length > 8 ? `Unloading ${s.out.length} items.` : 'Running on its Timer.');
+    case 'placer': return `Replanting ${s.plant === 'crop' ? 'crop plots' : 'saplings'} ahead.`;
+    case 'timer': return `Pulses every ${s.n} seconds.`;
+    case 'drill': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'ore' ? 'Not facing ore. Rotate or move it.' : out || 'Mining iron ore.'; }
+    case 'trap': { const f = facing(tile, ui.layer, i, c.dir); return !f || f.type !== 'spawner' ? 'Not facing a mob spawner.' : out || `Collecting ${ITEMS[MOB_DROPS[f.kind]].name.toLowerCase()}.`; }
+    case 'seller': return 'Sells whatever reaches it.';
+    case 'chest': return s.n ? `${s.n} / ${SIM.chestMax} ${ITEMS[s.item].name.toLowerCase()}.` : 'Empty.';
+    case 'ladder': return 'Items come out on the other layer.';
+    case 'belt': { const n = step(at, c.dir); return n && n.slot !== ui.slot ? `Runs on into ${tileAt(n.slot).name}.` : n && cellAt(n) ? (s.item ? `Carrying ${ITEMS[s.item].name.toLowerCase()}.` : 'Empty.') : 'Leads nowhere yet.'; }
+    default: return 'Decoration.';
+  }
+}
+// Returns [text, button label, button action].
+function infoLine() {
+  const tile = buildTile(), c = ui.sel !== null && layerCells()[ui.sel], f = ui.sel !== null && terrain(tile, ui.layer)[ui.sel];
+  const act = fn => () => { fn(); boardDirty = true; renderBuildPanel(); };
+  if (ui.mode === 'place') {
+    const def = BUILDS[ui.item];
+    if (ui.start === null) return [`${def.name}: ${def.info}`];
+    const cells = lineCells(), ok = cells.filter(i => !blockedBy(tile, ui.layer, i, ui.item)), cost = ok.reduce((s, i) => s + costAt(tile, ui.layer, i, ui.item), 0);
+    if (!ok.length) return [blockedBy(tile, ui.layer, cells[0], ui.item)];
+    if (ui.item === 'belt' && ui.start === ui.end && layerCells()[ui.start]) return ['Tap where this belt should run to next.', 'NEW LINE', act(() => { ui.start = ui.end = null; })];
+    return [`${cells.length > 1 ? `${ok.length} of ${cells.length} cells. ` : ''}Tap again to place${def.line && cells.length === 1 ? ', or tap a cell in line' : ''}.`, `PLACE · ${fmt(cost)}`, act(confirmPlace)];
+  }
+  if (ui.mode === 'stamp') {
+    if (ui.start === null) return ['Tap where the top left corner should go.'];
+    const list = stampCells();
+    return [`${list.filter(x => x.ok).length} of ${list.length} pieces fit.`, `STAMP · ${fmt(stampCost(list))}`, act(confirmStamp)];
+  }
+  if (ui.note) return [ui.note];
+  if (ui.mode === 'move') return [ui.from === null ? 'Tap what you want to move.' : ui.start === null ? 'Now tap where it goes.' : 'Tap again to move it here.'];
+  if (ui.mode === 'area') return ui.start === null ? ['Tap one corner of the area to save.'] : ['Tap the opposite corner.', 'SAVE AREA', act(saveArea)];
+  if (ui.mode === 'remove') return c ? [`${BUILDS[c.type].name}: tap again to remove.`, `+${fmtPrice(c.state.free ? 0 : BUILDS[c.type].cost * SIM.refund)}`, act(() => removeAt(ui.sel))] : ['Tap a build to remove it for half its cost.'];
+  if (c) {
+    const i = ui.sel, name = `${BUILDS[c.type].name}: ${statusOf(i)}`;
+    if (c.type === 'timer') return [name, 'CHANGE', act(() => nextTimer(c))];
+    if (c.type === 'placer') return [name, c.state.plant === 'crop' ? 'SAPLINGS' : 'CROPS', act(() => { c.state.plant = c.state.plant === 'crop' ? 'sapling' : 'crop'; })];
+    if (c.type === 'chest' && c.state.n) return [name, 'SELL ALL', act(() => { ui.note = `Sold ${c.state.n} for ${fmt(sell(c.state.item, c.state.n))} coins.`; c.state.n = 0; c.state.item = null; })];
+    return [name];
+  }
+  if (f) {
+    const b = ROLL.biomes[tile.biome], clear = act(() => clearAt(ui.sel));
+    if (f.type === 'tree') return [`Rolled tree: ${SIM.logsPerTree} ${ITEMS[b.treeItem].name.toLowerCase()}s, once.`, 'CLEAR', clear];
+    if (f.type === 'rock') return [`Rock: ${SIM.cobblePerRock} cobblestone, once.`, 'CLEAR', clear];
+    if (f.type === 'chests') return ['Sealed chest: one-off loot.', 'OPEN', clear];
+    if (f.type === 'ruins') return [`Glowmoss sells for about ${fmt(price('glowmoss'))} each.`, 'MINE', clear];
+    if (f.type === 'ore') return ['Ore: put a Drill beside it.'];
+    if (f.type === 'spawner') return [`${cap(f.kind)} spawner: put a Trap beside it.`];
+    if (f.type === 'water') return ['Water: build around it.'];
+    return [f.type === 'greenVein' ? `Green vein: +${f.strength}% growth on this tile.` : `Red vein: +${f.strength}% mobs on this tile.`];
+  }
+  return ['Pick an item below, or tap the grid to inspect it.'];
+}
+
+const TOOL_BUTTONS = { move: 'toolMove', remove: 'toolRemove' };
+let infoAction = null;
+
+function renderInfo() {
+  const [text, label, action] = infoLine();
+  setText($('infoText'), text);
+  $('infoBtn').hidden = !label;
+  if (label) setText($('infoBtn'), label);
+  infoAction = action || null;
+}
+function renderBuildPanel() {
+  const tile = buildTile();
+  if (!tile) return;
+  renderInfo();
+  for (const mode in TOOL_BUTTONS) $(TOOL_BUTTONS[mode]).classList.toggle('on', ui.mode === mode);
+  $('toolBp').classList.toggle('on', ui.mode === 'area' || ui.mode === 'stamp');
+  all('#cats button').forEach(b => b.classList.toggle('on', b.dataset.cat === ui.cat));
+  $('items').replaceChildren(...Object.entries(BUILDS).filter(([, d]) => d.cat === ui.cat).map(([type, d]) => {
+    const b = el('button', 'item' + (ui.mode === 'place' && ui.item === type ? ' on' : '')), pic = el('canvas');
+    pic.width = pic.height = 64;
+    const cell = newCell(type, 1);
+    if (isPlant(cell)) cell.state.g = 1e9;
+    paintBuild(pic.getContext('2d'), 0, 0, 64, cell, ROLL.biomes[tile.biome]);
+    const cost = el('b', '', fmt(d.cost));
+    cost.dataset.cost = d.cost;
+    b.append(pic, el('span', '', d.name), cost);
+    b.addEventListener('click', () => {
+      if (ui.mode === 'place' && ui.item === type) resetTool(); else resetTool('place', type);
+      boardDirty = true;
+      renderBuildPanel();
+    });
+    return b;
+  }));
+  tintCosts();
+  $('tabSurface').classList.toggle('on', ui.layer === 'surface');
+  $('tabUnder').classList.toggle('on', ui.layer === 'underground');
+  $('tabUnder').textContent = state.underground ? 'UNDERGROUND' : ui.armUnder ? `BUY · ${fmt(SIM.undergroundCost)}?` : `UNDER · ${fmt(SIM.undergroundCost)}`;
+  setText($('cellCount'), `${layerCells().filter(Boolean).length + terrain(tile, ui.layer).filter(Boolean).length} / ${CELLS} cells`);
+}
+function tintCosts() { all('#items [data-cost]').forEach(e => e.classList.toggle('poor', state.coins < +e.dataset.cost)); }
+
+function renderBuild() {
+  if (!buildTile()) { const first = placed()[0]; ui.slot = first === undefined ? null : first; resetTool(); }
+  const tile = buildTile();
+  $('buildEmpty').hidden = !!tile;
+  $('builder').hidden = !tile;
+  if (!tile) return;
+  $('builder').dataset.rarity = tile.rarity;
+  $('buildName').textContent = tile.name;
+  $('buildRarity').textContent = tile.rarity.toUpperCase();
+  $('prevTile').disabled = $('nextTile').disabled = placed().length < 2;
+  renderBuildPanel();
+  sizeBoard();
+}
+function sizeBoard() {
+  const wrap = $('boardWrap'), cell = Math.max(16, Math.floor(Math.min(wrap.clientWidth, wrap.clientHeight) / N)), dpr = window.devicePixelRatio || 1;
+  const board = $('board'), px = Math.round(cell * dpr) * N;
+  if (board.width !== px) board.width = board.height = px;
+  board.style.width = board.style.height = cell * N + 'px';
+  boardDirty = true;
+}
+
+function drawBoard(frac) {
+  const board = $('board'), g = board.getContext('2d'), tile = buildTile(), s = board.width / N, b = ROLL.biomes[tile.biome], cells = layerCells(), map = terrain(tile, ui.layer);
+  const line = Math.max(1, Math.round(s / 24)), xy = i => [i % N * s, Math.floor(i / N) * s];
+  g.fillStyle = groundOf(tile, ui.layer);
+  g.fillRect(0, 0, board.width, board.height);
+  g.fillStyle = 'rgba(0,0,0,.16)';
+  for (let n = 1; n < N; n++) { g.fillRect(n * s, 0, line, board.height); g.fillRect(0, n * s, board.width, line); }
+  for (let i = 0; i < CELLS; i++) {
+    if (map[i]) paintTerrain(g, ...xy(i), s, map[i].type, b);
+    else if (cells[i]) paintBuild(g, ...xy(i), s, cells[i], b);
+  }
+  let moving = false;
+  for (let i = 0; i < CELLS; i++) {  // items ride on top of every belt
+    const c = cells[i];
+    if (!c || c.type !== 'belt' || !c.state.item) continue;
+    const m = motion.get(c), left = m && m.tick === simTicks && !calm.matches ? 1 - frac : 0;
+    let [x, y] = xy(i);
+    if (left) { x -= DX[m.dir] * s * left; y -= DY[m.dir] * s * left; moving = true; }
+    box(g, x, y, s, 4, 4, 8, 8, '#12141F');
+    box(g, x, y, s, 5, 5, 6, 6, ITEMS[c.state.item].colour);
+  }
+  const outline = (i, colour, dash, w = 1, h = 1) => {
+    const [x, y] = xy(i), t = Math.max(2, s / 12);
+    g.strokeStyle = colour;
+    g.lineWidth = t;
+    g.setLineDash(dash ? [s / 5, s / 7] : []);
+    g.strokeRect(x + t / 2, y + t / 2, s * w - t, s * h - t);
+  };
+  const ghost = (i, type, dir, ok, setup) => {
+    g.globalAlpha = .6;
+    const c = newCell(type, dir, setup);
+    if (isPlant(c)) c.state.g = 1e9;
+    if (ok) paintBuild(g, ...xy(i), s, c, b);
+    g.globalAlpha = 1;
+    outline(i, ok ? '#F2C14E' : '#FF8A7A', true);
+  };
+  const range = (i, type, dir) => {
+    if (type !== 'breaker' && type !== 'placer') return;
+    g.fillStyle = 'rgba(255,255,255,.22)';
+    for (const j of reach(tile, ui.layer, i, dir)) g.fillRect(...xy(j), s, s);
+  };
+  if (ui.mode === 'place') for (const i of lineCells()) { const ok = !blockedBy(tile, ui.layer, i, ui.item); if (ok) range(i, ui.item, ui.dir); ghost(i, ui.item, ui.dir, ok); }
+  if (ui.mode === 'stamp' && ui.start !== null) { for (const c of stampCells()) ghost(c.i, c.type, c.dir, c.ok, c.setup); outline(ui.start, '#8FD3FF', false, ui.stamp.w, ui.stamp.h); }
+  if (ui.mode === 'area' && ui.start !== null) { const a = areaCells(), z = a.at(-1); outline(a[0], '#8FD3FF', true, z % N - a[0] % N + 1, Math.floor(z / N) - Math.floor(a[0] / N) + 1); }
+  if (ui.mode === 'move' && ui.from !== null) { outline(ui.from, '#EDEFF5', false); if (ui.start !== null) { const c = cells[ui.from]; ghost(ui.start, c.type, c.dir, !cells[ui.start] && !blockedBy(tile, ui.layer, ui.start, c.type)); } }
+  if (ui.sel !== null) { const c = cells[ui.sel]; if (c) range(ui.sel, c.type, c.dir); outline(ui.sel, ui.mode === 'remove' ? '#FF8A7A' : '#F2C14E', false); }
+  return moving;
+}
+
+/* ---------- Market screen ---------- */
+const COLOURS = { up: '#6BCB77', down: '#FF8A7A', flat: '#A3A9BF' };
+function fmtPrice(n) { return n < 100 ? n.toFixed(1) : fmt(n); }
+
+function buildMarket() {
+  $('marketList').replaceChildren(...Object.entries(ITEMS).map(([id, it]) => {
+    const li = el('li'), left = el('div'), name = el('span', 'm-name'), dot = el('i'), right = el('div', 'm-right');
+    li.dataset.item = id;
+    dot.style.background = it.colour;
+    name.append(dot, it.name);
+    left.append(name, el('small', 'm-tag'));
+    right.append(el('b', 'm-price'), el('small', 'm-change'));
+    li.append(left, right);
+    left.insertAdjacentHTML('afterend', '<svg width="72" height="26" viewBox="0 0 72 26" aria-hidden="true"><polyline fill="none" stroke-width="2"/></svg>');
+    return li;
+  }));
+}
+function renderMarket() {
+  let best = null, bestRatio = 0;
+  for (const li of $('marketList').children) {
+    const id = li.dataset.item, p = price(id), base = ITEMS[id].base, ratio = p / base, [tag, tone] = marketTag(id), points = [...state.market[id].history, p].slice(-24);
+    if (ratio > bestRatio) { bestRatio = ratio; best = id; }
+    setText(li.querySelector('.m-price'), fmtPrice(p));
+    const change = Math.round((ratio - 1) * 100), line = li.querySelector('polyline'), tagEl = li.querySelector('.m-tag'), ch = li.querySelector('.m-change');
+    setText(tagEl, tag);
+    setText(ch, (change > 0 ? '+' : '') + change + '%');
+    tagEl.style.color = ch.style.color = COLOURS[tone];
+    line.setAttribute('stroke', COLOURS[tone]);
+    const top = base * 1.15;  // the same scale for every item: 0 up to 15% above base
+    line.setAttribute('points', points.map((v, n) => `${(n * 72 / (points.length - 1)).toFixed(1)},${(25 - Math.min(1, v / top) * 24).toFixed(1)}`).join(' '));
+  }
+  setText($('bestItem'), ITEMS[best].name.toUpperCase());
+  setText($('soldToday'), fmt(state.soldToday.day === new Date().toDateString() ? state.soldToday.coins : 0));
+  setText($('nextDemand'), `New demand in ${60 - state.marketMinute % 60} min`);
+}
+
+/* ---------- Auto-roll ---------- */
+let autoTimer = 0;
+const AUTO_UNLOCK = 100, AUTO_MS = 160;
+
+function openAuto() {
+  if (state.rollCount < AUTO_UNLOCK) { toast(`Auto-roll unlocks after ${AUTO_UNLOCK} rolls. You've done ${state.rollCount}.`); return; }
+  $('autoPicks').replaceChildren(...Object.entries(ROLL.features).map(([id, f]) => {
+    const b = el('button', 'pick' + (state.autoPick.includes(id) ? ' on' : ''));
+    b.setAttribute('aria-pressed', state.autoPick.includes(id));
+    b.append(el('span', '', f.name), el('small', '', `1 in ${f.oneIn}`));
+    b.addEventListener('click', () => {
+      state.autoPick = state.autoPick.includes(id) ? state.autoPick.filter(x => x !== id) : [...state.autoPick, id];
+      openAuto();
+    });
+    return b;
+  }));
+  const t = state.pendingRoll;
+  $('autoWarn').hidden = !t;
+  if (t) $('autoWarn').textContent = `Starting loses the ${t.name} (${cap(t.rarity)}) you haven't kept.`;
+  $('autoStart').disabled = !state.autoPick.length || state.tokens < ROLL.cost;
+  if (!$('auto').open) $('auto').showModal();
+}
+function stopAuto() {
+  clearInterval(autoTimer);
+  autoTimer = 0;
+  save();
+  renderRoll(!!state.pendingRoll);
+}
+function startAuto() {
+  $('auto').close();
+  autoTimer = setInterval(() => {
+    if (state.tokens < ROLL.cost) { stopAuto(); toast('Out of tokens.'); return; }
+    rollTile(true);
+    const t = state.pendingRoll, hit = t.features.some(f => state.autoPick.includes(f.type));
+    if (hit || t.rarity === 'epic' || t.rarity === 'legendary') { stopAuto(); toast(hit ? 'Found a match.' : `Stopped: this one is ${cap(t.rarity)}.`); }
+  }, AUTO_MS);
+  renderRollButtons();
+}
+
+/* ---------- While you were away ---------- */
+function showAway(r) {
+  const list = Object.entries(r.items).sort((a, b) => b[1].coins - a[1].coins);
+  if (!list.length) return;
+  if (r.ms < SIM.awayDialogMs) { toast(`+${fmt(r.coins)} coins while you were away.`); return; }
+  $('awayText').textContent = `You were gone ${fmtTime(r.ms)}.` + (r.ms > r.counted ? ` Your island works for up to ${fmtTime(r.counted)}.` : '');
+  $('awayCoins').textContent = `+${fmt(r.coins)}`;
+  $('awayList').replaceChildren(...list.map(([id, i]) => { const tr = el('tr'); tr.append(el('td', '', `${fmt(i.n)} ${ITEMS[id].name.toLowerCase()}`), el('td', '', `+${fmt(i.coins)}`)); return tr; }));
+  if (!$('away').open) $('away').showModal();
 }
 
 /* ---------- Settings ---------- */
@@ -652,7 +1856,13 @@ function askConfirm(title, text, button, action) {
   onConfirm = action;
 }
 function replaceState(next, message) {
+  if (autoTimer) stopAuto();
   state = next;
+  state.lastSeen = Date.now();  // an old save doesn't earn for the time it sat in a file
+  advanceMarket(state.lastSeen);
+  stats.clear();
+  island.slot = ui.slot = null;
+  resetTool();
   renderRoll();
   const saved = save();
   showView('main');
@@ -700,20 +1910,28 @@ async function importFile(file) {
 }
 
 /* ---------- Loop ---------- */
-let lastTick = performance.now();
 function tick() {
-  const now = performance.now();
-  // Only count time while the game is on screen; cap gaps from a sleeping phone.
-  if (!document.hidden) {
-    const before = Math.floor(state.playMs / CONFIG.tokenEveryMs);
-    state.playMs += Math.min(now - lastTick, 1000);
-    if (Math.floor(state.playMs / CONFIG.tokenEveryMs) > before) {
-      state.tokens++;
-      toast(`${CONFIG.tokenEveryMs / 60000} minutes played: +1 token`);
-    }
+  if (document.hidden) return;  // time away is worked out when the game is back on screen
+  const now = Date.now();
+  let gap = now - state.lastSeen;
+  if (gap < 0) { state.lastSeen = now; gap = 0; }  // the phone's clock was moved back
+  const before = Math.floor(state.playMs / CONFIG.tokenEveryMs);
+  state.playMs += Math.min(gap, 1000);
+  if (Math.floor(state.playMs / CONFIG.tokenEveryMs) > before) {
+    state.tokens++;
+    toast(`${CONFIG.tokenEveryMs / 60000} minutes played: +1 token`);
+  }
+  if (gap > 60000) {
+    showAway(runAway(gap));
+    save();
+    if (tab === 'island') renderIsland();
+  } else {
+    for (; gap >= CONFIG.tickMs; gap -= CONFIG.tickMs) { simTick(); state.lastSeen += CONFIG.tickMs; }
+    advanceMarket(state.lastSeen);
   }
   if (state.coins >= 1000) achieve('coins1k');
-  lastTick = now;
+  if (state.coins >= 10000) achieve('coins10k');
+  if (state.coins >= 100000) achieve('coins100k');
 }
 
 /* ---------- PWA updates ---------- */
@@ -749,10 +1967,13 @@ $('version').textContent = 'v' + VERSION + (TEST ? ' test copy' : '');
 all('[data-test]').forEach(e => { e.hidden = !TEST; });
 renderOdds();
 renderRoll();
+renderIsland();
 $('rollMain').addEventListener('click', () => {
   if (performance.now() < lockedUntil) return;
   lockTaps();
-  if (state.pendingRoll) keepTile(); else rollTile();
+  if (autoTimer) stopAuto();
+  else if (state.pendingRoll) keepTile();
+  else rollTile();
 });
 $('reroll').addEventListener('click', () => {
   if (performance.now() < lockedUntil) return;
@@ -760,7 +1981,47 @@ $('reroll').addEventListener('click', () => {
   if (!armed && RARITIES.indexOf(state.pendingRoll.rarity) >= RARITIES.indexOf('rare')) { armed = true; renderRollButtons(); return; }
   rollTile();
 });
-$('openLibrary').addEventListener('click', openLibrary);
+$('openLibrary').addEventListener('click', () => openLibrary());
+$('autoBtn').addEventListener('click', openAuto);
+$('autoStart').addEventListener('click', startAuto);
+buildMarket();
+$('goIsland').addEventListener('click', () => showTab('island'));
+$('prevTile').addEventListener('click', () => shiftTile(-1));
+$('nextTile').addEventListener('click', () => shiftTile(1));
+$('board').addEventListener('click', e => {
+  const r = $('board').getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
+  if (x >= 0 && x < N && y >= 0 && y < N) tapCell(y * N + x);
+});
+// Every builder button: do something, then redraw the panel and the grid.
+const onBuild = (id, fn) => $(id).addEventListener('click', () => { fn(); boardDirty = true; renderBuildPanel(); });
+$('infoBtn').addEventListener('click', () => { if (infoAction) infoAction(); });
+$('cats').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (b) { ui.cat = b.dataset.cat; renderBuildPanel(); $('items').scrollLeft = 0; }
+});
+onBuild('tabSurface', () => { ui.layer = 'surface'; resetTool(); });
+onBuild('tabUnder', () => {
+  if (!state.underground) {
+    if (!ui.armUnder) { ui.armUnder = true; ui.note = `Unlock the Underground on every tile for ${fmt(SIM.undergroundCost)} coins? Each one has ore.`; return; }
+    if (!pay(SIM.undergroundCost)) return;
+    state.underground = true;
+    save();
+  }
+  ui.layer = 'underground';
+  resetTool();
+});
+onBuild('toolRotate', () => {
+  const c = ui.sel !== null && layerCells()[ui.sel];
+  ui.note = '';
+  if (ui.mode === 'place') ui.dir = (ui.dir + (ui.start !== ui.end ? 2 : 1)) % 4;
+  else if (ui.mode === 'select' && c && BUILDS[c.type].turns) c.dir = (c.dir + 1) % 4;
+  else ui.note = 'Pick an item to place, or tap a machine or belt, then Rotate.';
+});
+onBuild('toolMove', () => resetTool(ui.mode === 'move' ? 'select' : 'move'));
+onBuild('toolRemove', () => resetTool(ui.mode === 'remove' ? 'select' : 'remove'));
+onBuild('toolBp', () => { resetTool(); openBlueprints(); });
+onBuild('bpNew', () => { $('blueprints').close(); resetTool('area'); });
+window.addEventListener('resize', () => { if (tab === 'build' && buildTile()) sizeBoard(); });
 $('openOdds').addEventListener('click', () => $('odds').showModal());
 all('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
 $('nav').addEventListener('click', e => {
@@ -779,7 +2040,11 @@ $('importFile').addEventListener('change', e => {
   e.target.value = '';  // so the same file can be picked again
   if (file) importFile(file);
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { tick(); return; }
+  if (autoTimer) stopAuto();
+  save();
+});
 window.addEventListener('pagehide', save);
 setInterval(save, CONFIG.autosaveMs);
 setInterval(tick, CONFIG.tickMs);
