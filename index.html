@@ -298,7 +298,7 @@ button.small{padding:0 6px}
 <script>
 'use strict';
 /* ---------- Version: bump this AND the cache name in sw.js on every change ---------- */
-const VERSION = 8;
+const VERSION = 9;
 
 // The same file runs as index.html (the game) and test.html (a test copy with its own save).
 const TEST = /\/test(\.html)?$/.test(location.pathname);
@@ -1684,7 +1684,7 @@ function tapCell(i) {
   } else if (ui.picked.size) {
     if (c) togglePick(i); else ui.picked = new Set();
   } else if (c && isPlant(c) && isRipe(c)) { ui.sel = i; harvest(i); }
-  else if (c && isEmpty(c) && ui.sel === i) plant(c);
+  else if (c && isEmpty(c)) { ui.sel = i; plant(c); }
   else ui.sel = c || f ? i : null;
 }
 
@@ -1825,7 +1825,7 @@ function infoLine() {
     return [`${list.filter(x => x.ok).length} of ${list.length} pieces fit.`, `STAMP · ${fmt(stampCost(list))}`, act(confirmStamp)];
   }
   const n = ui.picked.size;
-  if (ui.mode === 'select' && !n && c && isEmpty(c)) return [ui.note || `${buildName(c.type, tile)}: empty, ready to plant.`, 'PLANT', act(() => { ui.note = ''; plant(c); })];
+  if (ui.mode === 'select' && !n && c && isEmpty(c)) return [ui.note || `${buildName(c.type, tile)}: empty. Tap it to plant.`, 'PLANT', act(() => { ui.note = ''; plant(c); })];
   if (ui.note) return [ui.note];
   if (ui.mode === 'move') return !n ? ['Tap what to move, or drag across a group.'] : ui.start === null ? [`${n} selected. Tap where to go, or drag them.`] : ['Tap again to move here.', 'MOVE', act(confirmMove)];
   if (ui.mode === 'area') return ui.start === null ? ['Drag across the area to save.'] : ['Drag again to change it.', 'SAVE AREA', act(() => saveArea())];
